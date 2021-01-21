@@ -2,7 +2,8 @@ package com.opl.ans.utils.enums;
 
 public enum UserTypeMaster {
 	FUNDSEEKER(1l, "FundSeeker"), FUNDPROVIDER(2l, "Fund Provider"),
-	ADMIN_PANEL(5l, "Admin Panel");
+	ADMIN_PANEL(5l, "Admin Panel"),
+	MASTER_ADMIN(101l, "Master Admin");
 
 	private Long id;
 	private String value;
