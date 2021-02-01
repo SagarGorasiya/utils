@@ -15,7 +15,7 @@ public class CorsFilterUtils {
 	private static final String TRACE = "TRACE";
 
 	static {
-		FILTER_MAP.put("Access-Control-Allow-Origin", "*.opl.instantmseloans.in");
+		FILTER_MAP.put("Access-Control-Allow-Origin", "*");
 		FILTER_MAP.put("Access-Control-Allow-Methods", "*");
 		FILTER_MAP.put("Access-Control-Max-Age", "3600");
 		FILTER_MAP.put("Access-Control-Allow-Headers",
