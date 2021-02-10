@@ -6,14 +6,14 @@ package com.opl.ans.utils.enums;
  */
 public enum SchemeMaster {
 
-	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 1L, "Central Sector Interest Subsidy", "CSIS"),
-	PADHO_PRADESH(2L, 1L, "Padho Pradesh", ""),
-	DR_AMBEDKAR_CENTRAL_SECTOR_SCHEME(3L, 1L, "Dr. Ambedkar Central Sector Scheme", ""),
-	PRADHAN_MANTRI_AWAS_YOJANA(4L, 2L, "Pradhan Mantri Awas Yojana", ""),
-	PRIME_MINISTER_EMPLOYMENT_GENERATION_PROGRAMME(5L, 4L, "Prime Minister's Employment Generation Programme", "PMEGP"),
-	AGRICLINICS_AGRIBUSINESS_CENTERS_SCHEME(6L, 4L, "Agriclinics And Agribusiness Centers Scheme", "ACABC"),
-	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 4L, "Agricultural Marketing Infrastructure", "AMI"),
-	WEAVER_CREDIT_CARD(8L, 4L, "Weaver Credit Card", "");
+	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS"),
+	PADHO_PRADESH(2L, 8L, "Padho Pradesh", ""),
+	DR_AMBEDKAR_CENTRAL_SECTOR_SCHEME(3L, 8L, "Dr. Ambedkar Central Sector Scheme", ""),
+	PRADHAN_MANTRI_AWAS_YOJANA(4L, 3L, "Pradhan Mantri Awas Yojana", ""),
+	PRIME_MINISTER_EMPLOYMENT_GENERATION_PROGRAMME(5L, 6L, "Prime Minister's Employment Generation Programme", "PMEGP"),
+	AGRICLINICS_AGRIBUSINESS_CENTERS_SCHEME(6L, 6L, "Agriclinics And Agribusiness Centers Scheme", "ACABC"),
+	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 6L, "Agricultural Marketing Infrastructure", "AMI"),
+	WEAVER_CREDIT_CARD(8L, 6L, "Weaver Credit Card", "");
 
 	private final Long id;
 	private final Long loanMasterId;
