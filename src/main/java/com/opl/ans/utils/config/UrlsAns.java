@@ -48,7 +48,7 @@ public class UrlsAns {
 		THIRDPARTY(7, "thirdparty"), AUTH(8, "auth"), GST(9, "gst"), USERS(10, "users"), CIBIL(11, "cibil"),
 		REPORTS(12, "reports"), PAYMENT_GATEWAY(13, "payment_gateway"), DMS(14, "dms"), SCORING(15, "scoring"),
 		ITR(16, "itr"), OTP(17, "otp"), PROFILE(18, "profile"), ITRSCRAPE(19, "itrscrape"),
-		ITRSCRAPEPDF(20, "itrscrapepdf");
+		ITRSCRAPEPDF(20, "itrscrapepdf"),LOANS(21, "loans");
 
 		UrlType(int id, String portUrl) {
 			this.id = id;
@@ -82,7 +82,8 @@ public class UrlsAns {
 		DOMAIN_URL_OTP(48, "domainUrlotp"), DOMAIN_URL_EKYC(49, "domainUrlekyc"),
 		DOMAIN_URL_ADMIN(50, "domainUrlAdmin"), DOMAIN_URL_PROFILE(51, "domainUrlProfile"),
 		DOMAIN_URL_PENNYDROPAPI(52, "domainUrlPennydropApi"),
-		DOMAIN_URL_ANALYZERREPORTS(53, "domainUrlAnalyzerReports");
+		DOMAIN_URL_ANALYZERREPORTS(53, "domainUrlAnalyzerReports"),
+		DOMAIN_URL_LOANS(54, "domainUrlloans");
 
 		DomainUrlType(int id, String portUrl) {
 
