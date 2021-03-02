@@ -33,6 +33,25 @@ public class MultipleJSONObjectHelper implements Serializable {
 		org.codehaus.jackson.JsonNode node = mapper.readTree(data);
 		return (T) mapper.readValue(node.get(key), clazz);
 	}
+	
+
+	@SuppressWarnings("unchecked")
+	public static <T> T getObject(String data, String key, Class<?> clazz,String type) throws IOException {
+		if("xml".equalsIgnoreCase(type)) {
+			data = XML.toJSONObject(data).toString();
+		}
+		ObjectMapper mapper = new ObjectMapper();
+		mapper.configure(Feature.AUTO_CLOSE_SOURCE, true);
+		mapper.enable(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT);
+		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		if (key == null) {
+			return (T) mapper.convertValue(data, clazz);
+		} else {
+			JsonNode node = mapper.readTree(data);
+			JsonNode jsonNode = node.get(key);
+			return (T) mapper.convertValue(jsonNode, clazz);
+		}
+	}
 
 	@SuppressWarnings("unchecked")
 	public static <T> T getObject(String data, String key, Class<?> clazz) throws IOException {
