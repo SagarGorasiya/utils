@@ -57,5 +57,9 @@ public class OPLUtils {
 		return false;
 	}
 	
+	
+	public static Double getPMTCalculationByLoanAmt(double roi, double tenure, double circularLoanAmount) {
+	    return roi / (1.0D - Math.pow(1.0D + roi, -tenure)) * circularLoanAmount * 12.0D;
+	}
 
 }
