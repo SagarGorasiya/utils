@@ -49,7 +49,7 @@ public class UrlsAns {
 		REPORTS(12, "reports"),  DMS(14, "dms"), SCORING_RETAIL(15, "scoring_retail"),
 		ITR_RETAIL(16, "itr_retail"), OTP(17, "otp"), PROFILE(18, "profile"), ITRSCRAPE(19, "itrscrape"),
 		ITRSCRAPEPDF(20, "itrscrapepdf"),LOANS(21, "loans"),LOANS_RETAIL(22, "loans_retail"),AADHAR(23, "aadhar"),
-		SCHEME_MASTER(24, "scheme_master"),REPORTS_RETAIL(25,"reports_retail");//PAYMENT_GATEWAY(13, "payment_gateway"),
+		SCHEME_MASTER(24, "scheme_master"),REPORTS_RETAIL(25,"reports_retail"),CIBIL_RETAIL(26,"cibil_retail");//PAYMENT_GATEWAY(13, "payment_gateway"),
 
 		UrlType(int id, String portUrl) {
 			this.id = id;
@@ -85,7 +85,8 @@ public class UrlsAns {
 		DOMAIN_URL_PENNYDROPAPI(52, "domainUrlPennydropApi"),
 		DOMAIN_URL_ANALYZERREPORTS(53, "domainUrlAnalyzerReports"),
 		DOMAIN_URL_LOANS(54, "domainUrlloans"),DOMAIN_URL_LOANS_RETAIL(55, "domainUrlLoansRetail"),
-		DOMAIN_URL_AADHAR(56, "domainUrlAadhar"), DOMAIN_URL_SCHEME(56, "domainUrlScheme"),DOMAIN_URL_REPORTS_RETAIL(57, "domainUrlreports");
+		DOMAIN_URL_AADHAR(56, "domainUrlAadhar"), DOMAIN_URL_SCHEME(56, "domainUrlScheme"),DOMAIN_URL_REPORTS_RETAIL(57, "domainUrlreports"),
+		DOMAIN_URL_CIBIL_RETAIL(58, "domainUrlCibilRetail");
 
 		DomainUrlType(int id, String portUrl) {
 
