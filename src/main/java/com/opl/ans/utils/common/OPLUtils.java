@@ -9,6 +9,9 @@ import org.slf4j.LoggerFactory;
 public class OPLUtils {
 
 	private static final Logger logger = LoggerFactory.getLogger(OPLUtils.class);
+	
+	public static final String REQUEST_HEADER_AUTHENTICATE = "req_auth";
+	public static final String REQUEST_HEADER_AUTHENTICATE_VALUE = "true";
 
 	public static boolean isListNullOrEmpty(Collection<?> data) {
 		return (data == null || data.isEmpty());
@@ -52,6 +55,11 @@ public class OPLUtils {
 				return true;
 		}
 		return false;
+	}
+	
+	
+	public static Double getPMTCalculationByLoanAmt(double roi, double tenure, double circularLoanAmount) {
+	    return roi / (1.0D - Math.pow(1.0D + roi, -tenure)) * circularLoanAmount * 12.0D;
 	}
 
 }

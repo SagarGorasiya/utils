@@ -1,0 +1,39 @@
+package com.opl.ans.utils.enums;
+
+public enum UserRoleMaster {
+
+	HEAD_OFFICE(5l, "Head Office"),
+	BRANCH_MAKER(8l, "Branch Maker"), 
+	BRANCH_CHECKER(9l, "Branch Checker"), 
+	ADMIN_MAKER(10l, "Admin Maker"),
+	ADMIN_CHECKER(11l, "Admin Checker"), 
+	SMECC(12l, "SMECC"), 
+	RO(13l, "RO"),
+	ZO(14l, "ZO");
+
+	private Long id;
+	private String value;
+
+	private UserRoleMaster(Long id, String value) {
+		this.id = id;
+		this.value = value;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public String getValue() {
+		return value;
+	}
+
+	public static UserRoleMaster fromId(Long v) {
+		for (UserRoleMaster c : UserRoleMaster.values()) {
+			if (c.id.equals(v)) {
+				return c;
+			}
+		}
+		throw new IllegalArgumentException(v != null ? v.toString() : null);
+	}
+
+}
