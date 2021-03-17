@@ -7,7 +7,7 @@ package com.opl.ans.utils.enums;
 public enum SchemeMaster {
 
 	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS"),
-	PADHO_PRADESH(2L, 8L, "Padho Pradesh", ""),
+	PADHO_PRADESH(2L, 8L, "Padho Pardesh", ""),
 	DR_AMBEDKAR_CENTRAL_SECTOR_SCHEME(3L, 8L, "Dr. Ambedkar Central Sector Scheme", ""),
 	PRADHAN_MANTRI_AWAS_YOJANA(4L, 3L, "Pradhan Mantri Awas Yojana", ""),
 	PRIME_MINISTER_EMPLOYMENT_GENERATION_PROGRAMME(5L, 6L, "Prime Minister's Employment Generation Programme", "PMEGP"),
