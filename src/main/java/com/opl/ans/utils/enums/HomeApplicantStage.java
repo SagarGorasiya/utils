@@ -6,17 +6,16 @@ public enum HomeApplicantStage {
 	IDENTITY_VERIFICATION(2, "Identity Verification"), 
 	PERSONAL_DETAILS(3, "Personal Details"),
 	CONSENT(4, "Consent"), 
-	BUREAU_DETAILS(5, "Bureau Details"), 
-	ITR(6, "ITR"), 
-	BANK_STATEMENT(7, "Bank Statement"), 
-	LOAN_DETAILS(8, "Loan Details"),
-	CREDIT_DETAILS(9, "Credit Details"), 
-	UPLOAD_DOCUMENTS(10, "Upload Documents"),
-	CO_APPLICANT_CREATION(11, "Co-Applicant Creation"), 
-	STAGE_LIST(12, "Stage List"), 
-	MATCHES(13, "Matches"),
-	BRANCH_SELECTION(14, "Branch Selection"), 
-	COMPLETED(15, "Completed");
+	ITR(5, "ITR"), 
+	BANK_STATEMENT(6, "Bank Statement"), 
+	LOAN_DETAILS(7, "Loan Details"),
+	CREDIT_DETAILS(8, "Credit Details"), 
+	UPLOAD_DOCUMENTS(9, "Upload Documents"),
+	CO_APPLICANT_CREATION(10, "Co-Applicant Creation"), 
+	STAGE_LIST(11, "Stage List"), 
+	MATCHES(12, "Matches"),
+	BRANCH_SELECTION(13, "Branch Selection"), 
+	COMPLETED(14, "Completed");
 
 	private Integer id;
 	private String value;
