@@ -1,15 +1,23 @@
 package com.opl.ans.utils.common;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 public class OPLUtils {
 
 	private static final Logger logger = LoggerFactory.getLogger(OPLUtils.class);
-	
+
 	public static final String REQUEST_HEADER_AUTHENTICATE = "req_auth";
 	public static final String REQUEST_HEADER_AUTHENTICATE_VALUE = "true";
 
@@ -56,53 +64,71 @@ public class OPLUtils {
 		}
 		return false;
 	}
-	
-	
+
 	public static Double getPMTCalculationByLoanAmt(double roi, double tenure, double circularLoanAmount) {
-	    return roi / (1.0D - Math.pow(1.0D + roi, -tenure)) * circularLoanAmount * 12.0D;
+		return roi / (1.0D - Math.pow(1.0D + roi, -tenure)) * circularLoanAmount * 12.0D;
 	}
-	
-	
+
 	public static Double convertRoundOffValue(Double finalLoanAmountNew) {
-	      logger.info("ENTER CONVERT RounfOFF Value======>"+finalLoanAmountNew);
-	   //THIS IS USE FOR BEFORE VALE DIGIT 3 IS BASED ON 500 CONDITION EX. 4714415.0 RES.4714000.0
-	    
-	      Double finalEligibleValue;
-	      Long firstDgt;
-	      if(finalLoanAmountNew!=null){
-	            String s1 = String.valueOf(finalLoanAmountNew);
-	            s1 = s1.substring(0, s1.indexOf('.'));
-	            Long val = 0l;
-	            Long l1 = 0l;
-	            String s2 = s1;
+		logger.info("ENTER CONVERT RounfOFF Value======>" + finalLoanAmountNew);
+		// THIS IS USE FOR BEFORE VALE DIGIT 3 IS BASED ON 500 CONDITION EX. 4714415.0
+		// RES.4714000.0
 
-	            val = Long.parseLong(s2);
-	            if (val > 3) {
-	                    s2 = String.valueOf(val);
-	                    logger.info("ACTUAL VALUE------->"+s2);
-	                if(s2.length() > 3){    
-	                    
-	                l1 = Long.parseLong(s2.substring(s2.length() - 3));
-	                if (l1 > 500) {
-	                    s2 = s2.substring(0, s2.length() - 3);
-	                    firstDgt = Long.parseLong(s2);
-	                    logger.info("IF VALUE IS MORE THEN--(500)----->>>>>" + firstDgt);
-	                    firstDgt++;
-	                } else {
-	                    s2 = s2.substring(0, s2.length() - 3);
-	                    firstDgt = Long.parseLong(s2);
-	                    // firstDgt = Long.parseLong(s2);
-	                    logger.info("IF VALUE IS Less THEN---(500)---->>>>>" + firstDgt);
-	                }
-	         
-	        s1= firstDgt.toString()+"000";
-	        finalEligibleValue = Double.parseDouble(s1);
-	        logger.info("FINAL ACTUAL VALUE AFTER ROUNDOFF---->>>>>" + finalEligibleValue);
-	        return finalEligibleValue;
-	      } 
-	            }
-	        }
-	      return finalLoanAmountNew; 
-	    }
+		Double finalEligibleValue;
+		Long firstDgt;
+		if (finalLoanAmountNew != null) {
+			String s1 = String.valueOf(finalLoanAmountNew);
+			s1 = s1.substring(0, s1.indexOf('.'));
+			Long val = 0l;
+			Long l1 = 0l;
+			String s2 = s1;
 
+			val = Long.parseLong(s2);
+			if (val > 3) {
+				s2 = String.valueOf(val);
+				logger.info("ACTUAL VALUE------->" + s2);
+				if (s2.length() > 3) {
+
+					l1 = Long.parseLong(s2.substring(s2.length() - 3));
+					if (l1 > 500) {
+						s2 = s2.substring(0, s2.length() - 3);
+						firstDgt = Long.parseLong(s2);
+						logger.info("IF VALUE IS MORE THEN--(500)----->>>>>" + firstDgt);
+						firstDgt++;
+					} else {
+						s2 = s2.substring(0, s2.length() - 3);
+						firstDgt = Long.parseLong(s2);
+						// firstDgt = Long.parseLong(s2);
+						logger.info("IF VALUE IS Less THEN---(500)---->>>>>" + firstDgt);
+					}
+
+					s1 = firstDgt.toString() + "000";
+					finalEligibleValue = Double.parseDouble(s1);
+					logger.info("FINAL ACTUAL VALUE AFTER ROUNDOFF---->>>>>" + finalEligibleValue);
+					return finalEligibleValue;
+				}
+			}
+		}
+		return finalLoanAmountNew;
+	}
+
+	public static void getJsonFileFromObject(Object calculationMultipleData, String fileName) {
+		ObjectMapper mapper = new ObjectMapper();
+		String jsonString = null;
+		try {
+			jsonString = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(calculationMultipleData);
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		Path path = Paths.get(fileName);
+		String contents = jsonString;
+
+		try {
+			Files.writeString(path, contents, StandardCharsets.UTF_8);
+		} catch (IOException ex) {
+		}
+
+	}
 }
