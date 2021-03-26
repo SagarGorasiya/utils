@@ -6,7 +6,10 @@ public enum EduProposalStatus {
 	SANCTIONED(2, "Sanctioned"), 
 	DISBURSED(3, "Disbursed"),
 	REJECT(4, "Reject"), 
-	HOLD(5, "Hold"); 
+	HOLD(5, "Hold"),
+	HOLD_AFTER_SANCTIONED(6, "Hold After Sanction"), 
+	REJECT_AFTER_SANCTIONED(7, "Reject After Sanction"), 
+	PARTIAL_DISBURSED(8, "Partial Disburse"); 
 
 	private Integer id;
 	private String value;

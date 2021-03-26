@@ -9,6 +9,8 @@ public class DataSourceProvider {
 	private static String password = null;
 	// private static String readReplicaDatabaseName = null;
 	private static final String URL_KEY = "ANS_DB_URL";
+	// for QA url
+//	private static final String URL_KEY = "ANS_DB_URL_QA";
 	private static final String USER_NAME_KEY = "ANS_DB_USER_NAME";
 	private static final String PASS_KEY = "ANS_DB_USER_PASS";
 	// private static final String READ_REPLICA_URL_KEY = "readReplicaUrl";
