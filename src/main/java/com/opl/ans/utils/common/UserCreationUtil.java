@@ -18,6 +18,7 @@ public class UserCreationUtil {
     public static final Integer MSME = 1;
     public static final Integer PERSONAL_LOAN = 3;
     public static final Integer HOME_LOAN = 5;
+    public static final Integer EDUCATION_LOAN = 9;
     public static final Integer AUTO_LOAN = 8;
     public static final Integer MUDRA_LOAN = 10;
     public static final Integer EDFS_LOAN = 21;
@@ -35,13 +36,18 @@ public class UserCreationUtil {
     public static final Long USER_EXCEL_LIST_FOR_PL = 638l;
     public static final Long TIER_EXCEL_LIST_FOR_PL = 639l;
 
-    public static final Long BRANCH_EXCEL_LIST_FOR_HL = 640l;
-    public static final Long USER_EXCEL_LIST_FOR_HL = 641l;
-    public static final Long TIER_EXCEL_LIST_FOR_HL = 642l;
 
     public static final Long BRANCH_EXCEL_LIST_FOR_AL = 643l;
     public static final Long USER_EXCEL_LIST_FOR_AL = 644l;
     public static final Long TIER_EXCEL_LIST_FOR_AL = 645l;
+
+    public static final Long BRANCH_EXCEL_LIST_FOR_EL = 680L;
+    public static final Long USER_EXCEL_LIST_FOR_EL = 681L;
+    public static final Long TIER_EXCEL_LIST_FOR_EL = 682L;
+
+    public static final Long BRANCH_EXCEL_LIST_FOR_HL = 683l;
+    public static final Long USER_EXCEL_LIST_FOR_HL = 684l;
+    public static final Long TIER_EXCEL_LIST_FOR_HL = 685l;
 
     public static final List<String> URLS_BRFORE_LOGIN  = new ArrayList<String>(8);
 
