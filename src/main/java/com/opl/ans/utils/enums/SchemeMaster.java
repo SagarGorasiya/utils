@@ -13,7 +13,7 @@ public enum SchemeMaster {
 	PRIME_MINISTER_EMPLOYMENT_GENERATION_PROGRAMME(5L, 6L, "Prime Minister's Employment Generation Programme", "PMEGP"),
 	AGRICLINICS_AGRIBUSINESS_CENTERS_SCHEME(6L, 6L, "Agriclinics And Agribusiness Centers Scheme", "ACABC"),
 	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 6L, "Agricultural Marketing Infrastructure", "AMI"),
-	WEAVER_CREDIT_CARD(8L, 6L, "Weaver Credit Card", "");
+	WEAVER_CREDIT_CARD(8L, 4L, "Star Weaver Mudra Scheme", "SWMC");
 
 	private final Long id;
 	private final Long loanMasterId;
