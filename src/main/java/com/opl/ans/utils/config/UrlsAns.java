@@ -49,8 +49,12 @@ public class UrlsAns {
 		REPORTS(12, "reports"), DMS(14, "dms"), SCORING_RETAIL(15, "scoring_retail"), ITR_RETAIL(16, "itr_retail"),
 		OTP(17, "otp"), PROFILE(18, "profile"), ITRSCRAPE(19, "itrscrape"), ITRSCRAPEPDF(20, "itrscrapepdf"),
 		LOANS(21, "loans"), LOANS_RETAIL(22, "loans_retail"), AADHAR(23, "aadhar"), SCHEME_MASTER(24, "scheme_master"),
-		REPORTS_RETAIL(25, "reports_retail"), CIBIL_RETAIL(26, "cibil_retail"), PRODUCT(27, "product");// PAYMENT_GATEWAY(13,
-																													// "payment_gateway"),
+		REPORTS_RETAIL(25, "reports_retail"), CIBIL_RETAIL(26, "cibil_retail"), PRODUCT(27, "product"),
+		LOANS_MSME(28, "loans_msme"), ANALYZER_MSME(29, "analyzer_msme"), SCORING_MSME(30, "scoring_msme"), ITR_MSME(31, "itr_msme"),
+		MATCHENGINE_MSME(32, "matchengine_msme"), REPORTS_MSME(33, "reports_msme"), CIBIL_MSME(34, "cibil_msme");
+		
+		// PAYMENT_GATEWAY(13,
+		// "payment_gateway"),
 
 		UrlType(int id, String portUrl) {
 			this.id = id;
@@ -87,7 +91,16 @@ public class UrlsAns {
 		DOMAIN_URL_ANALYZERREPORTS(53, "domainUrlAnalyzerReports"), DOMAIN_URL_LOANS(54, "domainUrlloans"),
 		DOMAIN_URL_LOANS_RETAIL(55, "domainUrlLoansRetail"), DOMAIN_URL_AADHAR(56, "domainUrlAadhar"),
 		DOMAIN_URL_SCHEME(56, "domainUrlScheme"), DOMAIN_URL_REPORTS_RETAIL(57, "domainUrlreports"),
-		DOMAIN_URL_CIBIL_RETAIL(58, "domainUrlCibilRetail"),DOMAIN_URL_PRODUCT(58, "domainUrlProduct");
+		DOMAIN_URL_CIBIL_RETAIL(58, "domainUrlCibilRetail"),DOMAIN_URL_PRODUCT(59, "domainUrlProduct"),
+		DOMAIN_URL_MATCHENGINE_MSME(60, "domainUrlmatchengineMsme"),
+		DOMAIN_URL_ANALYZER_MSME(61, "domainUrlanalyzerMsme"),
+		DOMAIN_URL_LOANS_MSME(62, "domainUrlLoansMsme"),
+		DOMAIN_URL_SCORING_MSME(63, "domainUrlscoringMsme"),
+		DOMAIN_URL_ITR_MSME(64, "domainUrlitrMsme"),
+		DOMAIN_URL_REPORTS_MSME(65, "domainUrlReportsMsme"),
+		DOMAIN_URL_CIBIL_MSME(66, "domainUrlCibilMsme");
+		
+		
 
 		DomainUrlType(int id, String portUrl) {
 
