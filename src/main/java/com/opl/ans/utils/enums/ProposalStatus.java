@@ -1,6 +1,6 @@
 package com.opl.ans.utils.enums;
 
-public enum EduProposalStatus {
+public enum ProposalStatus {
 	
 	COMPLETED(1, "Completed"), 
 	SANCTIONED(2, "Sanctioned"), 
@@ -14,7 +14,7 @@ public enum EduProposalStatus {
 	private Integer id;
 	private String value;
 
-	private EduProposalStatus(Integer id, String value) {
+	private ProposalStatus(Integer id, String value) {
 		this.id = id;
 		this.value = value;
 	}
@@ -27,8 +27,8 @@ public enum EduProposalStatus {
 		return value;
 	}
 
-	public static EduProposalStatus fromId(Integer v) {
-		for (EduProposalStatus c : EduProposalStatus.values()) {
+	public static ProposalStatus fromId(Integer v) {
+		for (ProposalStatus c : ProposalStatus.values()) {
 			if (c.id.equals(v)) {
 				return c;
 			}
@@ -36,8 +36,8 @@ public enum EduProposalStatus {
 		throw new IllegalArgumentException(v != null ? v.toString() : null);
 	}
 
-	public static EduProposalStatus[] getAll() {
-		return EduProposalStatus.values();
+	public static ProposalStatus[] getAll() {
+		return ProposalStatus.values();
 	}
 
 }
