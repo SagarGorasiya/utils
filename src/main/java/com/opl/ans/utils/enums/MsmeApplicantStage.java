@@ -1,0 +1,48 @@
+package com.opl.ans.utils.enums;
+
+public enum MsmeApplicantStage {
+
+	MCQ(1, "MCQ"), 
+	IDENTITY_VERIFICATION(2, "Identity Verification"), 
+	PERSONAL_DETAILS(3, "Personal Details"),
+	ITR(4, "ITR"), 
+	BANK_STATEMENT(5, "Bank Statement"), 
+	LOAN_DETAILS(6, "Loan Details"),
+	BUREAU_DETAILS(7, "Bureau Details"),
+	CREDIT_DETAILS(8, "Credit Details"), 
+	UPLOAD_DOCUMENTS(9, "Upload Documents"),
+	APPLICANT_DETAILS(10, "Applicant Details"), 
+	MATCHES(11, "Matches"),
+	BRANCH_SELECTION(12, "Branch Selection"), 
+	COMPLETED(13, "Completed");
+
+	private Integer id;
+	private String value;
+
+	private MsmeApplicantStage(Integer id, String value) {
+		this.id = id;
+		this.value = value;
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public String getValue() {
+		return value;
+	}
+
+	public static MsmeApplicantStage fromId(Integer v) {
+		for (MsmeApplicantStage c : MsmeApplicantStage.values()) {
+			if (c.id.equals(v)) {
+				return c;
+			}
+		}
+		throw new IllegalArgumentException(v != null ? v.toString() : null);
+	}
+
+	public static MsmeApplicantStage[] getAll() {
+		return MsmeApplicantStage.values();
+	}
+
+}
