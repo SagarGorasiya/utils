@@ -98,7 +98,8 @@ public class UrlsAns {
 		DOMAIN_URL_SCORING_MSME(63, "domainUrlscoringMsme"),
 		DOMAIN_URL_ITR_MSME(64, "domainUrlitrMsme"),
 		DOMAIN_URL_REPORTS_MSME(65, "domainUrlReportsMsme"),
-		DOMAIN_URL_CIBIL_MSME(66, "domainUrlCibilMsme");
+		DOMAIN_URL_CIBIL_MSME(66, "domainUrlCibilMsme"),
+		DOMAIN_URL_SCORING(66, "domainUrlScoring");
 		
 		
 
