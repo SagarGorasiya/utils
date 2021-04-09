@@ -51,7 +51,7 @@ public class UrlsAns {
 		LOANS(21, "loans"), LOANS_RETAIL(22, "loans_retail"), AADHAR(23, "aadhar"), SCHEME_MASTER(24, "scheme_master"),
 		REPORTS_RETAIL(25, "reports_retail"), CIBIL_RETAIL(26, "cibil_retail"), PRODUCT(27, "product"),
 		LOANS_MSME(28, "loans_msme"), ANALYZER_MSME(29, "analyzer_msme"), SCORING_MSME(30, "scoring_msme"), ITR_MSME(31, "itr_msme"),
-		MATCHENGINE_MSME(32, "matchengine_msme"), REPORTS_MSME(33, "reports_msme"), CIBIL_MSME(34, "cibil_msme");
+		MATCHENGINE_MSME(32, "matchengine_msme"), REPORTS_MSME(33, "reports_msme"), CIBIL_MSME(34, "cibil_msme"),SCORING(27, "scoring"),;
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -98,7 +98,8 @@ public class UrlsAns {
 		DOMAIN_URL_SCORING_MSME(63, "domainUrlscoringMsme"),
 		DOMAIN_URL_ITR_MSME(64, "domainUrlitrMsme"),
 		DOMAIN_URL_REPORTS_MSME(65, "domainUrlReportsMsme"),
-		DOMAIN_URL_CIBIL_MSME(66, "domainUrlCibilMsme");
+		DOMAIN_URL_CIBIL_MSME(66, "domainUrlCibilMsme"),
+		DOMAIN_URL_SCORING(66, "domainUrlScoring");
 		
 		
 
