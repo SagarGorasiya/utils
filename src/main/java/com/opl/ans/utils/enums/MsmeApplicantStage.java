@@ -14,7 +14,12 @@ public enum MsmeApplicantStage {
 	APPLICANT_DETAILS(10, "Applicant Details"), 
 	MATCHES(11, "Matches"),
 	BRANCH_SELECTION(12, "Branch Selection"), 
-	COMPLETED(13, "Completed");
+	COMPLETED(13, "Completed"),
+	MUDRA_GSTIN_LIST_DETAILS(14, "Mudra GSTIN List Details"),
+	MUDRA_GST_DETAILS(15, "Mudra GST Details"),
+	MUDRA_BUSINESS_DETAILS(16, "Mudra Business Details"),
+	MUDRA_ASSOCIATE_CONCERN(17, "Mudra Associate Concerns"),
+	MUDRA_BUSINESS_LOAN_DETAILS(18, "Mudra Business Loan Details");
 
 	private Integer id;
 	private String value;
