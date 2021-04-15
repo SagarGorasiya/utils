@@ -3,7 +3,8 @@ package com.opl.ans.utils.enums;
 public enum UserRoleMaster {
 
 	HEAD_OFFICE(5l, "Head Office"),
-	BRANCH_MAKER(8l, "Branch Maker"), 
+	BRANCH_OFFICE(6l,"Branch Officer"),
+	BRANCH_MAKER(8l, "Branch Maker"),
 	BRANCH_CHECKER(9l, "Branch Checker"), 
 	ADMIN_MAKER(10l, "Admin Maker"),
 	ADMIN_CHECKER(11l, "Admin Checker"), 
