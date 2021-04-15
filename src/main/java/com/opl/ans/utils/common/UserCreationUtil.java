@@ -48,6 +48,10 @@ public class UserCreationUtil {
     public static final Long BRANCH_EXCEL_LIST_FOR_HL = 683l;
     public static final Long USER_EXCEL_LIST_FOR_HL = 684l;
     public static final Long TIER_EXCEL_LIST_FOR_HL = 685l;
+    
+    public static final Long BRANCH_EXCEL_LIST_FOR_BL = 691l; // Loans for bussiness activity
+    public static final Long USER_EXCEL_LIST_FOR_BL = 692l;
+    public static final Long TIER_EXCEL_LIST_FOR_BL = 693l;
 
     public static final List<String> URLS_BRFORE_LOGIN  = new ArrayList<String>(8);
 
