@@ -103,5 +103,49 @@ public class OPLUtils {
 		}
 		return finalLoanAmountNew;
 	}
+	
+	/**
+	 * Accepts double value like 14.55 and return 10 and if 15 than 20
+	 * 
+	 * @param finalLoanAmountNew
+	 * @return
+	 */
+	public static Double convertRoundOffValueToTen(Double finalLoanAmountNew) {
+
+		Double finalEligibleValue;
+		Long firstDgt;
+		if (finalLoanAmountNew != null) {
+
+			String s1 = String.valueOf(finalLoanAmountNew);
+			s1 = s1.substring(0, s1.indexOf('.'));
+
+			Long val = 0l;
+			Long l1 = 0l;
+			String s2 = s1;
+
+			val = Long.parseLong(s2);
+			if (val > 1) {
+				s2 = String.valueOf(val);
+				if (s2.length() > 1) {
+
+					l1 = Long.parseLong(s2.substring(s2.length() - 1));
+
+					if (l1 > 4) {
+						s2 = s2.substring(0, s2.length() - 1);
+						firstDgt = Long.parseLong(s2);
+						firstDgt++;
+					} else {
+						s2 = s2.substring(0, s2.length() - 1);
+						firstDgt = Long.parseLong(s2);
+					}
+
+					s1 = firstDgt.toString() + "0";
+					finalEligibleValue = Double.parseDouble(s1);
+					return finalEligibleValue;
+				}
+			}
+		}
+		return finalLoanAmountNew;
+	}
 
 }
