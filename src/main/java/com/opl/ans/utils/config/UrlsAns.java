@@ -51,7 +51,8 @@ public class UrlsAns {
 		LOANS(21, "loans"), LOANS_RETAIL(22, "loans_retail"), AADHAR(23, "aadhar"), SCHEME_MASTER(24, "scheme_master"),
 		REPORTS_RETAIL(25, "reports_retail"), CIBIL_RETAIL(26, "cibil_retail"), PRODUCT(27, "product"),
 		LOANS_MSME(28, "loans_msme"), ANALYZER_MSME(29, "analyzer_msme"), SCORING_MSME(30, "scoring_msme"), ITR_MSME(31, "itr_msme"),
-		MATCHENGINE_MSME(32, "matchengine_msme"), REPORTS_MSME(33, "reports_msme"), CIBIL_MSME(34, "cibil_msme"),SCORING(27, "scoring"),;
+		MATCHENGINE_MSME(32, "matchengine_msme"), REPORTS_MSME(33, "reports_msme"), CIBIL_MSME(34, "cibil_msme"),SCORING(35, "scoring"),
+		THIRDPARTY_MSME(36, "thirdparty_msme");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
