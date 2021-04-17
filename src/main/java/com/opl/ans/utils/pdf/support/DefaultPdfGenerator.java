@@ -22,6 +22,9 @@ import org.apache.fop.apps.FOUserAgent;
 import org.apache.fop.apps.Fop;
 import org.apache.fop.apps.FopFactory;
 import org.apache.fop.apps.MimeConstants;
+import org.apache.fop.events.Event;
+import org.apache.fop.events.EventListener;
+import org.apache.fop.events.model.EventSeverity;
 import org.apache.velocity.Template;
 import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.VelocityEngine;
@@ -88,6 +91,23 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 	////////////////////////////////////////////////////////////////////////////
 	// Helper methods
 
+	private static class InvalidPropertyEventListener implements EventListener {
+
+		/**
+		 * Continues processing even if an <code>invalidProperty</code> runtimeException was thrown
+		 * during FO to PDF transformation.
+		 * <p>
+		 * Descends the event's severity level to WARN to avoid the exception throwing.
+		 *
+		 * @param event The event to be processed.
+		 */
+		public void processEvent(Event event) {
+			if ("org.apache.fop.fo.FOValidationEventProducer.invalidProperty".equals(event.getEventID())) {
+				event.setSeverity(EventSeverity.WARN);
+			}
+		}
+	}
+
 	private String generateFO(String tplPath, Map<String, Object> parameters) throws Exception {
 		VelocityContext vc = new VelocityContext(parameters);
 		
@@ -118,6 +138,7 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 		if(StringUtils.isNotBlank(request.getBaseUrl())) {
 			fua.setBaseURL(request.getBaseUrl());
 		}
+		fua.getEventBroadcaster().addEventListener(new InvalidPropertyEventListener());
 		return fua;
 	}
 }
