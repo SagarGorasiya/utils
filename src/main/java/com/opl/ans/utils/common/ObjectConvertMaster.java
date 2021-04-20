@@ -27,6 +27,11 @@ public class ObjectConvertMaster {
 				if (obj instanceof BigInteger) {
 					BigInteger value = (BigInteger) obj;
 					return value.longValue();
+				} else if (obj instanceof Integer) {
+					Integer value = toInteger(obj);
+					if(value != null) {
+						return value.longValue();
+					}
 				} else {
 					return (Long) obj;
 				}
