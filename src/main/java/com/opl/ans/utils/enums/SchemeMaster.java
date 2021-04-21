@@ -14,7 +14,8 @@ public enum SchemeMaster {
 	AGRICLINICS_AGRIBUSINESS_CENTERS_SCHEME(6L, 6L, "Agriclinics And Agribusiness Centers Scheme", "ACABC",0),
 	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 6L, "Agricultural Marketing Infrastructure", "AMI",0),
 	WEAVER_CREDIT_CARD(8L, 4L, "Star Weaver Mudra Scheme", "SWMC",1),
-	PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, "Pradhan Mantri MUDRA Yojna", "PMMY", 10);
+	PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, "Pradhan Mantri MUDRA Yojna", "PMMY", 10),
+	PM_SVANIDHI(10L, 4L, "Pradhan Mantri Street Vendor Aatmanirbhar Svanidhi Scheme", "PM SVANidhi", 1);
 
 	private final Long id;
 	private final Long loanMasterId;
@@ -71,6 +72,8 @@ public enum SchemeMaster {
 			return WEAVER_CREDIT_CARD;
 		case 9:
 			return PRADHAN_MANTRI_MUDRA_YOJNA;
+		case 10:
+			return PM_SVANIDHI;
 		default:
 			return null;
 		}
