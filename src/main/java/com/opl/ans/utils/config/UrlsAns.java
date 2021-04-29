@@ -52,7 +52,13 @@ public class UrlsAns {
 		REPORTS_RETAIL(25, "reports_retail"), CIBIL_RETAIL(26, "cibil_retail"), PRODUCT(27, "product"),
 		LOANS_MSME(28, "loans_msme"), ANALYZER_MSME(29, "analyzer_msme"), SCORING_MSME(30, "scoring_msme"), ITR_MSME(31, "itr_msme"),
 		MATCHENGINE_MSME(32, "matchengine_msme"), REPORTS_MSME(33, "reports_msme"), CIBIL_MSME(34, "cibil_msme"),SCORING(35, "scoring"),
-		THIRDPARTY_MSME(36, "thirdparty_msme");
+		THIRDPARTY_MSME(36, "thirdparty_msme"),
+		LOANS_AGRI(37,"loans_agri"),
+		ANALYZER_AGRI(38,"analyzer_agri"),
+		ITR_AGRI(39,"itr_agri"),
+		MATCHENGINE_AGRI(40,"matchengine_agri"),
+		CIBIL_AGRI(41,"cibil_agri"),
+		PROPOSAL_AGRI(42,"proposal_agri");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -100,7 +106,13 @@ public class UrlsAns {
 		DOMAIN_URL_ITR_MSME(64, "domainUrlitrMsme"),
 		DOMAIN_URL_REPORTS_MSME(65, "domainUrlReportsMsme"),
 		DOMAIN_URL_CIBIL_MSME(66, "domainUrlCibilMsme"),
-		DOMAIN_URL_SCORING(66, "domainUrlScoring");
+		DOMAIN_URL_SCORING(67, "domainUrlScoring"),
+		DOMAIN_URL_LOANS_AGRI(68,"domainUrlLoansAgri"),
+		DOMAIN_URL_ANALYZER_AGRI(69,"domainUrlAnalyzerAgri"),
+		DOMAIN_URL_ITR_AGRI(70,"domainUrlItrAgri"),
+		DOMAIN_URL_MATCH_ENGINE_AGRI(71,"domainUrlMatchengineAgri"),
+		DOMAIN_URL_CIBIL_AGRI(72,"domainUrlCibilAgri"),
+		DOMAIN_URL_PROPOSAL_AGRI(73,"domainUrlProposalAgri");
 		
 		
 
