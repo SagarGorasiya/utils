@@ -147,5 +147,17 @@ public class OPLUtils {
 		}
 		return finalLoanAmountNew;
 	}
+	
+	public static boolean isNumeric(String strNum) {
+		if (isObjectNullOrEmpty(strNum)) {
+			return false;
+		}
+		try {
+			Double.parseDouble(strNum);
+		} catch (NumberFormatException nfe) {
+			return false;
+		}
+		return true;
+	}
 
 }
