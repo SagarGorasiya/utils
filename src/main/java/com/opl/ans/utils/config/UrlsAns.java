@@ -58,7 +58,7 @@ public class UrlsAns {
 		ITR_AGRI(39,"itr_agri"),
 		MATCHENGINE_AGRI(40,"matchengine_agri"),
 		CIBIL_AGRI(41,"cibil_agri"),
-		PROPOSAL_AGRI(42,"proposal_agri");
+		PROPOSAL_AGRI(42,"proposal_agri"),THIRDPARTY_AGRI(36, "thirdparty_agri");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
