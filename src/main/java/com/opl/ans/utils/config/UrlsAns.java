@@ -58,7 +58,8 @@ public class UrlsAns {
 		ITR_AGRI(39,"itr_agri"),
 		MATCHENGINE_AGRI(40,"matchengine_agri"),
 		CIBIL_AGRI(41,"cibil_agri"),
-		PROPOSAL_AGRI(42,"proposal_agri"),THIRDPARTY_AGRI(43, "thirdparty_agri"),VOTER(44, "voter");
+		PROPOSAL_AGRI(42,"proposal_agri"),THIRDPARTY_AGRI(43, "thirdparty_agri"),
+		VOTER(44, "voter"),ANS_LOGS(45,"ans_logs");;
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -112,7 +113,8 @@ public class UrlsAns {
 		DOMAIN_URL_ITR_AGRI(70,"domainUrlItrAgri"),
 		DOMAIN_URL_MATCH_ENGINE_AGRI(71,"domainUrlMatchengineAgri"),
 		DOMAIN_URL_CIBIL_AGRI(72,"domainUrlCibilAgri"),
-		DOMAIN_URL_PROPOSAL_AGRI(73,"domainUrlProposalAgri"),DOMAIN_URL_VOTER(74, "domainUrlVoter");
+		DOMAIN_URL_PROPOSAL_AGRI(73,"domainUrlProposalAgri"),
+		DOMAIN_URL_VOTER(74, "domainUrlVoter"),DOMAIN_URL_ANS_LOGS(76,"domainUrlAnsLogs");
 		
 		
 
