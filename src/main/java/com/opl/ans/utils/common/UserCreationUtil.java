@@ -54,7 +54,8 @@ public class UserCreationUtil {
     public static final Long TIER_EXCEL_LIST_FOR_BL = 693l;
     
     public static final Long BRANCH_EXCEL_LIST_FOR_COMMON=705l;
-
+    public static final Long USER_EXCEL_LIST_FOR_COMMON=717l;
+    
     public static final List<String> URLS_BRFORE_LOGIN  = new ArrayList<String>(8);
 
     public static final String INVALID_REQUEST = "Invalid Request";
