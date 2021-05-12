@@ -1,15 +1,22 @@
 package com.opl.ans.utils.common;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.Arrays;
 import java.util.Base64;
+import java.util.ResourceBundle;
 
 import javax.crypto.*;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import javax.persistence.AttributeConverter;
 import javax.persistence.Convert;
+import javax.script.ScriptEngine;
+import javax.script.ScriptEngineManager;
+import javax.script.ScriptException;
 
 import org.apache.commons.codec.binary.Hex;
 import org.slf4j.Logger;
@@ -22,7 +29,7 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 	private static final String KEY = "C@p!ta@W0rld#AES";
 	private static final String SECRET = "26f1ac75f77c22ebc66e2359c13ea9955ebd5e2bd7fbe50e5b3ac2977a772302";
 
-	private static final Logger logger = LoggerFactory.getLogger(EncryptionUtils.class);
+	private static final Logger logger = (Logger) LoggerFactory.getLogger(EncryptionUtils.class);
 
 	public String convertToDatabaseColumn(String plainText) {
 		// do some encryption
@@ -107,7 +114,7 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 				return new String(Hex.encodeHex(ciphertextBytes));
 			}
 		} catch (Exception e) {
-			logger.error("error while encrypting data : " + plainText, e);
+			logger.error("error while encrypting data : {}" + plainText, e);
 		}
 		return null;
 	}
@@ -177,5 +184,29 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 			result[1] = Arrays.copyOfRange(generatedData, keyLength, keyLength + ivLength);
 
 		return result;
+	}
+
+	public static String encryptText(String plainText) {
+		FileReader cryptoMinJs = null;
+		EncryptionRequest result = new EncryptionRequest();
+		try {
+			ClassLoader classLoader = EncryptionUtils.class.getClassLoader();
+			File file = new File(classLoader.getResource("/apps/services/common/crypto-js.min.js").getFile());
+			cryptoMinJs = new FileReader(file);
+
+			ScriptEngineManager factory = new ScriptEngineManager();
+			ScriptEngine engine = factory.getEngineByName("JavaScript");
+			engine.put("result", result);
+			String js = "enc=CryptoJS.AES.encrypt('" + plainText + "','" + SECRET + "'); result.setValue(enc);";
+			engine.eval(cryptoMinJs);
+			engine.eval(js);
+		} catch (FileNotFoundException e) {
+			logger.error("File not found exception");
+		} catch (ScriptException e) {
+			logger.error("Script convert exception");
+		}
+
+		return result.getValue();
+
 	}
 }
