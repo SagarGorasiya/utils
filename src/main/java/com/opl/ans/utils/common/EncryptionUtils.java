@@ -190,9 +190,10 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 		FileReader cryptoMinJs = null;
 		EncryptionRequest result = new EncryptionRequest();
 		try {
-			ClassLoader classLoader = EncryptionUtils.class.getClassLoader();
-			File file = new File(classLoader.getResource("/apps/services/common/crypto-js.min.js").getFile());
-			cryptoMinJs = new FileReader(file);
+			// For Local use
+//			ClassLoader classLoader = EncryptionUtils.class.getClassLoader();
+//			File file = new File(classLoader.getResource("crypto-js.min.js").getFile());
+			cryptoMinJs = new FileReader("/apps/services/common/crypto-js.min.js");
 
 			ScriptEngineManager factory = new ScriptEngineManager();
 			ScriptEngine engine = factory.getEngineByName("JavaScript");
