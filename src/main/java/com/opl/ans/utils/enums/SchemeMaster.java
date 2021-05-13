@@ -17,7 +17,6 @@ public enum SchemeMaster {
 	PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, "Pradhan Mantri MUDRA Yojna", "PMMY", 1),
 	PM_SVANIDHI(10L, 4L, "Pradhan Mantri Street Vendor Aatmanirbhar Nidhi Scheme", "PM SVANidhi", 1),
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_URBAN_LIVELIHOODS_MISSION(11L, 5L, "Deendayal Antyodaya Yojana - National Urban Livelihoods Mission", "DAY-NULM", 12);
-//	AGRI_CLINICS_AND_BUSINESS_CENTERS(11L, 4L, "Agri Clinics And Agri Business Centers", "ACABC", 11);
 
 	private final Long id;
 	private final Long loanMasterId;
@@ -76,6 +75,8 @@ public enum SchemeMaster {
 			return PRADHAN_MANTRI_MUDRA_YOJNA;
 		case 10:
 			return PM_SVANIDHI;
+		case 11:
+			return DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_URBAN_LIVELIHOODS_MISSION;
 		default:
 			return null;
 		}

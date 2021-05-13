@@ -46,7 +46,7 @@ public enum LoanType {
 			return BUSINESS_ACTIVITY;
 		case 6:
 			return AGRICULTURE_INFRASTRUCTURE;
-		case 7:
+		case 5:
 			return LIVELIHOODS_LOAN;
 		default:
 			return null;
