@@ -7,7 +7,8 @@ public enum LoanType {
     WORKING_CAPITAL(1, "Working Capital", "Working Capital"),
     TERM_LOAN(2, "Term Loan", "Term Loan"),
     BUSINESS_ACTIVITY(4, "Business Activity", "Business Activity"),
-    AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure");
+    AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure"),
+	LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans");
 
 	private final Integer id;
 	private final String value;
@@ -45,6 +46,8 @@ public enum LoanType {
 			return BUSINESS_ACTIVITY;
 		case 6:
 			return AGRICULTURE_INFRASTRUCTURE;
+		case 7:
+			return LIVELIHOODS_LOAN;
 		default:
 			return null;
 		}

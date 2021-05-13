@@ -15,7 +15,8 @@ public enum SchemeMaster {
 	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 6L, "Agricultural Marketing Infrastructure", "AMI",11),
 	WEAVER_CREDIT_CARD(8L, 4L, "Star Weaver Mudra Scheme", "SWMC",1),
 	PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, "Pradhan Mantri MUDRA Yojna", "PMMY", 1),
-	PM_SVANIDHI(10L, 4L, "Pradhan Mantri Street Vendor Aatmanirbhar Nidhi Scheme", "PM SVANidhi", 1);
+	PM_SVANIDHI(10L, 4L, "Pradhan Mantri Street Vendor Aatmanirbhar Nidhi Scheme", "PM SVANidhi", 1),
+	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_URBAN_LIVELIHOODS_MISSION(11L, 5L, "Deendayal Antyodaya Yojana - National Urban Livelihoods Mission", "DAY-NULM", 12);
 //	AGRI_CLINICS_AND_BUSINESS_CENTERS(11L, 4L, "Agri Clinics And Agri Business Centers", "ACABC", 11);
 
 	private final Long id;
