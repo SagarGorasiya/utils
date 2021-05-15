@@ -1,0 +1,47 @@
+package com.opl.ans.utils.enums;
+
+public enum LivelihoodApplicantStage {
+
+	MCQ(1, "MCQ"),
+	SELF_HELP_GROUP_DETAILS(2, "Self Help Group Details"),
+	IDENTITY_VERIFICATION(3, "Identity Verification"),
+	LOAN_DETAILS(4, "Loan Details"),
+	BUREAU_DETAILS(5, "Bureau Details"),
+	CREDIT_DETAILS(6, "Credit Details"),
+	UPLOAD_DOCUMENTS(7, "Upload Documents"),
+	APPLICANT_DETAILS(8, "Applicant Details"), 
+	MATCHES(9, "Matches"),
+	BRANCH_SELECTION(10, "Branch Selection"), 
+	COMPLETED(11, "Completed");
+	
+
+	private Integer id;
+	private String value;
+
+	private LivelihoodApplicantStage(Integer id, String value) {
+		this.id = id;
+		this.value = value;
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public String getValue() {
+		return value;
+	}
+
+	public static LivelihoodApplicantStage fromId(Integer v) {
+		for (LivelihoodApplicantStage c : LivelihoodApplicantStage.values()) {
+			if (c.id.equals(v)) {
+				return c;
+			}
+		}
+		throw new IllegalArgumentException(v != null ? v.toString() : null);
+	}
+
+	public static LivelihoodApplicantStage[] getAll() {
+		return LivelihoodApplicantStage.values();
+	}
+
+}
