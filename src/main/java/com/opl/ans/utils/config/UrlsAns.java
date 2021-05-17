@@ -64,7 +64,8 @@ public class UrlsAns {
 		MATCHENGINE_LIVELIHOOD(47,"matchengine_livelihood"),
 		ANALYZER_LIVELIHOOD(48,"analyzer_livelihood"),
 		CIBIL_LIVELIHOOD(49,"cibil_livelihood"),
-		PROPOSAL_LIVELIHOOD(50,"proposal_livelihood");
+		PROPOSAL_LIVELIHOOD(50,"proposal_livelihood"),
+		CONSENT(51,"consent");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -124,7 +125,8 @@ public class UrlsAns {
 		DOMAIN_URL_ANALYZER_LIVELIHOOD(78, "domainUrlAnalyzerLivelihood"),
 		DOMAIN_URL_MATCHENGINE_LIVELIHOOD(79, "domainUrlMatchengineLivelihood"),
 		DOMAIN_URL_CIBIL_LIVELIHOOD(80, "domainUrlCibilLivelihood"),
-		DOMAIN_URL_PROPOSAL_LIVELIHOOD(81, "domainUrlProposalLivelihood");
+		DOMAIN_URL_PROPOSAL_LIVELIHOOD(81, "domainUrlProposalLivelihood"),
+		DOMAIN_URL_CONSENT(82,"domainUrlConsent");
 		
 		
 
