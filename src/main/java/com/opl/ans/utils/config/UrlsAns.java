@@ -59,7 +59,13 @@ public class UrlsAns {
 		MATCHENGINE_AGRI(40,"matchengine_agri"),
 		CIBIL_AGRI(41,"cibil_agri"),
 		PROPOSAL_AGRI(42,"proposal_agri"),THIRDPARTY_AGRI(43, "thirdparty_agri"),
-		VOTER(44, "voter"),ANS_LOGS(45,"ans_logs");;
+		VOTER(44, "voter"),ANS_LOGS(45,"ans_logs"),
+		LOANS_LIVELIHOOD(46,"loans_livelihood"),
+		MATCHENGINE_LIVELIHOOD(47,"matchengine_livelihood"),
+		ANALYZER_LIVELIHOOD(48,"analyzer_livelihood"),
+		CIBIL_LIVELIHOOD(49,"cibil_livelihood"),
+		PROPOSAL_LIVELIHOOD(50,"proposal_livelihood"),
+		CONSENT(51,"consent");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -114,7 +120,13 @@ public class UrlsAns {
 		DOMAIN_URL_MATCH_ENGINE_AGRI(71,"domainUrlMatchengineAgri"),
 		DOMAIN_URL_CIBIL_AGRI(72,"domainUrlCibilAgri"),
 		DOMAIN_URL_PROPOSAL_AGRI(73,"domainUrlProposalAgri"),
-		DOMAIN_URL_VOTER(74, "domainUrlVoter"),DOMAIN_URL_ANS_LOGS(76,"domainUrlAnsLogs");
+		DOMAIN_URL_VOTER(74, "domainUrlVoter"),DOMAIN_URL_ANS_LOGS(76,"domainUrlAnsLogs"),
+		DOMAIN_URL_LOANS_LIVELIHOOD(77, "domainUrlLoansLivelihood"),
+		DOMAIN_URL_ANALYZER_LIVELIHOOD(78, "domainUrlAnalyzerLivelihood"),
+		DOMAIN_URL_MATCHENGINE_LIVELIHOOD(79, "domainUrlMatchengineLivelihood"),
+		DOMAIN_URL_CIBIL_LIVELIHOOD(80, "domainUrlCibilLivelihood"),
+		DOMAIN_URL_PROPOSAL_LIVELIHOOD(81, "domainUrlProposalLivelihood"),
+		DOMAIN_URL_CONSENT(82,"domainUrlConsent");
 		
 		
 
