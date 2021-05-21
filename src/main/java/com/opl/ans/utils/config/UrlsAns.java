@@ -65,7 +65,7 @@ public class UrlsAns {
 		ANALYZER_LIVELIHOOD(48,"analyzer_livelihood"),
 		CIBIL_LIVELIHOOD(49,"cibil_livelihood"),
 		PROPOSAL_LIVELIHOOD(50,"proposal_livelihood"),
-		CONSENT(51,"consent");
+		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
