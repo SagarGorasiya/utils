@@ -12,7 +12,8 @@ public enum LivelihoodApplicantStage {
 	APPLICANT_DETAILS(8, "Applicant Details"), 
 	MATCHES(9, "Matches"),
 	BRANCH_SELECTION(10, "Branch Selection"), 
-	COMPLETED(11, "Completed");
+	COMPLETED(11, "Completed"),
+	CANCELLED(49, "Cancelled");
 	
 
 	private Integer id;

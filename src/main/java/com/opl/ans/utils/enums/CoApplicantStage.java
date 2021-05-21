@@ -10,7 +10,8 @@ public enum CoApplicantStage {
 	BANK_STATEMENT(6, "Bank Statement"), 
 	CREDIT_DETAILS(7, "Credit Details"), 
 	UPLOAD_DOCUMENTS(8, "Upload Documents"),
-	COMPLETED(9, "Completed");
+	COMPLETED(9, "Completed"),
+	CANCELLED(49, "Cancelled");
 
 	private Integer id;
 	private String value;
