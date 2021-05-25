@@ -16,7 +16,8 @@ public enum EduApplicantStage {
 	STAGE_LIST(12, "Stage List"), 
 	MATCHES(13, "Matches"),
 	BRANCH_SELECTION(14, "Branch Selection"), 
-	COMPLETED(15, "Completed");
+	COMPLETED(15, "Completed"),
+	CANCELLED(49, "Cancelled");
 
 	private Integer id;
 	private String value;

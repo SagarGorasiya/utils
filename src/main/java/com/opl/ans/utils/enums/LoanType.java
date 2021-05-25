@@ -31,26 +31,14 @@ public enum LoanType {
 	public String getDescription() {
 		return description;
 	}
-
-	public static LoanType getById(Integer id) {
-		switch (id) {
-		case 3:
-			return HOME_LOAN;
-		case 8:
-			return EDUCATION_LOAN;
-		case 1:
-			return WORKING_CAPITAL;
-		case 2:
-			return TERM_LOAN;
-		case 4:
-			return BUSINESS_ACTIVITY;
-		case 6:
-			return AGRICULTURE_INFRASTRUCTURE;
-		case 5:
-			return LIVELIHOODS_LOAN;
-		default:
-			return null;
+	
+	public static LoanType getById(Integer v) {
+		for (LoanType c : LoanType.values()) {
+			if (c.id.equals(v)) {
+				return c;
+			}
 		}
+		throw new IllegalArgumentException(v != null ? v.toString() : null);
 	}
 
 	public static LoanType[] getAll() {

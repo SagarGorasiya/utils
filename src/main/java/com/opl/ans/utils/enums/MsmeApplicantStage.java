@@ -19,7 +19,8 @@ public enum MsmeApplicantStage {
 	MUDRA_GST_DETAILS(15, "Mudra GST Details"),
 	MUDRA_BUSINESS_DETAILS(16, "Mudra Business Details"),
 	MUDRA_ASSOCIATE_CONCERN(17, "Mudra Associate Concerns"),
-	MUDRA_BUSINESS_LOAN_DETAILS(18, "Mudra Business Loan Details");
+	MUDRA_BUSINESS_LOAN_DETAILS(18, "Mudra Business Loan Details"),
+	CANCELLED(49, "Cancelled");
 
 	private Integer id;
 	private String value;
