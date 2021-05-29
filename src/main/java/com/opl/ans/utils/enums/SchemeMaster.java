@@ -20,7 +20,9 @@ public enum SchemeMaster {
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_URBAN_LIVELIHOODS_MISSION(11L, 5L,
 			"Deendayal Antyodaya Yojana - National Urban Livelihoods Mission", "DAY-NULM", 12),
 	SELF_EMPLOYMENT_SCHEME_FOR_REHABILITATION_OF_MANUAL_SCAVENGERS(12L, 5L,
-			"Self Employment Scheme for Rehabilitation of Manual Scavengers", "SRMS", 12);
+			"Self Employment Scheme for Rehabilitation of Manual Scavengers", "SRMS", 12),
+	STANDUP_INDIA(13L, 4L,
+			"Stand Up India Scheme", "", 1);
 
 	private final Long id;
 	private final Long loanMasterId;
