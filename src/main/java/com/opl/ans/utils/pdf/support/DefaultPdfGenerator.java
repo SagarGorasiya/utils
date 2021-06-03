@@ -88,6 +88,30 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 		return buffer.toByteArray();
 	}
 
+	@Override
+	public byte[] generateWord(PdfRequest request) throws Exception {
+		String foContent = generateFO(request.getTemplate(), request.parameters());
+
+		ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+
+		Fop fop = fopFactory.newFop(MimeConstants.MIME_RTF,
+				createFOUserAgent(request), buffer);
+
+		//Setup JAXP using identity transformer
+		TransformerFactory factory = TransformerFactory.newInstance();
+		Transformer transformer = factory.newTransformer(); // identity transformer
+		//Setup input and output for XSLT transformation
+		//Setup input stream
+		Source src = new StreamSource(new StringReader(foContent));
+		//Resulting SAX events (the generated FO) must be piped through to FOP
+		Result res = new SAXResult(fop.getDefaultHandler());
+		//Start XSLT transformation and FOP processing
+		transformer.transform(src, res);
+
+		buffer.flush();
+		buffer.close();
+		return buffer.toByteArray();
+	}
 	////////////////////////////////////////////////////////////////////////////
 	// Helper methods
 

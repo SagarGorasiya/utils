@@ -186,13 +186,18 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 		return result;
 	}
 
+	/**
+	 * AES Encrypt Front end
+	 * @param plainText
+	 * @return
+	 */
 	public static String encryptText(String plainText) {
 		FileReader cryptoMinJs = null;
 		EncryptionRequest result = new EncryptionRequest();
 		try {
 			// For Local use
-//			ClassLoader classLoader = EncryptionUtils.class.getClassLoader();
-//			File file = new File(classLoader.getResource("crypto-js.min.js").getFile());
+//			cryptoMinJs = new FileReader(new File(EncryptionUtils.class.getClassLoader().getResource("crypto-js.min.js").getFile()));
+			// For server use
 			cryptoMinJs = new FileReader("/apps/services/common/crypto-js.min.js");
 
 			ScriptEngineManager factory = new ScriptEngineManager();
@@ -202,9 +207,9 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 			engine.eval(cryptoMinJs);
 			engine.eval(js);
 		} catch (FileNotFoundException e) {
-			logger.error("File not found exception");
+			logger.error("File not found exception"+e.getMessage());
 		} catch (ScriptException e) {
-			logger.error("Script convert exception");
+			logger.error("Script convert exception"+e.getMessage());
 		}
 
 		return result.getValue();
