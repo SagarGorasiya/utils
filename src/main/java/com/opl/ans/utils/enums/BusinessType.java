@@ -8,8 +8,7 @@ public enum BusinessType {
 	EDUCATION_LOAN(9l, "Education Loan", "el"), 
 	MUDRA_LOAN(10l, "Mudra Loan", "ml"),
 	AGRI_LOAN(11l, "Agri Loan", "al"),
-	LIVELIHOOD_LOAN(12l, "Livelihood Loan", "ll"),
-	BUSINESS_LOAN(13l, "Business Loan", "bn");
+	LIVELIHOOD_LOAN(12l, "Livelihood Loan", "ll");
 
 	private Long id;
 	private String value;
