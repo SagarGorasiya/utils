@@ -10,7 +10,10 @@ public enum UserRoleMaster {
 	ADMIN_CHECKER(11l, "Admin Checker"), 
 	SMECC(12l, "SMECC"), 
 	RO(13l, "RO"),
-	ZO(14l, "ZO");
+	ZO(14l, "ZO"),
+	MINISTRY(21l,"Ministry"),
+	NODEL_AGENCY(22l,"Nodel Agency"),
+	SUPER_ADMIN(23l,"Super Admin");
 
 	private Long id;
 	private String value;
