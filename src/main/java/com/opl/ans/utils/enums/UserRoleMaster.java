@@ -13,7 +13,8 @@ public enum UserRoleMaster {
 	ZO(14l, "ZO"),
 	MINISTRY(21l,"Ministry"),
 	NODEL_AGENCY(22l,"Nodel Agency"),
-	SUPER_ADMIN(23l,"Super Admin");
+	SUPER_ADMIN(23l,"Super Admin"),
+	FACILITATOR(24l,"Facilitator");
 
 	private Long id;
 	private String value;
