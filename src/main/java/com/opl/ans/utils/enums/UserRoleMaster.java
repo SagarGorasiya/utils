@@ -14,7 +14,9 @@ public enum UserRoleMaster {
 	MINISTRY(21l,"Ministry"),
 	NODEL_AGENCY(22l,"Nodel Agency"),
 	SUPER_ADMIN(23l,"Super Admin"),
-	FACILITATOR(24l,"Facilitator");
+	FACILITATOR(24l,"Facilitator"),
+	ULB(27l, "Urban Local Body");
+
 
 	private Long id;
 	private String value;
