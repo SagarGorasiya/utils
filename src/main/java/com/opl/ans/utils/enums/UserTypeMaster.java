@@ -6,7 +6,8 @@ public enum UserTypeMaster {
 	NODEL_AGENCY(3l, "Nodel Agency"),
 	MINISTRY(4l, "Ministry"),
 	ADMIN_PANEL(5l, "Admin Panel"),
-	MASTER_ADMIN(6l, "Master Admin");
+	MASTER_ADMIN(6l, "Master Admin"),
+	FACILITATOR(7l, "Facilitator");
 
 	private Long id;
 	private String value;
