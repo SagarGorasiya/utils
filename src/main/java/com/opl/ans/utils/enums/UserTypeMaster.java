@@ -7,7 +7,8 @@ public enum UserTypeMaster {
 	MINISTRY(4l, "Ministry"),
 	ADMIN_PANEL(5l, "Admin Panel"),
 	MASTER_ADMIN(6l, "Master Admin"),
-	FACILITATOR(7l, "Facilitator");
+	FACILITATOR(7l, "Facilitator"),
+	ULB(8l, "Urban Local Body");
 
 	private Long id;
 	private String value;

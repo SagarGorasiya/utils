@@ -57,7 +57,7 @@ public class UserCreationUtil {
     public static final Long USER_EXCEL_LIST_FOR_COMMON=717l;
     public static final Long TIER_EXCEL_LIST_FOR_COMMON=741l;
     public static final Long FACILITATOR_EXCEL_LIST=744l;
-
+    public static final Long ULB_EXCEL_LIST=747l;
 
     public static final List<String> URLS_BRFORE_LOGIN  = new ArrayList<String>(8);
 
