@@ -94,4 +94,14 @@ public class CommonResponse implements Serializable {
 		this.errorCode = errorCode;
 	}
 
+	@Override
+	public String toString() {
+		return "CommonResponse{" +
+				"message='" + message + '\'' +
+				", data=" + data +
+				", status=" + status +
+				", flag=" + flag +
+				", errorCode='" + errorCode + '\'' +
+				'}';
+	}
 }
