@@ -3,9 +3,9 @@ package com.opl.ans.utils.enums;
 public enum UlbStatus {
     ULB_ONLINE(1, "Online"),
     ULB_OFFLINE(2, "Offline"),
-    ULB_HOLD(3, "Hold"),
+    ULB_HOLD(3, "Reject"),
     ULB_RECOMMENDED(4, "Recommended"),
-    ULB_REJECT(5, "Reject"),
+    ULB_REJECT(5, "Hold"),
     PENDING_FOR_ULB(12,"Pending Form Ulb");
 
     private Integer id;
