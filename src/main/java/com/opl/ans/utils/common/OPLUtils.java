@@ -1,11 +1,15 @@
 package com.opl.ans.utils.common;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.opl.ans.utils.enums.ConstitutionEnum;
 
 public class OPLUtils {
 
@@ -163,6 +167,57 @@ public class OPLUtils {
 	
 	public static String generateUUID() {
 		return UUID.randomUUID().toString();
+	}
+	
+	public static List<String> getConstitutionByPan(String panNo) {
+		logger.info("getConstitutionByPan :-- "+panNo);
+		if (!isObjectNullOrEmpty(panNo) && panNo.length() == 10) {
+			String charAt = Character.toString(panNo.charAt(3));
+
+			switch (charAt.toUpperCase()) {
+			case "A": {
+				return Arrays.asList(ConstitutionEnum.ASSOCIATION_OF_PERSONS.getValue());
+			}
+			case "B": {
+				return Arrays.asList(ConstitutionEnum.BODY_OF_INDIVIDUALS.getValue());
+			}
+
+			case "C": {
+				return Arrays.asList(ConstitutionEnum.PRIVATE_LIMITED.getValue(),ConstitutionEnum.PUBLIC_LTD_UNLISTED.getValue(),ConstitutionEnum.ONE_PERSON_COMPANY.getValue());
+			}
+			case "E": {
+				return Arrays.asList(ConstitutionEnum.LIMITED_LIABILITY_PARTNERSHIP.getValue());
+			}
+
+			case "F": {
+				return Arrays.asList(ConstitutionEnum.PARTNERSHIP.getValue(),ConstitutionEnum.LIMITED_LIABILITY_PARTNERSHIP_LLP.getValue());
+			}
+
+			case "G": {
+				return Arrays.asList(ConstitutionEnum.GOVERNMENT_ENTITY.getValue(), ConstitutionEnum.OTHERS.getValue());
+			}
+
+			case "H": {
+				return Arrays.asList(ConstitutionEnum.HUF.getValue());
+			}
+
+			case "P": {
+				return Arrays.asList(ConstitutionEnum.SOLE_PROPRIETORSHIP.getValue());
+			}
+
+			case "T": {
+				return Arrays.asList(ConstitutionEnum.TRUST.getValue());
+			}
+			default :{
+				logger.warn("pan number did not match,  PAN:-- "+panNo);
+				return Collections.emptyList();
+			}
+
+			}
+		}
+		logger.warn("pan number is not valid  PAN:-- "+panNo);
+
+		return Collections.emptyList();
 	}
 
 }
