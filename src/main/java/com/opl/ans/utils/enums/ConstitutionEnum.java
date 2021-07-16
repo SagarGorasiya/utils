@@ -44,5 +44,51 @@ public enum ConstitutionEnum {
 	public static ConstitutionEnum[] getAll() {
 		return ConstitutionEnum.values();
 	}
+	
+	public static ConstitutionEnum getById(Integer id) {
+		switch (id) {
+		case 1:
+			return ASSOCIATION_OF_PERSONS;
+
+		case 2:
+			return BODY_OF_INDIVIDUALS;
+			
+		case 3:
+			return PRIVATE_LIMITED;
+			
+		case 4:
+			return PUBLIC_LTD_UNLISTED;
+
+		case 5:
+			return ONE_PERSON_COMPANY;
+			
+		case 6:
+			return LIMITED_LIABILITY_PARTNERSHIP;
+
+		case 7:
+			return PARTNERSHIP;
+			
+		case 8:
+			return LIMITED_LIABILITY_PARTNERSHIP_LLP;
+		
+		case 9:
+			return GOVERNMENT_ENTITY;
+
+		case 10:
+			return OTHERS;
+			
+		case 11:
+			return HUF;
+
+		case 12:
+			return SOLE_PROPRIETORSHIP;
+			
+		case 13:
+			return TRUST;
+
+		default:
+			return null;
+		}
+	}
 
 }
