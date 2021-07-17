@@ -2,7 +2,7 @@ package com.opl.ans.utils.enums;
 
 public enum LivelihoodApplicantStage {
 
-	MCQ(1, "MCQ"),
+	MCQ(1, "Required Basic Document"),
 	SELF_HELP_GROUP_DETAILS(2, "Self Help Group Details"),
 	IDENTITY_VERIFICATION(3, "Identity Verification"),
 	BUREAU_DETAILS(4, "Bureau Details"),
