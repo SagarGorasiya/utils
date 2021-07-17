@@ -2,7 +2,7 @@ package com.opl.ans.utils.enums;
 
 public enum AgriApplicantStage {
 
-	MCQ(1, "MCQ"), 
+	MCQ(1, "Required Basic Document"), 
 	IDENTITY_VERIFICATION(2, "Identity Verification"), 
 	PERSONAL_DETAILS(3, "Personal Details"),
 	ITR(4, "ITR"), 
