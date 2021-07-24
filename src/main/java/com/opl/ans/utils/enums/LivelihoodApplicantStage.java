@@ -3,7 +3,7 @@ package com.opl.ans.utils.enums;
 public enum LivelihoodApplicantStage {
 
 	MCQ(1, "Required Basic Document"),
-	SELF_HELP_GROUP_DETAILS(2, "Self Help Group Details"),
+	SELF_HELP_GROUP_DETAILS(2, "Self Help Group Details"),// SHG / Personal details
 	IDENTITY_VERIFICATION(3, "Identity Verification"),
 	BUREAU_DETAILS(4, "Bureau Details"),
 	CREDIT_DETAILS(5, "Credit Details"),
@@ -14,6 +14,8 @@ public enum LivelihoodApplicantStage {
 	BRANCH_SELECTION(10, "Branch Selection"), 
 	COMPLETED(11, "Completed"),
 	PENDING_FOR_ULB(12,"Pending Form Ulb"),
+	ITR(14,"ITR"),
+	BANK_STATEMENT(15,"Bank Statement"),
 	CANCELLED(49, "Cancelled");
 	
 
