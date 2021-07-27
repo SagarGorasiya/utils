@@ -14,6 +14,7 @@ public enum LivelihoodApplicantStage {
 	BRANCH_SELECTION(10, "Branch Selection"), 
 	COMPLETED(11, "Completed"),
 	PENDING_FOR_ULB(12,"Pending Form Ulb"),
+    PERSONAL_DETAILS(13,"Personal Details"),
 	ITR(14,"ITR"),
 	BANK_STATEMENT(15,"Bank Statement"),
 	CANCELLED(49, "Cancelled");
