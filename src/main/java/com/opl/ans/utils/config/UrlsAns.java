@@ -7,19 +7,34 @@ import java.util.ResourceBundle;
 public class UrlsAns {
 
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
+	
+	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
 
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
-			String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
-			StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
-					.append(serverIp);
-
-			return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
-
+			String domainUrl = System.getenv(DOMAIN_URL);
+			if("localhost".equalsIgnoreCase(domainUrl)) {
+				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
+				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
+						.append(serverIp);
+				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
+			} else{
+				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+			}
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
 		}
 		return null;
+	}
+	
+	private static String removePort(String value) {
+		String url = "";
+		String[] split = value.split("/");
+		for (int i = 1; i < split.length; i++) {
+			String string = split[i];
+			url = url + "/" + string; 
+		}
+		return url;
 	}
 
 	public static String getDomainSpecificUrl(DomainUrlType urlType) {
