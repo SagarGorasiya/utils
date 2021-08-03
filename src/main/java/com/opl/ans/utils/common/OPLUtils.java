@@ -17,6 +17,8 @@ public class OPLUtils {
 
 	public static final String REQUEST_HEADER_AUTHENTICATE = "req_auth";
 	public static final String REQUEST_HEADER_AUTHENTICATE_VALUE = "true";
+	
+	public static final Double DEFAULT_ZERO = 0.0d;
 
 	public static boolean isListNullOrEmpty(Collection<?> data) {
 		return (data == null || data.isEmpty());
@@ -108,6 +110,15 @@ public class OPLUtils {
 		}
 		return finalLoanAmountNew;
 	}
+	
+	public static Double checkInfinityValueAndIsNAN(Double value) {
+		if (value == null || Double.isNaN(value) || Double.isInfinite(value)) {
+			return DEFAULT_ZERO;
+		}else {
+			return value;
+		}
+	}
+	
 	
 	/**
 	 * Accepts double value like 14.55 and return 10 and if 15 than 20
