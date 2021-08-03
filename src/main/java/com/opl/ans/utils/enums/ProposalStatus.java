@@ -9,7 +9,8 @@ public enum ProposalStatus {
 	HOLD(5, "Hold"),
 	HOLD_AFTER_SANCTIONED(6, "Hold After Sanction"), 
 	REJECT_AFTER_SANCTIONED(7, "Reject After Sanction"), 
-	PARTIAL_DISBURSED(8, "Partial Disburse"); 
+	PARTIAL_DISBURSED(8, "Partial Disburse"),
+	SANCTION_BY_OTHER_BANK(9,"Sanction By Other Bank");
 
 	private Integer id;
 	private String value;
