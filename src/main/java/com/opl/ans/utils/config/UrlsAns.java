@@ -9,6 +9,7 @@ public class UrlsAns {
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
 	
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
+//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
 
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
