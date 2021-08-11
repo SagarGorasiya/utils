@@ -1,10 +1,15 @@
 package com.opl.ans.utils.common;
 
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.JsonParser.Feature;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
+import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+
 import org.codehaus.jackson.map.DeserializationConfig;
 import org.json.JSONObject;
 import org.json.XML;
@@ -212,4 +217,32 @@ public class MultipleJSONObjectHelper implements Serializable {
 	public static Map<String, Object> getMapFromString(String value) throws IOException {
 		return value != null ? (Map)(new ObjectMapper()).readValue(value, Map.class) : null;
 	}
+	
+	 public static <T> T xmlStringToPojo(String input,Class<T> clazz) {
+	    	XmlMapper xmlMapper = new XmlMapper();
+		    try {
+		    	xmlMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+				return xmlMapper.readValue(input, clazz);
+			} catch (Exception e) {
+					e.printStackTrace();
+			}
+		    return null;
+		}
+	    
+	    public static String pojoToXMLString(Object object) {
+	    	if(OPLUtils.isObjectNullOrEmpty(object)) {
+	    		return null;
+	    	}
+			JacksonXmlModule xmlModule = new JacksonXmlModule();
+			xmlModule.setDefaultUseWrapper(false);
+			ObjectMapper objectMapper = new XmlMapper(xmlModule);
+			objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+			objectMapper.setSerializationInclusion(Include.NON_NULL);
+			try {
+				return objectMapper.writeValueAsString(object);
+			} catch (JsonProcessingException e) {
+				e.printStackTrace();
+			}
+			return null;
+		}
 }
