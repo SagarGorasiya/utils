@@ -127,7 +127,7 @@ public class OPLUtils {
 	 * @return
 	 */
 	public static Double convertRoundOffValueToTen(Double finalLoanAmountNew) {
-
+		finalLoanAmountNew = checkInfinityValueAndIsNAN(finalLoanAmountNew);
 		Double finalEligibleValue;
 		Long firstDgt;
 		if (finalLoanAmountNew != null) {
