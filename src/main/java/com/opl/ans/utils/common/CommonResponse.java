@@ -30,6 +30,7 @@ public class CommonResponse implements Serializable {
 		super();
 		this.message = message;
 		this.status = status;
+		this.flag = false;
 	}
 
 	public CommonResponse(String message, Object data, Integer status) {
@@ -37,6 +38,7 @@ public class CommonResponse implements Serializable {
 		this.message = message;
 		this.data = data;
 		this.status = status;
+		this.flag = false;
 	}
 
 	public CommonResponse(String message, Object data, Integer status, Boolean flag) {
