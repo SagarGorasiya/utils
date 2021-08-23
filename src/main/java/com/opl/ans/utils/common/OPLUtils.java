@@ -230,5 +230,9 @@ public class OPLUtils {
 
 		return Collections.emptyList();
 	}
+	
+	public static String generateUUIDOfLength20() {
+		return UUID.randomUUID().toString().replace("-","").substring(0,20);
+	}
 
 }
