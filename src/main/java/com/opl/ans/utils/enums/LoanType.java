@@ -6,9 +6,9 @@ public enum LoanType {
     EDUCATION_LOAN(8, "Education Loan", "Education Loan", "Education Loan"),
     WORKING_CAPITAL(1, "Working Capital", "Working Capital", ""),
     TERM_LOAN(2, "Term Loan", "Term Loan", ""),
-    BUSINESS_ACTIVITY(4, "Business Activity", "Business Activity", "Loan For Business Activity"),
-    AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure", "Loan For Agriculture Infrastructure"),
-	LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans", "Loan For Livelihood");
+    BUSINESS_ACTIVITY(4, "Business Activity", "Business Activity", "Business Activity Loan"),
+    AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure", "Agri Infrastructure Loan"),
+	LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans", "Livelihood Loan");
 
 	private final Integer id;
 	private final String value;
