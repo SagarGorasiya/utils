@@ -22,8 +22,11 @@ public class CorsFilterUtils {
 				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth");
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
 		FILTER_MAP.put("x-xss-protection", "1;mode=block");
-		FILTER_MAP.put("Content-Security-Policy", "frame-ancestors 'self' *.opl.instantmseloans.in");
+		FILTER_MAP.put("Content-Security-Policy", "frame-ancestors script-src 'self'");
 		FILTER_MAP.put("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+		FILTER_MAP.put("X-Content-Type-Options", "no sniff");
+		FILTER_MAP.put("Cache-control", "no-store, no-cache");
+		FILTER_MAP.put("Pragma", "no-cache");
 	}
 
 	public static boolean setHeader(HttpServletResponse response, HttpServletRequest request) {
