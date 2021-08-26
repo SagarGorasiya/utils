@@ -245,4 +245,18 @@ public class MultipleJSONObjectHelper implements Serializable {
 			}
 			return null;
 		}
+	    
+	    
+	    @SuppressWarnings("unchecked")
+		public static <T> T getObjectFromStringTryCache(String data, Class<?> clazz){
+	    	try {
+	    		ObjectMapper mapper = new ObjectMapper();
+				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+				return (T) mapper.readValue(data, clazz);
+			} catch (Exception e) {
+				e.printStackTrace();
+				return null;
+			}
+			
+		}
 }
