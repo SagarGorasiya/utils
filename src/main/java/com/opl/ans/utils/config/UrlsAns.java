@@ -8,17 +8,17 @@ public class UrlsAns {
 
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
 	
-//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
-	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
+	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
+//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
 
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
 //			String domainUrl = System.getenv("https://sit-opl-atmanirbhar.instantmseloans.in/");
-			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
-			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
-			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
-			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+//			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+//			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
+//			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
+//			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 			
 			if("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
