@@ -8,12 +8,18 @@ public class UrlsAns {
 
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
 	
-	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
-//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
+//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
+	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
 
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
+//			String domainUrl = System.getenv("https://sit-opl-atmanirbhar.instantmseloans.in/");
+			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
+			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
+			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+			
 			if("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
@@ -81,7 +87,8 @@ public class UrlsAns {
 		ANALYZER_LIVELIHOOD(48,"analyzer_livelihood"),
 		CIBIL_LIVELIHOOD(49,"cibil_livelihood"),
 		PROPOSAL_LIVELIHOOD(50,"proposal_livelihood"),
-		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop");
+		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop"),
+		NSDL_PAN(53,"nsdl_pan");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -142,7 +149,8 @@ public class UrlsAns {
 		DOMAIN_URL_MATCHENGINE_LIVELIHOOD(79, "domainUrlMatchengineLivelihood"),
 		DOMAIN_URL_CIBIL_LIVELIHOOD(80, "domainUrlCibilLivelihood"),
 		DOMAIN_URL_PROPOSAL_LIVELIHOOD(81, "domainUrlProposalLivelihood"),
-		DOMAIN_URL_CONSENT(82,"domainUrlConsent");
+		DOMAIN_URL_CONSENT(82,"domainUrlConsent"),
+		DOMAIN_URL_NSDL(83,"domainUrlNsdl");
 		
 		
 
