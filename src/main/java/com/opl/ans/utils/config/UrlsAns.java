@@ -4,12 +4,27 @@ import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ResourceBundle;
 
+import com.opl.ans.utils.common.OPLUtils;
+
 public class UrlsAns {
 
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
 	
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
+	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
+	
+	public static String getEnvName() {
+		return System.getenv(ANS_ENVIRONMENT_NAME);
+	}
+	
+	public static String getEnvNameForApplicationCode() {
+		String envName = System.getenv(ANS_ENVIRONMENT_NAME);
+		if(OPLUtils.isObjectNullOrEmpty(envName)) {
+			return "";
+		}
+		return "-".concat(envName);
+	}
 
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
