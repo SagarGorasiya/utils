@@ -103,7 +103,8 @@ public class UrlsAns {
 		CIBIL_LIVELIHOOD(49,"cibil_livelihood"),
 		PROPOSAL_LIVELIHOOD(50,"proposal_livelihood"),
 		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop"),
-		NSDL_PAN(53,"nsdl_pan");
+		NSDL_PAN(53,"nsdl_pan"),
+		UDHYAM(54,"udhyam");
 		
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -165,7 +166,8 @@ public class UrlsAns {
 		DOMAIN_URL_CIBIL_LIVELIHOOD(80, "domainUrlCibilLivelihood"),
 		DOMAIN_URL_PROPOSAL_LIVELIHOOD(81, "domainUrlProposalLivelihood"),
 		DOMAIN_URL_CONSENT(82,"domainUrlConsent"),
-		DOMAIN_URL_NSDL(83,"domainUrlNsdl");
+		DOMAIN_URL_NSDL(83,"domainUrlNsdl"),
+		DOMAIN_URL_UDHYAM(83,"domainUrlUdhyam");
 		
 		
 
