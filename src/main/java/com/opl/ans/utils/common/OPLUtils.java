@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.opl.ans.utils.enums.ConstitutionEnum;
+import com.opl.ans.utils.enums.SwmsConstitution;
 
 public class OPLUtils {
 
@@ -17,7 +18,7 @@ public class OPLUtils {
 
 	public static final String REQUEST_HEADER_AUTHENTICATE = "req_auth";
 	public static final String REQUEST_HEADER_AUTHENTICATE_VALUE = "true";
-	
+
 	public static final Double DEFAULT_ZERO = 0.0d;
 
 	public static boolean isListNullOrEmpty(Collection<?> data) {
@@ -33,18 +34,11 @@ public class OPLUtils {
 	}
 
 	public static boolean isObjectNullOrEmpty(Object value) {
-		return (value == null
-				|| (value instanceof String
-						? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value)
-								|| "undefined".equals(value))
-						: false));
+		return (value == null || (value instanceof String ? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value) || "undefined".equals(value)) : false));
 	}
 
 	public static boolean isObjectNullOrEmptyOrDash(Object value) {
-		return (value == null || (value instanceof String
-				? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value)
-						|| "-".equals(value) || "undefined".equals(value))
-				: false));
+		return (value == null || (value instanceof String ? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value) || "-".equals(value) || "undefined".equals(value)) : false));
 	}
 
 	public static boolean isObjectListNull(Object... args) {
@@ -110,16 +104,15 @@ public class OPLUtils {
 		}
 		return finalLoanAmountNew;
 	}
-	
+
 	public static Double checkInfinityValueAndIsNAN(Double value) {
 		if (value == null || Double.isNaN(value) || Double.isInfinite(value)) {
 			return DEFAULT_ZERO;
-		}else {
+		} else {
 			return value;
 		}
 	}
-	
-	
+
 	/**
 	 * Accepts double value like 14.55 and return 10 and if 15 than 20
 	 * 
@@ -163,7 +156,7 @@ public class OPLUtils {
 		}
 		return finalLoanAmountNew;
 	}
-	
+
 	public static boolean isNumeric(String strNum) {
 		if (isObjectNullOrEmpty(strNum)) {
 			return false;
@@ -175,13 +168,13 @@ public class OPLUtils {
 		}
 		return true;
 	}
-	
+
 	public static String generateUUID() {
 		return UUID.randomUUID().toString();
 	}
-	
+
 	public static List<String> getConstitutionByPan(String panNo) {
-		logger.info("getConstitutionByPan :-- "+panNo);
+		logger.info("getConstitutionByPan :-- " + panNo);
 		if (!isObjectNullOrEmpty(panNo) && panNo.length() == 10) {
 			String charAt = Character.toString(panNo.charAt(3));
 
@@ -194,14 +187,14 @@ public class OPLUtils {
 			}
 
 			case "C": {
-				return Arrays.asList(ConstitutionEnum.PRIVATE_LIMITED.getValue(),ConstitutionEnum.PUBLIC_LTD_UNLISTED.getValue(),ConstitutionEnum.ONE_PERSON_COMPANY.getValue());
+				return Arrays.asList(ConstitutionEnum.PRIVATE_LIMITED.getValue(), ConstitutionEnum.PUBLIC_LTD_UNLISTED.getValue(), ConstitutionEnum.ONE_PERSON_COMPANY.getValue());
 			}
 			case "E": {
 				return Arrays.asList(ConstitutionEnum.LIMITED_LIABILITY_PARTNERSHIP.getValue());
 			}
 
 			case "F": {
-				return Arrays.asList(ConstitutionEnum.PARTNERSHIP.getValue(),ConstitutionEnum.LIMITED_LIABILITY_PARTNERSHIP_LLP.getValue());
+				return Arrays.asList(ConstitutionEnum.PARTNERSHIP.getValue(), ConstitutionEnum.LIMITED_LIABILITY_PARTNERSHIP_LLP.getValue());
 			}
 
 			case "G": {
@@ -219,20 +212,40 @@ public class OPLUtils {
 			case "T": {
 				return Arrays.asList(ConstitutionEnum.TRUST.getValue());
 			}
-			default :{
-				logger.warn("pan number did not match,  PAN:-- "+panNo);
+			default: {
+				logger.warn("pan number did not match,  PAN:-- " + panNo);
 				return Collections.emptyList();
 			}
 
 			}
 		}
-		logger.warn("pan number is not valid  PAN:-- "+panNo);
+		logger.warn("pan number is not valid  PAN:-- " + panNo);
 
 		return Collections.emptyList();
 	}
-	
+
+	public static Integer findIndiNonIndiByPan(String panNo) {
+		logger.info("getConstitutionByPan :-- " + panNo);
+		if (!isObjectNullOrEmpty(panNo) && panNo.length() == 10) {
+			String charAt = Character.toString(panNo.charAt(3));
+			switch (charAt.toUpperCase()) {
+
+			case "P": {
+				return SwmsConstitution.INDIVIDUAL.getId();
+			}
+
+			default: {
+				return SwmsConstitution.NONINDIVIDUAL.getId();
+			}
+
+			}
+		}
+		logger.warn("pan number is not valid  PAN:-- " + panNo);
+		return null;
+	}
+
 	public static String generateUUIDOfLength20() {
-		return UUID.randomUUID().toString().replace("-","").substring(0,20);
+		return UUID.randomUUID().toString().replace("-", "").substring(0, 20);
 	}
 
 }
