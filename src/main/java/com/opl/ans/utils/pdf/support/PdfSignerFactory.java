@@ -22,12 +22,12 @@ public class PdfSignerFactory {
 	}
 
 	public IPdfSigner getPdfSigner(){
-		if(!"none".equalsIgnoreCase(configured)){
-			if(useRemote) {
-				//return ctx.getBean(IPdfSigner.REMOTE_SIGNER, IPdfSigner.class);
-			} else {
-				//return ctx.getBean(IPdfSigner.DEFAULT_SIGNER, IPdfSigner.class);
-			}
+		if(!"none".equalsIgnoreCase(configured)&&useRemote){
+//			if() {
+//				//return ctx.getBean(IPdfSigner.REMOTE_SIGNER, IPdfSigner.class);
+//			} else {
+//				//return ctx.getBean(IPdfSigner.DEFAULT_SIGNER, IPdfSigner.class);
+//			}
 		} else {
 			LOGGER.warn("PDF Signer not configured as the configuration not found");
 		}

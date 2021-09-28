@@ -31,7 +31,6 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-
 /**
  * @author Khyati Desai
  */
@@ -51,26 +50,27 @@ public class DefaultPdfSigner implements IPdfSigner {
 	////////////////////////////////////////////////////////////////////////////
 	// Methods of interface InitializingBean
 
-	public DefaultPdfSigner(String keyStoreLoc, String keyStorePin, String keyAlias,String signatureName, String signatureLoc, String signatureContact) throws Exception {
-		
-		this.keyStoreLoc  = keyStoreLoc;
+	public DefaultPdfSigner(String keyStoreLoc, String keyStorePin, String keyAlias, String signatureName,
+			String signatureLoc, String signatureContact) throws Exception {
+
+		this.keyStoreLoc = keyStoreLoc;
 		this.keyStorePin = keyStorePin;
 		this.keyAlias = keyAlias;
 		this.signatureName = signatureName;
 		this.signatureLoc = signatureLoc;
 		this.signatureContact = signatureContact;
-		
-		if(!"none".equalsIgnoreCase(this.keyStoreLoc) && this.keyStoreLoc != null){
+
+		if (!"none".equalsIgnoreCase(this.keyStoreLoc) && this.keyStoreLoc != null) {
 			configured = true;
 		}
-		
-		if(!configured) {
+
+		if (!configured) {
 			LOGGER.warn("############################################################");
 			LOGGER.warn("Default PDF Signer Not configured as not keystore location property found");
 			LOGGER.warn("############################################################");
 			return;
 		}
-		
+
 		Security.insertProviderAt(new BouncyCastleProvider(), 1);
 		keyStore = KeyStore.getInstance("JKS");
 		char[] pin = this.keyStorePin.toCharArray();
@@ -85,7 +85,7 @@ public class DefaultPdfSigner implements IPdfSigner {
 
 	@Override
 	public byte[] sign(byte[] pdfContent, String reason) throws Exception {
-		if(!configured) {
+		if (!configured) {
 			throw new RuntimeException("PDF Signer not configured.");
 		}
 		PDDocument doc = PDDocument.load(new ByteArrayInputStream(pdfContent.clone()));
@@ -110,8 +110,8 @@ public class DefaultPdfSigner implements IPdfSigner {
 		doc.addSignature(signature, si);
 
 		File tempFile = File.createTempFile("_gateone-", ".pdf");
+		FileOutputStream fos = new FileOutputStream(tempFile);
 		try {
-			FileOutputStream fos = new FileOutputStream(tempFile);
 			fos.write(pdfContent);
 			FileInputStream fis = new FileInputStream(tempFile);
 			doc.saveIncremental(fis, fos);
@@ -119,10 +119,12 @@ public class DefaultPdfSigner implements IPdfSigner {
 			fos.flush();
 			fos.close();
 			return FileUtils.readFileToByteArray(tempFile);
-		}
-		finally {
+		} finally {
 			tempFile.deleteOnExit();
-			tempFile.delete();
+			if(tempFile.delete()) {
+				
+			}
+			fos.close();
 		}
 	}
 
@@ -131,14 +133,13 @@ public class DefaultPdfSigner implements IPdfSigner {
 		PDDocument doc = null;
 		try {
 			doc = PDDocument.load(new ByteArrayInputStream(pdfContent));
-		}
-		catch(Exception exep) {
+		} catch (Exception exep) {
 			LOGGER.warn("invalid pdf document detected {}", exep.toString());
 			return new SignatureDetails(SignatureError.INVALID_DOCUMENT);
 		}
 
 		List<PDSignatureField> sigFields = doc.getSignatureFields();
-		if(sigFields == null || sigFields.size() < 2) {
+		if (sigFields == null || sigFields.size() < 2) {
 			return new SignatureDetails(SignatureError.MISSING_CERTS);
 		}
 
@@ -146,23 +147,22 @@ public class DefaultPdfSigner implements IPdfSigner {
 		String ownReason = null;
 		List<Certificate> certList = null;
 
-		for(PDSignatureField sf : sigFields) {
-			if(isOwnCertificate(sf)) {
-				if(ownCertFound) {
+		for (PDSignatureField sf : sigFields) {
+			if (isOwnCertificate(sf)) {
+				if (ownCertFound) {
 					return new SignatureDetails(SignatureError.INVALID_SOURCE_CERT);
 				}
 				ownCertFound = true;
 				ownReason = sf.getSignature().getReason();
-			}
-			else {
+			} else {
 				certList = extractCerts(sf);
 			}
 		}
 
-		if(!ownCertFound) {
+		if (!ownCertFound) {
 			return new SignatureDetails(SignatureError.INVALID_SOURCE_CERT);
 		}
-		if(certList == null || certList.isEmpty()) {
+		if (certList == null || certList.isEmpty()) {
 			return new SignatureDetails(SignatureError.INVALID_USER_CERT);
 		}
 
@@ -174,41 +174,41 @@ public class DefaultPdfSigner implements IPdfSigner {
 
 	private boolean isOwnCertificate(PDSignatureField sf) throws Exception {
 		PDSignature sig = sf.getSignature();
-		if(!StringUtils.equals(sig.getName(), signatureName)) {
+		if (!StringUtils.equals(sig.getName(), signatureName)) {
 			return false;
 		}
-		if(!StringUtils.equals(sig.getLocation(), signatureLoc)) {
+		if (!StringUtils.equals(sig.getLocation(), signatureLoc)) {
 			return false;
 		}
-		if(!StringUtils.equals(sig.getContactInfo(), signatureContact)) {
+		if (!StringUtils.equals(sig.getContactInfo(), signatureContact)) {
 			return false;
 		}
 
 		List<Certificate> certList = extractCerts(sf);
-		if(certList == null) {
+		if (certList == null) {
 			return false;
 		}
 		PublicKey pubKey = keyStore.getCertificate(keyAlias).getPublicKey();
-		for(Certificate cert : certList) {
+		for (Certificate cert : certList) {
 			try {
 				cert.verify(pubKey);
 				return true;
+			} catch (Exception exep) {
 			}
-			catch(Exception exep) {}
 		}
 		return false;
 	}
 
 	private List<Certificate> extractCerts(PDSignatureField sf) throws Exception {
 		COSDictionary dict = sf.getDictionary();
-		if(!StringUtils.equalsIgnoreCase(dict.getNameAsString("FT"), "Sig")) {
+		if (!StringUtils.equalsIgnoreCase(dict.getNameAsString("FT"), "Sig")) {
 			return null;
 		}
-		COSDictionary cert = (COSDictionary) dict.getDictionaryObject(COSName.V );
+		COSDictionary cert = (COSDictionary) dict.getDictionaryObject(COSName.V);
 
-		//System.out.println(cert.getDictionaryObject(COSName.NAME));
-		//System.out.println(cert.getDictionaryObject(COSName.getPDFName("M")));
-		//System.out.println(cert.getDictionaryObject(COSName.getPDFName("SubFilter")));
+		// System.out.println(cert.getDictionaryObject(COSName.NAME));
+		// System.out.println(cert.getDictionaryObject(COSName.getPDFName("M")));
+		// System.out.println(cert.getDictionaryObject(COSName.getPDFName("SubFilter")));
 
 		COSString certString = (COSString) cert.getDictionaryObject(COSName.CONTENTS);
 		byte[] certData = certString.getBytes();
