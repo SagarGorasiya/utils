@@ -2,7 +2,7 @@ package com.opl.ans.utils.enums;
 
 public enum BusinessType {
 
-	EXISTING_BUSINESS(1l, "Existing Business", "eb"), 
+	EXISTING_BUSINESS(1l, "Business Loan", "eb"), 
 	PERSONAL_LOAN(3l, "Personal Loan", "pl"),
 	HOME_LOAN(5l, "Home Loan", "hl"), 
 	EDUCATION_LOAN(9l, "Education Loan", "el"), 
