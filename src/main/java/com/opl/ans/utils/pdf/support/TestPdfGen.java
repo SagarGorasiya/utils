@@ -67,9 +67,18 @@ public class TestPdfGen {
 				+ " Tower-4, Sector 11, CBD Belapur, Navi Mumbai - 400 614");
 
 		byte[] data = dpg.generate(request);
-		FileOutputStream fos = new FileOutputStream(new File("sample.pdf"));
-		fos.write(data);
-		fos.flush();
-		fos.close();
+		FileOutputStream fos =null;
+		try {
+			fos = new FileOutputStream(new File("sample.pdf"));
+			fos.write(data);
+			fos.flush();
+			fos.close();
+		}finally {
+			if(fos!=null) {
+				fos.close();
+			}
+		}
+		
+		
 	}
 }
