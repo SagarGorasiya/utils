@@ -161,7 +161,11 @@ public class OPLUtils {
 		if (isObjectNullOrEmpty(strNum)) {
 			return false;
 		}
+
 		try {
+			if (strNum == null || Double.isNaN(Double.valueOf(strNum)) || Double.isInfinite(Double.valueOf(strNum))) {
+				return false;
+			}
 			Double.parseDouble(strNum);
 		} catch (NumberFormatException nfe) {
 			return false;
