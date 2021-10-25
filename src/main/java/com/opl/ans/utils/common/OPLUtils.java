@@ -252,4 +252,9 @@ public class OPLUtils {
 		return UUID.randomUUID().toString().replace("-", "").substring(0, 20);
 	}
 
+	public static String removeSplChar(String value){
+		return value.replaceAll("\n", "").replaceAll("\r", "")
+				.replaceAll("\t", "").replaceAll("\"", " ");
+	}
+
 }
