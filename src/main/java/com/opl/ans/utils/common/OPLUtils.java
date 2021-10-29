@@ -18,6 +18,8 @@ public class OPLUtils {
 
 	public static final String REQUEST_HEADER_AUTHENTICATE = "req_auth";
 	public static final String REQUEST_HEADER_AUTHENTICATE_VALUE = "true";
+	public static final String PATTERN = "\\B(?=\\d(?=(?:\\d{2})+(?!\\d)))";
+	 public static final String REPLACE = ",";
 
 	public static final Double DEFAULT_ZERO = 0.0d;
 
@@ -256,5 +258,16 @@ public class OPLUtils {
 		return value.replaceAll("\n", "").replaceAll("\r", "")
 				.replaceAll("\t", "").replaceAll("\"", " ");
 	}
+	
+	 public static String generateCurrency(String amount) {
+	        String newAmount = "";
+	        if(!OPLUtils.isObjectNullOrEmpty(amount) && !amount.contains(REPLACE)){
+	            amount = amount.replaceAll("\\..*$","");
+	            newAmount = amount.replaceAll(PATTERN, REPLACE);
+	        } else {
+	            newAmount = amount;
+	        }
+	        return newAmount;
+	    }
 
 }
