@@ -259,7 +259,7 @@ public class OPLUtils {
 				.replaceAll("\t", "").replaceAll("\"", " ");
 	}
 	
-	 public String generateCurrency(String amount) {
+	 public static String generateCurrency(String amount) {
 	        String newAmount = "";
 	        if(!OPLUtils.isObjectNullOrEmpty(amount) && !amount.contains(REPLACE)){
 	            amount = amount.replaceAll("\\..*$","");
