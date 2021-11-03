@@ -1,5 +1,8 @@
 package com.opl.ans.utils.enums;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author hitesh.suthar
  *
@@ -9,7 +12,7 @@ public enum SchemeMaster {
 	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS", 9), 
 	PADHO_PRADESH(2L, 8L, "Padho Pardesh", "PDP", 9), 
 	DR_AMBEDKAR_CENTRAL_SECTOR_SCHEME(3L, 8L, "Dr. Ambedkar Central Sector Scheme", "DACS", 9),
-	PRADHAN_MANTRI_AWAS_YOJANA(4L, 3L, "Pradhan Mantri Awas Yojana", "PMAY", 5), 
+	PRADHAN_MANTRI_AWAS_YOJANA(4L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5), 
 	PRIME_MINISTER_EMPLOYMENT_GENERATION_PROGRAMME(5L, 4L, "Prime Minister's Employment Generation Programme", "PMEGP", 1),
 	AGRICLINICS_AGRIBUSINESS_CENTERS_SCHEME(6L, 6L, "Agri Clinics And Agri Business Centers Scheme", "ACABC", 11), 
 	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 6L, "Agricultural Marketing Infrastructure", "AMI", 11),
@@ -67,7 +70,15 @@ public enum SchemeMaster {
 
 	public static SchemeMaster[] getAll() {
 		return SchemeMaster.values();
-
 	}
 
+	public static List<SchemeMaster> getAllByLoanId(Long loanTypeId) {
+		List<SchemeMaster> list = new ArrayList<>();
+		for (SchemeMaster c : SchemeMaster.values()) {
+			if (c.loanMasterId.equals(loanTypeId)) {
+				list.add(c);
+			}
+		}
+		return list;
+	}
 }
