@@ -1,5 +1,9 @@
 package com.opl.ans.utils.common;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -43,6 +47,7 @@ public class OPLUtils {
 		return (value == null || (value instanceof String ? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value) || "-".equals(value) || "undefined".equals(value)) : false));
 	}
 
+	@SuppressWarnings("rawtypes")
 	public static boolean isObjectListNull(Object... args) {
 		for (Object object : args) {
 			boolean flag = false;
@@ -269,5 +274,20 @@ public class OPLUtils {
 	        }
 	        return newAmount;
 	    }
+	 
+	 public static void getJsonFileFromObject(String Path, Object data){
+		 
+		 
+//		 Path path = Paths.get("SandipData.txt");
+		 Path path = Paths.get(Path);
+			try {
+				String stringfromObject = MultipleJSONObjectHelper.getStringfromObject(data);
+				String contents = MultipleJSONObjectHelper.getStringfromObject(stringfromObject);
+				Files.write(path, contents.getBytes());
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+	 }
 
 }
