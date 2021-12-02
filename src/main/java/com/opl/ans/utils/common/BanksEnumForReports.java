@@ -24,7 +24,7 @@ public enum BanksEnumForReports {
 	BOB_BANK(17L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Bank of Barora 140x60.png", "BOB","Bank of Baroda"),
 	PNB_BANK(18L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Punjab National Bank 140x60.png", "PNB","Punjab National Bank"),
 	UCO_BANK(19L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/UCO Bank 140x60.png", "UCO","UCO BANK"),
-	PSB_BANK(20L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Punjab and Sind bank 140x60.png", "PSB","PSB BANK"),
+	PSB_BANK(20L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Punjab and Sind bank 140x60.png", "PSB","Punjab & Sind Bank"),
 	ORIENTAL_BANK_OF_COMMERCE(21L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Oriental Bank of Commerce 140x60.png", "ORIENTAL","Oriental Bank Of Commerce"),
 	SYNDICATE_BANK(22L ,"https://s3.ap-south-1.amazonaws.com/prod-sidbi-public-image/images/syndicate+bank.png", "Syndicate","Syndicate Bank"),
 	ALLAHABAD_BANK(23L ,"https://s3.ap-south-1.amazonaws.com/prod-sidbi-public-image/images/allahabad+bank.png", "ALLAHABAD","Allahabad Bank"),
