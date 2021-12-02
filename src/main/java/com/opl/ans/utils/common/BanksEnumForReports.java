@@ -50,8 +50,7 @@ public enum BanksEnumForReports {
 	ADANAI_CAPITAL(40L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Adanai Capital 160x40.png", "ADANI CAPITAL PVT. LTD.", "Adani Capital Pvt. Ltd."),
 	BAJAJ_FINSERV(67L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Bajaj Finserv 140x60.png", "BAJAJ FINANCE", "Bajaj Finance"),
 	FEDERAL_BANK(57L ,"https://prod-ans-image.s3.ap-south-1.amazonaws.com/Aatamanirbhar/logos/Federal Bank 140x60.png", "FEDERAL BANK", "Federal Bank");
-	
-	
+
 	Long orgId;
 	private final String bankUrl;
 	private final String bankName;
