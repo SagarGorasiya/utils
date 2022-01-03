@@ -174,5 +174,18 @@ public class CAMUtils {
 		}
 		return "0";
 	}
+	
+	public static String getMonthValue(String mname){
+    	if(!OPLUtils.isObjectNullOrEmpty(mname)){
+			try{
+				String fchar = mname.substring(0, 1).toUpperCase();
+		    	String rchars =  mname.substring(1).toLowerCase();
+		    	return fchar+""+rchars;
+			}catch(Exception e){
+				logger.info("Exception while getting month" + e);
+			}
+		}
+		return "";
+	}
 
 }
