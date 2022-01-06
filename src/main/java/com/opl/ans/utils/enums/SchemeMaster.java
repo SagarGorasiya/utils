@@ -8,7 +8,7 @@ import java.util.List;
  *
  */
 public enum SchemeMaster {
-
+	ALL_SCHEME(-1L, -1L, "All Scheme", "All", -1),
 	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS", 9), 
 	PADHO_PRADESH(2L, 8L, "Padho Pardesh", "PDP", 9), 
 	DR_AMBEDKAR_CENTRAL_SECTOR_SCHEME(3L, 8L, "Dr. Ambedkar Central Sector Scheme", "DACS", 9),
