@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -264,16 +265,33 @@ public class OPLUtils {
 				.replaceAll("\t", "").replaceAll("\"", " ");
 	}
 	
-	 public static String generateCurrency(String amount) {
-	        String newAmount = "";
-	        if(!OPLUtils.isObjectNullOrEmpty(amount) && !amount.contains(REPLACE)){
-	            amount = amount.replaceAll("\\..*$","");
-	            newAmount = amount.replaceAll(PATTERN, REPLACE);
-	        } else {
-	            newAmount = amount;
-	        }
-	        return newAmount;
-	    }
+//	 public static String generateCurrency(String amount) {
+//	        String newAmount = "";
+//	        if(!OPLUtils.isObjectNullOrEmpty(amount) && !amount.contains(REPLACE)){
+//	            amount = amount.replaceAll("\\..*$","");
+//	            newAmount = amount.replaceAll(PATTERN, REPLACE);
+//	        } else {
+//	            newAmount = amount;
+//	        }
+//	        return newAmount;
+//	    }
+	public static String generateCurrency(String amount) {
+		if (!OPLUtils.isObjectNullOrEmpty(amount)) {
+			Double value = Double.valueOf(amount);
+			if (value < 1000) {
+				return formatToIndianCurrency("###", value);
+			} else {
+				double hundreds = value % 1000;
+				int other = (int) (value / 1000);
+				return formatToIndianCurrency(",##", other) + ',' + formatToIndianCurrency("000", hundreds);
+			}
+		}
+		return amount;
+	}
+
+    private static String formatToIndianCurrency(String pattern, Object value) {
+        return new DecimalFormat(pattern).format(value);
+    }
 	 
 	 public static void getJsonFileFromObject(String Path, Object data){
 		 
