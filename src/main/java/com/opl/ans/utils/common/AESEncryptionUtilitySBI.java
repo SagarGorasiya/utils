@@ -1,25 +1,3 @@
-/*******************************************************************************
- * Created By Hitesh Dharecha
- * Modified By Akshay Patel
- * Created Time Oct 19, 2016 | 12:02:00 PM
- *   
- * Copyright (c) 2016 Logiciel Solutions
- * All Rights Reserved.
- *  
- * This software is the confidential and proprietary information
- * of Logiciel Solutions.  Use of this software is governed
- * by the terms and conditions of the license statement and limited
- * warranty furnished with the software.
- *   
- * IN PARTICULAR, YOU WILL INDEMNIFY AND HOLD LOGICIEL SOLUTIONS,
- * ITS RELATED COMPANIES AND ITS SUPPLIERS, HARMLESS FROM AND
- * AGAINST ANY CLAIMS OR LIABILITIES ARISING OUT OF OR RESULTING
- * FROM THE USE, MODIFICATION, OR DISTRIBUTION OF PROGRAMS OR FILES
- * CREATED FROM, BASED ON, AND/OR DERIVED FROM THIS SOURCE CODE FILE.
- *  
- * Contributors:
- *     Hitesh Dharecha
- *******************************************************************************/
 package com.opl.ans.utils.common;
 
 import org.slf4j.Logger;
@@ -30,6 +8,10 @@ import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
 
+/**
+ * @author sandip.bhetariya
+ *
+ */
 public class AESEncryptionUtilitySBI {
 	
 	private static final Logger logger = LoggerFactory.getLogger(AESEncryptionUtilitySBI.class.getName());
