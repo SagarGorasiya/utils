@@ -62,9 +62,9 @@ public class AesGcmEncryptionUtils {
 
 	public static String decryptNew(String encodedStr) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
 		String[] split = new String(Base64.getDecoder().decode(encodedStr)).split("::");
-		for (String string : split) {
-			System.out.println(string);
-		}
+//		for (String string : split) {
+//			System.out.println(string);
+//		}
 		SecretKey sKey = new SecretKeySpec(Base64.getDecoder().decode(key), ALGO_AES);
 		return (decrypt(Base64.getDecoder().decode(split[0].getBytes()), sKey, split[1].getBytes()));
 	}
@@ -162,17 +162,15 @@ public class AesGcmEncryptionUtils {
 	}
 
 	public static void main(String[] args) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
-//
-//		String encData = AesGcmEncryptionUtils.encryptNew("\t bapu kem che moj ma ne"
-//				+ "   "
-//				+ "\n"
-//				+ "\t"
-//				+ "®");
-//		System.out.println(encData);
-//		String eecData = AesGcmEncryptionUtils.encryptNew("0");
-//		System.out.println("Dec Data : " + eecData);
-		String newEncData = "RmYwZFZXRWhQRlZONVF5NGJjZWd5UT09OjoyOC0wMS0yMDIyIDEyOjA5";
-		String decData = AesGcmEncryptionUtils.decryptNew(newEncData);
+
+		String encData = AesGcmEncryptionUtils.encryptNew("\t This is developed by Sandip Bhetariya"
+				+ "   "
+				+ "\n"
+				+ "\t"
+				+ "®");
+		System.out.println(encData);
+		System.out.println("Dec Data : " + encData);
+		String decData = AesGcmEncryptionUtils.decryptNew(encData);
 		System.out.println("Dec Data : " + decData);
 		
 
