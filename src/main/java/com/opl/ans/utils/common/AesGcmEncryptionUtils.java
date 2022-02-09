@@ -62,9 +62,9 @@ public class AesGcmEncryptionUtils {
 
 	public static String decryptNew(String encodedStr) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
 		String[] split = new String(Base64.getDecoder().decode(encodedStr)).split("::");
-		for (String string : split) {
-			System.out.println(string);
-		}
+//		for (String string : split) {
+//			System.out.println(string);
+//		}
 		SecretKey sKey = new SecretKeySpec(Base64.getDecoder().decode(key), ALGO_AES);
 		return (decrypt(Base64.getDecoder().decode(split[0].getBytes()), sKey, split[1].getBytes()));
 	}
