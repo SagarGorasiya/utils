@@ -1,7 +1,7 @@
 package com.opl.ans.utils.pdf;
 
 /**
- * @author Khyati Desai
+ * @author Khyati
  */
 
 import java.util.ArrayList;
