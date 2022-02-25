@@ -9,7 +9,13 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+
+import javax.validation.ConstraintViolation;
+import javax.validation.Validation;
+import javax.validation.Validator;
+import javax.validation.ValidatorFactory;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -307,5 +313,22 @@ public class OPLUtils {
 				e.printStackTrace();
 			}
 	 }
+	 
+	 public static StringBuilder validateRequest(Object request) {
+			StringBuilder errors = new StringBuilder();
+			ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
+			Validator validator = factory.getValidator();
+			Set<ConstraintViolation<Object>> violations = validator.validate(request);
+			if (!OPLUtils.isListNullOrEmpty(violations)) {
+				ConstraintViolation<Object> validate = violations.stream().findFirst().get();
+				if(!OPLUtils.isObjectNullOrEmpty(validate)) {
+//					String fieldName = validate.getPropertyPath().toString();
+//					errors.append(fieldName + ":" + validate.getMessage().toString() + " ");
+					errors.append(validate.getMessage().toString() + " ");
+					return errors;
+				}
+			}
+			return null;
+		}
 
 }
