@@ -15,7 +15,8 @@ public enum UserRoleMaster {
 	NODEL_AGENCY(22l,"Nodel Agency"),
 	SUPER_ADMIN(23l,"Super Admin"),
 	FACILITATOR(24l,"Facilitator"),
-	ULB(27l, "Urban Local Body");
+	ULB(27l, "Urban Local Body"),
+	STATE_VERIFIER(28l, "State Verifier");
 
 
 	private Long id;
