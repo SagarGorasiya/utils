@@ -1,7 +1,7 @@
 package com.opl.ans.utils.enums;
 
 public enum ThirdPartyServiceProvider {
-	KARZA(1, "KARZA"), AUTHBRIDGE(2, "AUTHBRIDGE");
+	KARZA(1, "KARZA"), AUTHBRIDGE(2, "AUTHBRIDGE"),DIGIO(3, "DIGIO");
 
 	private Integer id;
 	private String name;
