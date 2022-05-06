@@ -21,13 +21,13 @@ public class CommonResponse implements Serializable {
 	private Boolean flag;
 
 	private String errorCode;
-	
+
 	private String sysMessage;
 	private Integer msgCode;
 	private Boolean isMsgDisp;
-	
+
 	private Integer responseType;
-	
+
 	private Long applicationId;
 
 	public CommonResponse() {
@@ -62,6 +62,13 @@ public class CommonResponse implements Serializable {
 		this.message = message;
 		this.status = status;
 		this.flag = flag;
+	}
+
+	public CommonResponse(Object obj, String message, int status) {
+
+		this.message = message;
+		this.status = status;
+		this.data = obj;
 	}
 
 	public String getMessage() {
@@ -103,7 +110,7 @@ public class CommonResponse implements Serializable {
 	public void setErrorCode(String errorCode) {
 		this.errorCode = errorCode;
 	}
-	
+
 	public String getSysMessage() {
 		return sysMessage;
 	}
@@ -152,7 +159,7 @@ public class CommonResponse implements Serializable {
 		this.msgCode = msgCode;
 		this.responseType = responseType;
 	}
-	
+
 	public CommonResponse(Integer status, Boolean flag, Integer msgCode, Integer responseType, Long applicationId) {
 		super();
 		this.status = status;
@@ -161,10 +168,9 @@ public class CommonResponse implements Serializable {
 		this.responseType = responseType;
 		this.applicationId = applicationId;
 	}
-	
 
-
-	public CommonResponse( Integer status, Boolean flag, Integer msgCode, Integer responseType, String sysMessage, Long applicationId) {
+	public CommonResponse(Integer status, Boolean flag, Integer msgCode, Integer responseType, String sysMessage,
+			Long applicationId) {
 		super();
 		this.status = status;
 		this.flag = flag;

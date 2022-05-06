@@ -8,7 +8,8 @@ public enum UserTypeMaster {
 	ADMIN_PANEL(5l, "Admin Panel"),
 	MASTER_ADMIN(6l, "Master Admin"),
 	FACILITATOR(7l, "Facilitator"),
-	ULB(8l, "Urban Local Body");
+	ULB(8l, "Urban Local Body"),
+	BANK_PARTNER(9l,"Partner");
 
 	private Long id;
 	private String value;
