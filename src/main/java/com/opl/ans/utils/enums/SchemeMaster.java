@@ -67,6 +67,14 @@ public enum SchemeMaster {
 		}
 		throw new IllegalArgumentException(v != null ? v.toString() : null);
 	}
+	public static SchemeMaster getByCode(String v) {
+		for (SchemeMaster c : SchemeMaster.values()) {
+			if (c.shortName.equals(v)) {
+				return c;
+			}
+		}
+		throw new IllegalArgumentException(v != null ? v.toString() : null);
+	}
 
 	public static SchemeMaster[] getAll() {
 		return SchemeMaster.values();
