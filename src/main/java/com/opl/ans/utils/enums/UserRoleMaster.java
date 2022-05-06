@@ -16,7 +16,8 @@ public enum UserRoleMaster {
 	SUPER_ADMIN(23l,"Super Admin"),
 	FACILITATOR(24l,"Facilitator"),
 	ULB(27l, "Urban Local Body"),
-	STATE_VERIFIER(28l, "State Verifier");
+	STATE_VERIFIER(28l, "State Verifier"),
+	BANK_PARTNER(29l, "Bank Partner");
 
 
 	private Long id;
