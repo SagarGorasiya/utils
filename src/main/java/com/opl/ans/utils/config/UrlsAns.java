@@ -9,15 +9,16 @@ import com.opl.ans.utils.common.OPLUtils;
 public class UrlsAns {
 
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
-	
+
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
 	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
+	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
-	
+
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);
 	}
-	
+
 	public static String getEnvNameForApplicationCode() {
 		String envName = System.getenv(ANS_ENVIRONMENT_NAME);
 		if(OPLUtils.isObjectNullOrEmpty(envName)) {
@@ -29,19 +30,24 @@ public class UrlsAns {
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
+			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
 //			String domainUrl = System.getenv("https://sit-opl-atmanirbhar.instantmseloans.in/");
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 //			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
-			
+
 			if("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
 						.append(serverIp);
 				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
-			} else{
-				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+			} else {
+				if (!OPLUtils.isObjectNullOrEmpty(ansApiGateway)){
+					return domainUrl.concat(ansApiGateway.concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+				} else {
+					return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+				}
 			}
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
@@ -105,7 +111,7 @@ public class UrlsAns {
 		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop"),
 		NSDL_PAN(53,"nsdl_pan"),
 		UDHYAM(54,"udhyam");
-		
+
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 
@@ -168,8 +174,8 @@ public class UrlsAns {
 		DOMAIN_URL_CONSENT(82,"domainUrlConsent"),
 		DOMAIN_URL_NSDL(83,"domainUrlNsdl"),
 		DOMAIN_URL_UDHYAM(83,"domainUrlUdhyam");
-		
-		
+
+
 
 		DomainUrlType(int id, String portUrl) {
 
