@@ -12,6 +12,7 @@ public class UrlsAns {
 	
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
 	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
+	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
 	
 	public static String getEnvName() {
@@ -29,6 +30,7 @@ public class UrlsAns {
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
+			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
 //			String domainUrl = System.getenv("https://sit-opl-atmanirbhar.instantmseloans.in/");
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 //			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
@@ -39,9 +41,20 @@ public class UrlsAns {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
 						.append(serverIp);
-				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
-			} else{
-				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+				if (!OPLUtils.isObjectNullOrEmpty(ansApiGateway)){
+					return ansApiGateway.concat(strUrl.append(bundle.getString(urlType.getPortUrl())).toString());
+				} else {
+					return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
+				}
+			} else {
+				if (!OPLUtils.isObjectNullOrEmpty(ansApiGateway)){
+					System.out.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+					System.out.println(ansApiGateway);
+					System.out.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+					return ansApiGateway.concat(domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+				} else {
+					return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+				}
 			}
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
