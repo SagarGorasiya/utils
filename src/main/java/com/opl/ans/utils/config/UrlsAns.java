@@ -1,10 +1,13 @@
 package com.opl.ans.utils.config;
 
+import com.opl.ans.utils.common.EncryptionUtils;
+import com.opl.ans.utils.common.OPLUtils;
+
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
-
-import com.opl.ans.utils.common.OPLUtils;
 
 public class UrlsAns {
 
@@ -14,6 +17,18 @@ public class UrlsAns {
 	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
 	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
+
+	public static final List<String> DOMAIN_URLS = new ArrayList<>(1);
+
+	static {
+		DOMAIN_URLS.add("SIT");
+	}
+
+	public static String decryptKey(String key) {
+		String value = System.getenv(key);
+		EncryptionUtils cryptoConverter = new EncryptionUtils();
+		return cryptoConverter.convertToEntityAttribute(value);
+	}
 
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);
@@ -37,17 +52,20 @@ public class UrlsAns {
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 
-			if("localhost".equalsIgnoreCase(domainUrl)) {
+			if ("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
 						.append(serverIp);
 				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
 			} else {
-				if (!OPLUtils.isObjectNullOrEmpty(ansApiGateway)){
-					return domainUrl.concat(ansApiGateway.concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
-				} else {
-					return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
+					for (String s : DOMAIN_URLS) {
+						if (!OPLUtils.isObjectNullOrEmpty(ANS_API_GATEWAY) && !OPLUtils.isObjectNullOrEmpty(getEnvName()) && s.equalsIgnoreCase(getEnvName())) {
+							return domainUrl.concat(decryptKey(ANS_API_GATEWAY).concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+						}
+					}
 				}
+				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
 			}
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
