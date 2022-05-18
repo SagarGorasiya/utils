@@ -1,23 +1,40 @@
 package com.opl.ans.utils.config;
 
+import com.opl.ans.utils.common.EncryptionUtils;
+import com.opl.ans.utils.common.OPLUtils;
+
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
-
-import com.opl.ans.utils.common.OPLUtils;
 
 public class UrlsAns {
 
 	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
-	
+
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
 	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
+	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
-	
+
+	public static final List<String> DOMAIN_URLS = new ArrayList<>(1);
+
+	static {
+		DOMAIN_URLS.add("SIT");
+		DOMAIN_URLS.add("QA");
+	}
+
+	public static String decryptKey(String key) {
+		String value = System.getenv(key);
+		EncryptionUtils cryptoConverter = new EncryptionUtils();
+		return cryptoConverter.convertToEntityAttribute(value);
+	}
+
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);
 	}
-	
+
 	public static String getEnvNameForApplicationCode() {
 		String envName = System.getenv(ANS_ENVIRONMENT_NAME);
 		if(OPLUtils.isObjectNullOrEmpty(envName)) {
@@ -29,18 +46,26 @@ public class UrlsAns {
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
+			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
 //			String domainUrl = System.getenv("https://sit-opl-atmanirbhar.instantmseloans.in/");
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 //			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
-			
-			if("localhost".equalsIgnoreCase(domainUrl)) {
+
+			if ("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
 						.append(serverIp);
 				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
-			} else{
+			} else {
+				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
+					for (String s : DOMAIN_URLS) {
+						if (!OPLUtils.isObjectNullOrEmpty(ANS_API_GATEWAY) && !OPLUtils.isObjectNullOrEmpty(getEnvName()) && s.equalsIgnoreCase(getEnvName())) {
+							return domainUrl.concat(decryptKey(ANS_API_GATEWAY).concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+						}
+					}
+				}
 				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
 			}
 		} catch (UnknownHostException e) {
@@ -105,7 +130,7 @@ public class UrlsAns {
 		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop"),
 		NSDL_PAN(53,"nsdl_pan"),
 		UDHYAM(54,"udhyam");
-		
+
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 
@@ -168,8 +193,8 @@ public class UrlsAns {
 		DOMAIN_URL_CONSENT(82,"domainUrlConsent"),
 		DOMAIN_URL_NSDL(83,"domainUrlNsdl"),
 		DOMAIN_URL_UDHYAM(83,"domainUrlUdhyam");
-		
-		
+
+
 
 		DomainUrlType(int id, String portUrl) {
 
