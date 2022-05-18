@@ -22,6 +22,7 @@ public class UrlsAns {
 
 	static {
 		DOMAIN_URLS.add("SIT");
+		DOMAIN_URLS.add("QA");
 	}
 
 	public static String decryptKey(String key) {
