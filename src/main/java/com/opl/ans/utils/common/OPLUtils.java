@@ -331,4 +331,39 @@ public class OPLUtils {
 			return null;
 		}
 
+	 /**
+	  * Custom roundOff logic for scheme In-Principle amount round-off 
+	  */
+	 public static Double roundOffInpAmt(Double amount) {
+		 amount = checkInfinityValueAndIsNAN(amount);
+		 Double roundedVal = amount;
+		 if (amount > 99 && amount <= 10000) {
+			 roundedVal = roundOffNumberUpperLower(amount, 100, false);
+		 } else if (amount > 10000 && amount <= 100000) {
+			 roundedVal = roundOffNumberUpperLower(amount, 500, false);
+		 } else if (amount > 100000) {
+			 roundedVal = roundOffNumberUpperLower(amount, 1000, false);
+		 }
+		 return roundedVal;
+	 }
+
+	 public static Double roundOffNumberUpperLower(Double number, Integer multiple, Boolean isFloor) {
+			Double result = multiple.doubleValue();
+	        if (number % multiple == 0) {
+	            return  number;
+	        }
+
+	        // If not already multiple of given number
+	        if (number % multiple != 0) {
+
+	            Integer division =  (int) (number / multiple);
+	            
+	            if (Boolean.TRUE.equals(isFloor)) {
+	            	division = division + 1;
+	            }
+	            result = division.doubleValue() * multiple;
+	        }
+	        return result;
+	    }
+
 }
