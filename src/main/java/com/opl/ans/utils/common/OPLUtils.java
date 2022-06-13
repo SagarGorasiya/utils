@@ -337,7 +337,7 @@ public class OPLUtils {
 	 public static Double roundOffInpAmt(Double amount) {
 		 amount = checkInfinityValueAndIsNAN(amount);
 		 Double roundedVal = amount;
-		 if (amount > 0 && amount > 99 && amount <= 10000) {
+		 if (amount > 99 && amount <= 10000) {
 			 roundedVal = roundOffNumberUpperLower(amount, 100, false);
 		 } else if (amount > 10000 && amount <= 100000) {
 			 roundedVal = roundOffNumberUpperLower(amount, 500, false);
