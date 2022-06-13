@@ -19,7 +19,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Access-Control-Allow-Methods", "*");
 		FILTER_MAP.put("Access-Control-Max-Age", "3600");
 		FILTER_MAP.put("Access-Control-Allow-Headers",
-				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,isDecrypt");
+				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt");
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
 		FILTER_MAP.put("x-xss-protection", "1;mode=block");
 		FILTER_MAP.put("Content-Security-Policy", "frame-ancestors script-src 'self'");
