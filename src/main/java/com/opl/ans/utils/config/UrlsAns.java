@@ -48,10 +48,15 @@ public class UrlsAns {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
 			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
-//			String domainUrl = System.getenv("https://sit-opl-atmanirbhar.instantmseloans.in/");
-//			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
-//			System.err.println("https://preprod-opl-atmanirbhar.instantmseloans.in/");
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
+//			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in/";
+//			domainUrl = "https://www.jansamarth.in";
+//			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
+//			domainUrl = "https://sit-ans.instantmseloans.in/gateway";
+	
+			//https://qa-ans.instantmseloans.in/loans/loans/getApplicationDetails/11296
+//			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+//			System.err.println(domainUrl);
 //			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
