@@ -17,7 +17,9 @@ public enum UserRoleMaster {
 	FACILITATOR(24l,"Facilitator"),
 	ULB(27l, "Urban Local Body"),
 	STATE_VERIFIER(28l, "State Verifier"),
-	BANK_PARTNER(29l, "Bank Partner");
+	BANK_PARTNER(29l, "Bank Partner"),
+	BANK_SUB_PARTNER(30l, "Bank Sub Partner"),
+	BANK_LED_GENERATOR(31l, "Bank Led Generator");
 
 
 	private Long id;
