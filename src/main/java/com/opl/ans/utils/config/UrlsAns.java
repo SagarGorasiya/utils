@@ -136,7 +136,8 @@ public class UrlsAns {
 		CONSENT(51,"consent"), PENNYDROP(52,"pennydrop"),
 		NSDL_PAN(53,"nsdl_pan"),
 		UDHYAM(54,"udhyam"),
-		CBDT(55,"cbdt");
+		CBDT(55,"cbdt"),
+		PARTNER(55,"partner");
 
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
