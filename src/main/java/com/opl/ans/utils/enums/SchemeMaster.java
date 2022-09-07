@@ -89,4 +89,13 @@ public enum SchemeMaster {
 		}
 		return list;
 	}
+
+	public static Long getLoanIdFromScheme(Long schemeId) {
+		for (SchemeMaster c : SchemeMaster.values()) {
+			if (c.id.equals(schemeId)) {
+				return c.getLoanMasterId();
+			}
+		}
+		return null;
+	}
 }
