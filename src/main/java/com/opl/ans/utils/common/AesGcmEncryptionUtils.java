@@ -29,6 +29,10 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import javax.xml.bind.DatatypeConverter;
 
+/**
+ * @author sandip.bhetariya
+ *
+ */
 public class AesGcmEncryptionUtils {
 	private static final String ENCRYPT_ALGO = "AES/GCM/NoPadding";
 	private static final int TAG_LENGTH_BIT = 128;
@@ -55,16 +59,11 @@ public class AesGcmEncryptionUtils {
 
 		byte[] encData = (encrypt(plainText.getBytes(StandardCharsets.UTF_8), sKey, iv.getBytes()));
 //		String encryptionRequestBody = Base64.getEncoder().encodeToString(encData);
-//		System.out.println(encryptionRequestBody);
-//		System.out.println(iv.getBytes());
 		return Base64.getEncoder().encodeToString((Base64.getEncoder().encodeToString(encData) + "::" + iv).getBytes());
 	}
 
 	public static String decryptNew(String encodedStr) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
 		String[] split = new String(Base64.getDecoder().decode(encodedStr)).split("::");
-//		for (String string : split) {
-//			System.out.println(string);
-//		}
 		SecretKey sKey = new SecretKeySpec(Base64.getDecoder().decode(key), ALGO_AES);
 		return (decrypt(Base64.getDecoder().decode(split[0].getBytes()), sKey, split[1].getBytes()));
 	}
