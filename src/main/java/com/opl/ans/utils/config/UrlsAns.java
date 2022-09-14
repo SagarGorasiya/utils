@@ -24,6 +24,7 @@ public class UrlsAns {
 		DOMAIN_URLS.add("SIT");
 		DOMAIN_URLS.add("QA");
 		DOMAIN_URLS.add("UAT");
+		DOMAIN_URLS.add("jansamarth");
 	}
 
 	public static String decryptKey(String key) {
