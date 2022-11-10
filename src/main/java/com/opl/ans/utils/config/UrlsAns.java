@@ -138,7 +138,7 @@ public class UrlsAns {
 		NSDL_PAN(53,"nsdl_pan"),
 		UDHYAM(54,"udhyam"),
 		CBDT(55,"cbdt"),
-		PARTNER(55,"partner");
+		PARTNER(55,"partner"),STP(56,"stp");
 
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -202,7 +202,8 @@ public class UrlsAns {
 		DOMAIN_URL_CONSENT(82,"domainUrlConsent"),
 		DOMAIN_URL_NSDL(83,"domainUrlNsdl"),
 		DOMAIN_URL_UDHYAM(83,"domainUrlUdhyam"),
-		CBDT(84,"domainUrlCbdt");
+		CBDT(84,"domainUrlCbdt"),
+		STP(85,"domainUrlSTP");
 
 
 		DomainUrlType(int id, String portUrl) {
