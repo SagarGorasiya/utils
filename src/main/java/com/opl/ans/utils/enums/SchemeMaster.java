@@ -23,7 +23,8 @@ public enum SchemeMaster {
 	SELF_EMPLOYMENT_SCHEME_FOR_REHABILITATION_OF_MANUAL_SCAVENGERS(12L, 4L, "Self Employment Scheme for Rehabilitation of Manual Scavengers", "SRMS", 1),
 	STANDUP_INDIA(13L, 4L, "Stand Up India Scheme", "SUIS", 1),
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_RURAL_LIVELIHOODS_MISSION(14L, 5L, "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission", "NRLM", 12),
-	AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11);
+	AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11),
+	KISAN_CREDIT_CARD(16L, 6L, "Kisan Credit Card", "KCC", 11);
 
 	private final Long id;
 	private final Long loanMasterId;
