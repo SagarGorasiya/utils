@@ -15,6 +15,7 @@ public enum AgriApplicantStage {
 	MATCHES(11, "Matches"),
 	BRANCH_SELECTION(12, "Branch Selection"), 
 	COMPLETED(13, "Completed"),
+	FINANCIAL_DETAILS(14, "Financial Details"),
 	CANCELLED(49, "Cancelled");
 
 	private Integer id;
