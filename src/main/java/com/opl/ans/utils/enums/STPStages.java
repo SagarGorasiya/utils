@@ -5,7 +5,7 @@ public enum STPStages {
 	NOT_INITIATED(1, "Not Initiated"), 
 	PRE_DIGITAL_SANCTION(2, "Pre-Digital Sanction"), 
 	OFFERS(3, "Offers"),
-	SELECTION_LOAN_DEPOSIT_ACNT(4, "Selecttion Loan Deposit A/c"), 
+	SELECTION_LOAN_DEPOSIT_ACNT(4, "Selection Loan Deposit A/c"), 
 	LOAN_AGREEMENT(5, "Loan Agreement"), 
 	E_MANDATE(6, "E-mandate"),
 	PRE_DISBURSMENT(7, "Pre-Disbursment"),
@@ -34,6 +34,15 @@ public enum STPStages {
 			}
 		}
 		throw new IllegalArgumentException(v != null ? v.toString() : null);
+	}
+	
+	public static STPStages fromName(String name) {
+		for (STPStages stage : STPStages.values()) {
+			if (stage.name().equalsIgnoreCase(name)) {
+				return stage;
+			}
+		}
+		return null;
 	}
 
 	public static STPStages[] getAll() {
