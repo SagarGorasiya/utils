@@ -6,13 +6,12 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
+//@AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(Include.NON_NULL)
 public class OAMAPIResponse implements Serializable {
@@ -21,12 +20,19 @@ public class OAMAPIResponse implements Serializable {
 
 	private String referenceId;
 	private Integer status;
-	private String message;
+	private String errorMessage;
 
-	public OAMAPIResponse(Integer status, String message) {
+	public OAMAPIResponse(Integer status, String errorMessage) {
 		super();
 		this.status = status;
-		this.message = message;
+		this.errorMessage = errorMessage;
+	}
+	
+	public OAMAPIResponse(String referenceId, Integer status, String errorMessage) {
+		super();
+		this.referenceId = referenceId;
+		this.status = status;
+		this.errorMessage = errorMessage;
 	}
 
 }
