@@ -138,7 +138,10 @@ public class UrlsAns {
 		NSDL_PAN(53,"nsdl_pan"),
 		UDHYAM(54,"udhyam"),
 		CBDT(55,"cbdt"),
-		PARTNER(56,"partner"),STP(57,"stp"), KCC(58,"kcc_process");
+		PARTNER(56,"partner"),
+		STP(57,"stp"), 
+		KCC(58,"kcc_process"),
+		STP_ANS(59,"stp_ans");
 
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
