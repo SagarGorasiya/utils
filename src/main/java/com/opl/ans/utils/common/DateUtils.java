@@ -20,6 +20,8 @@ public class DateUtils {
 		public static final String DD_MMM_YYYY = "dd-MMM-yyyy"; // 29-Sep-1988
 		public static final String YYYY_MM_DD = "yyyy-MM-dd"; // 1988-09-29
 		public static final String DD_M_YYYY_HH_MM_SS = "dd-M-yyyy hh:mm:ss"; // 02-1-2018 06:07:59
+		public static final String YYYY_MM_DD_HH_MM_SS = "yyyy-MM-dd HH:mm:ss"; // 1988-09-29 06:07:59
+		
 	}
 
 	public static String setDateFormat(String dateFormat, Date date) {
@@ -32,6 +34,16 @@ public class DateUtils {
 			logger.error("Exception while set date format " + e.getMessage());
 			return null;
 		}
+	}
+	
+	public static Date parse(String date, String dateFormat) {
+		try {
+			return new SimpleDateFormat(dateFormat).parse(date);
+		} catch (Exception e) {
+			logger.info("Input date -->" + date + "-----Dateformat----->" + dateFormat);
+			logger.error("Exception while parse date -->" + e.getMessage());
+		}
+		return null;
 	}
 
 	public static Integer monthDiff(Date fromDate, Date toDate) {
