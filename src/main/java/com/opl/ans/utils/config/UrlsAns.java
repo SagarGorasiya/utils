@@ -52,7 +52,7 @@ public class UrlsAns {
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in/";
 //			domainUrl = "https://www.jansamarth.in";
-//			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
+			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
 //			domainUrl = "https://sit-ans.instantmseloans.in/gateway";
 	
 			//https://qa-ans.instantmseloans.in/loans/loans/getApplicationDetails/11296
@@ -76,7 +76,7 @@ public class UrlsAns {
 				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
 			}
 		} catch (UnknownHostException e) {
-			e.printStackTrace();
+//			e.printStackTrace();
 		}
 		return null;
 	}
@@ -97,7 +97,7 @@ public class UrlsAns {
 
 			return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
 		} catch (Exception e) {
-			e.printStackTrace();
+//			e.printStackTrace();
 		}
 		return null;
 	}
@@ -106,7 +106,7 @@ public class UrlsAns {
 		try {
 			return bundle.getString(DomainUrlType.DOMAIN_NAME.getPortUrl());
 		} catch (Exception e) {
-			e.printStackTrace();
+//			e.printStackTrace();
 		}
 		return null;
 	}
