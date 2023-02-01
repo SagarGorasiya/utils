@@ -224,7 +224,7 @@ public class MultipleJSONObjectHelper implements Serializable {
 		    	xmlMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 				return xmlMapper.readValue(input, clazz);
 			} catch (Exception e) {
-					e.printStackTrace();
+					
 			}
 		    return null;
 		}
@@ -254,7 +254,7 @@ public class MultipleJSONObjectHelper implements Serializable {
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 				return (T) mapper.readValue(data, clazz);
 			} catch (Exception e) {
-				e.printStackTrace();
+				
 				return null;
 			}
 			

@@ -72,7 +72,7 @@ public class SignatureInterfaceImpl implements SignatureInterface {
 			return sigData.getEncoded();
 		}
 		catch(Exception exep) {
-			exep.printStackTrace();
+			
 			throw new SignatureException(exep);
 		}
 	}
