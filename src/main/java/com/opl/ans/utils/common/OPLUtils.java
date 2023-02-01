@@ -310,7 +310,7 @@ public class OPLUtils {
 				Files.write(path, contents.getBytes());
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				
 			}
 	 }
 	 

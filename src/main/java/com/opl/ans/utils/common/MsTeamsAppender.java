@@ -50,7 +50,7 @@ public class MsTeamsAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
 
 			postMessage(webhookUri, bytes);
 		} catch (Exception ex) {
-			ex.printStackTrace();
+			
 			addError("Error posting log to MS Teams: " + event, ex);
 		}
 	}
