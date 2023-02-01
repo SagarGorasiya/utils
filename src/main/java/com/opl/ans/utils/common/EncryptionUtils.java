@@ -141,7 +141,7 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 		byte[] cipherData = Base64.getDecoder().decode(cipherText);
 		byte[] saltData = Arrays.copyOfRange(cipherData, 8, 16);
 
-		final byte[][] keyAndIV = GenerateKeyAndIV(32, 16, 1, saltData, SECRET.getBytes(StandardCharsets.UTF_8), MessageDigest.getInstance("MD5"));
+		final byte[][] keyAndIV = GenerateKeyAndIV(32, 16, 1, saltData, SECRET.getBytes(StandardCharsets.UTF_8), MessageDigest.getInstance(MD5));
 		SecretKeySpec key = new SecretKeySpec(keyAndIV[0], "AES");
 		IvParameterSpec iv = new IvParameterSpec(keyAndIV[1]);
 
