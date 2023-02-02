@@ -52,7 +52,7 @@ public class UrlsAns {
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in/";
 //			domainUrl = "https://www.jansamarth.in";
-			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
+//			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
 //			domainUrl = "https://sit-ans.instantmseloans.in/gateway";
 	
 			//https://qa-ans.instantmseloans.in/loans/loans/getApplicationDetails/11296
