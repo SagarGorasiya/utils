@@ -366,4 +366,9 @@ public class OPLUtils {
 	        return result;
 	    }
 
+		// remove new line and unicode from string
+		public static String makeCleanString(String value){
+			return value.replace("\n", "").replace("\r", "").replaceAll("[\\p{Cf}]", "");
+		}
+
 }
