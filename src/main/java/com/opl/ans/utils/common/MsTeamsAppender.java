@@ -17,6 +17,11 @@ import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.UnsynchronizedAppenderBase;
 import ch.qos.logback.core.helpers.Transform;
 
+/**
+ * 
+ * @author hitesh.suthar.crt
+ *
+ */
 public class MsTeamsAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
 
 	private static final String APPLICATION_JSON = "application/json";
