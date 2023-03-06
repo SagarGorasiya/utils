@@ -371,4 +371,21 @@ public class OPLUtils {
 			return value.replace("\n", "").replace("\r", "").replaceAll("[\\p{Cf}]", "");
 		}
 
+		public static String getOrdinalNumber(Integer value) {
+			if (OPLUtils.isObjectNullOrEmpty(value)) {
+				return "";
+			}
+			int tenRemainder = value % 10;
+			switch (tenRemainder) {
+			case 1:
+				return value + "st";
+			case 2:
+				return value + "nd";
+			case 3:
+				return value + "rd";
+			default:
+				return value + "th";
+			}
+		}
+
 }
