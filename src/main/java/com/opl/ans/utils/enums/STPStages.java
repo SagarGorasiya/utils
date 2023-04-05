@@ -9,7 +9,13 @@ public enum STPStages {
 	LOAN_AGREEMENT(5, "Loan Agreement"), 
 	E_MANDATE(6, "E-mandate"),
 	PRE_DISBURSMENT(7, "Pre-Disbursment"),
-	COMPLETED(8, "Completed"); 
+	COMPLETED(8, "Completed"),
+	DE_DUP_INITIATE(11, "Dedup Initiate"),
+	OPT_VERIFIED(12, "Otp Verified"),
+	INTIMATE_START(13, "Intimate Api Start"),
+	INTIMATE_ERROR(14, "Intimate Api Error"),
+	GENERATE_OFFER(15, "Generate Offer"),
+	FINAL_ACCEPTANCE(16, "Final Acceptance");
 
 	private Integer id;
 	private String value;
