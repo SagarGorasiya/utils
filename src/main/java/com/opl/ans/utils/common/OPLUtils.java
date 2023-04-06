@@ -387,5 +387,27 @@ public class OPLUtils {
 				return value + "th";
 			}
 		}
+		
+		public static String numberToWord(Object number) {
+			Long longNumber = 0l;
+	        try {
+	        	if (OPLUtils.isObjectNullOrEmpty(number)) {
+					return null;
+				}
+	            if (number instanceof Long)
+	            	
+	            	longNumber = ((Long) number);
+	            else if (number instanceof Integer) {
+	            	longNumber = ((Integer) number).longValue();
+	            } else if (number instanceof Double) {
+	            	longNumber = Double.valueOf(number.toString()).longValue();
+	            } else if (number instanceof String) {
+	            	longNumber = Long.valueOf((String) number);
+	            }
+	            return NumbersUtils.convertIntoWord(longNumber);
+	        } catch (Exception e) {
+	        	return null;
+	        }
+		}
 
 }
