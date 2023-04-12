@@ -15,8 +15,8 @@ public enum RejectionReason {
 	CUSTOMER_NOT_ELIGIBLE_UNDER_THE_SCHEME("Customer not eligible under the scheme"),
 	LOAN_PURPOSE_DOES_NOT_ELIGIBLE_UNDER_THE_SCHEME("Loan purpose does not eligible under the scheme"),
 	CUSTOMER_INCOME_IS_NOT_AS_PER_SCHEME_CRITERIA("Customer income is not as per scheme criteria"),
-	DISALLOWED_BY_BANK("Disallowed by Bank");
-	
+	DISALLOWED_BY_BANK("Bank - Product Not Matched & Not Accepting Referred Application");  // change message according to jira-NP-3515
+	  
 	private String value;
 
 	private RejectionReason(String value) {
