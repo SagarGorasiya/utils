@@ -16,7 +16,8 @@ public enum STPStages {
 	INTIMATE_ERROR(14, "Intimate Api Error"),
 	GENERATE_OFFER(15, "Generate Offer"),
 	FINAL_ACCEPTANCE(16, "Final Acceptance"),
-	NESL_MATCH_PERCENTAGE_FAILED(17, "NeSL Match Percentage Failed");
+	NESL_FAILED(17, "NeSL Failed"),
+	NESL_SUCCESS(18, "NeSL Success");
 
 	private Integer id;
 	private String value;
