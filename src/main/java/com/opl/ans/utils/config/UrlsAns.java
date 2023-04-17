@@ -148,7 +148,8 @@ public class UrlsAns {
 		STP(57,"stp"), 
 		KCC(58,"kcc_process"),
 		STP_ANS(59,"stp_ans"),
-		HUNTER(60,"hunter"),;
+		HUNTER(60,"hunter"),
+		NAME_MATCH(61,"namematch");
 
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
