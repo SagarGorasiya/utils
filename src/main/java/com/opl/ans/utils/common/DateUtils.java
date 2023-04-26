@@ -7,6 +7,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
+import org.joda.time.DateTimeComparator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,6 +23,15 @@ public class DateUtils {
 		public static final String DD_M_YYYY_HH_MM_SS = "dd-M-yyyy hh:mm:ss"; // 02-1-2018 06:07:59
 		public static final String YYYY_MM_DD_HH_MM_SS = "yyyy-MM-dd HH:mm:ss"; // 1988-09-29 06:07:59
 		
+	}
+	
+	public static boolean compare(Date from, Date to) {
+		if(from == null || to == null) {
+			return false;
+		}
+		DateTimeComparator dateTimeComparator = DateTimeComparator.getDateOnlyInstance();
+		int retVal = dateTimeComparator.compare(from, to);
+		return retVal == 0;
 	}
 
 	public static String setDateFormat(String dateFormat, Date date) {
