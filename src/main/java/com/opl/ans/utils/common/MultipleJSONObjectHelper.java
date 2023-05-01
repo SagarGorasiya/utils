@@ -259,4 +259,13 @@ public class MultipleJSONObjectHelper implements Serializable {
 			}
 			
 		}
+	    
+		@SuppressWarnings("unchecked")
+		public static <T> T getObjectFromObjects(Object data, Class<?> clazz) throws IOException {
+			ObjectMapper mapper = new ObjectMapper();
+			mapper.configure(Feature.AUTO_CLOSE_SOURCE, true);
+			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		    mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
+			return (T) mapper.convertValue(data, clazz);
+		}
 }
