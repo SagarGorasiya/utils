@@ -7,6 +7,8 @@ public enum STPStages {
 	LOAN_AGREEMENT(3, "Loan Agreement"),
 	ACCOUNT_OPEN_REQUEST_FAILED(4, "Account Open Request Failed"),
 	ACCOUNT_OPENED(5, "Account Opened"),
+	FRUIT_TRANSACTION_COMPLETE(6, "Fruit Transaction Complete"),
+	FRUIT_TRANSACTION_FAILED(7, "Fruit Transaction Failed"),
 	NESL_FAILED(17, "NeSL Failed"),
 	NESL_SUCCESS(18, "NeSL Success"),
 

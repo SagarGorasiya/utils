@@ -11,7 +11,8 @@ public enum CoApplicantStage {
 	CREDIT_DETAILS(7, "Credit Details"), 
 	UPLOAD_DOCUMENTS(8, "Upload Documents"),
 	COMPLETED(9, "Completed"),
-	CANCELLED(49, "Cancelled");
+	CANCELLED(49, "Cancelled"),
+	APPLICATION_EXPIRE(50, "Application Expire");
 
 	private Integer id;
 	private String value;

@@ -20,7 +20,8 @@ public enum MsmeApplicantStage {
 	MUDRA_BUSINESS_DETAILS(16, "Business Details"),
 	MUDRA_ASSOCIATE_CONCERN(17, "Associate Concerns"),
 	MUDRA_BUSINESS_LOAN_DETAILS(18, "Business Loan Details"),
-	CANCELLED(49, "Cancelled");
+	CANCELLED(49, "Cancelled"),
+	APPLICATION_EXPIRE(50, "Application Expire");
 
 	private Integer id;
 	private String value;

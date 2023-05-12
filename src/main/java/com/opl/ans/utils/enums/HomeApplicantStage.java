@@ -16,7 +16,8 @@ public enum HomeApplicantStage {
 	MATCHES(12, "Matches"),
 	BRANCH_SELECTION(13, "Branch Selection"), 
 	COMPLETED(14, "Completed"),
-	CANCELLED(49, "Cancelled");
+	CANCELLED(49, "Cancelled"),
+	APPLICATION_EXPIRE(50, "Application Expire");
 
 	private Integer id;
 	private String value;

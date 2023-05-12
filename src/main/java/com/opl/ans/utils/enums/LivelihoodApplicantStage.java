@@ -17,7 +17,8 @@ public enum LivelihoodApplicantStage {
     PERSONAL_DETAILS(13,"Personal Details"),
 	ITR(14,"ITR"),
 	BANK_STATEMENT(15,"Bank Statement"),
-	CANCELLED(49, "Cancelled");
+	CANCELLED(49, "Cancelled"),
+	APPLICATION_EXPIRE(50, "Application Expire");
 	
 
 	private Integer id;
