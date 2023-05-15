@@ -372,10 +372,17 @@ public class OPLUtils {
 		}
 
 		public static String getOrdinalNumber(Integer value) {
+			
 			if (OPLUtils.isObjectNullOrEmpty(value)) {
 				return "";
 			}
+
+			if (value >= 11 && value <= 13) {
+				return value + "th";    
+			}
+			
 			int tenRemainder = value % 10;
+			
 			switch (tenRemainder) {
 			case 1:
 				return value + "st";
