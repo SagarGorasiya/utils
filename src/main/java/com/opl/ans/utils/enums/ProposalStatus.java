@@ -12,7 +12,8 @@ public enum ProposalStatus {
 	PARTIAL_DISBURSED(8, "Partial Disburse"),
 	SANCTIONED_BY_OTHER_BANK(9,"Sanctioned By Other Bank"),
 	REJECT_OFFLINE_CONFIGURATION(10,"Reject Offline Configuration"),
-	DIGITAL_SANCTION(11,"Digital Sanction");
+	DIGITAL_SANCTION(11,"Digital Sanction"),
+	EXPIRED(12,"Expired");
 
 	private Integer id;
 	private String value;
