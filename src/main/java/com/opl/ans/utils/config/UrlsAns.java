@@ -154,7 +154,8 @@ public class UrlsAns {
 		KCC(58,"kcc_process"),
 		STP_ANS(59,"stp_ans"),
 		HUNTER(60,"hunter"),
-		NAME_MATCH(61,"namematch");
+		NAME_MATCH(61,"namematch"),
+		FIT_RANK(62,"fitrank");
 
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -220,7 +221,8 @@ public class UrlsAns {
 		DOMAIN_URL_UDHYAM(83,"domainUrlUdhyam"),
 		CBDT(84,"domainUrlCbdt"),
 		STP(85,"domainUrlSTP"),
-		HUNTER(86,"domainUrlHUNTER");
+		HUNTER(86,"domainUrlHUNTER"),
+		FITRANK(87,"domainUrlFITRANK");
 
 
 		DomainUrlType(int id, String portUrl) {
