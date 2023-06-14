@@ -15,7 +15,7 @@ public enum STPStages {
 	FRUIT_TRANSACTION_COMPLETE(6, "Fruit Transaction Complete",""),
 	FRUIT_TRANSACTION_FAILED(7, "Fruit Transaction Failed",""),
 	GENERATE_OFFER_STP(8, "Generate Offer Stp","OFFER"),
-	SET_OFFER_STP(9, "Set Offer Stp","OFFER"),
+	SET_OFFER_STP(9, "Set Offer Stp",""),
 	NESL_FAILED(17, "NeSL Failed",""),
 	NESL_SUCCESS(18, "NeSL Success",""),
 
