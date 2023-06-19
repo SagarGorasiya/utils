@@ -39,25 +39,24 @@ public class MsTeamsAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
 
 	@Override
 	protected void append(final ILoggingEvent event) {
-		try {
-			String[] parts = layout.doLayout(event).split("\n", 1);
-
-			MsTeamsCard msTeamsCard = new MsTeamsCard();
-			msTeamsCard.setContext("http://schema.org/extensions");
-			msTeamsCard.setType("MessageCard");
-
-			msTeamsCard.setThemeColor(decodeColor(event));
-			msTeamsCard.setTitle(appName + " - " + event.getLevel().toString());
-
-			msTeamsCard.setText(getHTMLTextBody(event));
-
-			final byte[] bytes = objectMapper.writeValueAsBytes(msTeamsCard);
-
-			postMessage(webhookUri, bytes);
-		} catch (Exception ex) {
-			
-			addError("Error posting log to MS Teams: " + event, ex);
-		}
+//		try {
+//			String[] parts = layout.doLayout(event).split("\n", 1);
+//
+//			MsTeamsCard msTeamsCard = new MsTeamsCard();
+//			msTeamsCard.setContext("http://schema.org/extensions");
+//			msTeamsCard.setType("MessageCard");
+//
+//			msTeamsCard.setThemeColor(decodeColor(event));
+//			msTeamsCard.setTitle(appName + " - " + event.getLevel().toString());
+//
+//			msTeamsCard.setText(getHTMLTextBody(event));
+//
+//			final byte[] bytes = objectMapper.writeValueAsBytes(msTeamsCard);
+//			postMessage(webhookUri, bytes);
+//		} catch (Exception ex) {
+//			
+//			addError("Error posting log to MS Teams: " + event, ex);
+//		}
 	}
 
 	private String getHTMLTextBody(ILoggingEvent event) {
