@@ -17,6 +17,7 @@ public class UrlsAns {
 	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
 	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 	private static final String ANS_APPLICATION_DOMAIN_URL = "ANS_APPLICATION_DOMAIN_URL";
+	private static final String ANS_WEB_DOMAIN_URL = "ANS_WEB_DOMAIN_URL";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
 	
 	private static final String ANS_PRESCREEN_DOMAIN_URL = "ANS_PRESCREEN_DOMAIN_URL";
@@ -46,6 +47,10 @@ public class UrlsAns {
 	
 	public static String getAnsApplicationDomainURL() {
 		return System.getenv(ANS_APPLICATION_DOMAIN_URL);
+	}
+
+	public static String getAnsWebDomainURL() {
+		return System.getenv(ANS_WEB_DOMAIN_URL);
 	}
 
 	public static String getEnvNameForApplicationCode() {
