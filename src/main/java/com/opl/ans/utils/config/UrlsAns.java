@@ -46,7 +46,7 @@ public class UrlsAns {
 	}
 	
 	public static String getAnsApplicationDomainURL() {
-		return "http" + System.getenv(ANS_APPLICATION_DOMAIN_URL);
+		return System.getenv(ANS_APPLICATION_DOMAIN_URL);
 	}
 
 	public static String getAnsWebDomainURL() {
