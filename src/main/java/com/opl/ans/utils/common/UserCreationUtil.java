@@ -66,6 +66,9 @@ public class UserCreationUtil {
     public static final String COULD_NOT_PARSE_JSON_MSG = "Could Not Parse Json {}";
     public static final String DOCUMENT_PARSE_ERROR_IN_SERVER_SIDE_VALIDATION = "Document Parse Error in Server Side Validation {}";
     public static final String EXCEPTION = "Exception : ";
+    public static final Long NABARD_LENDER_EXCEL_LIST_FOR_COMMON = 794L;
+    public static final Long NABARD_USERS_EXCEL_LIST_FOR_COMMON = 795L;
+    public static final Long NABARD_SHG_EXCEL_LIST_FOR_COMMON = 796L;
 
     public static String convertRoleName(String roleName){
         switch (roleName){

@@ -9,7 +9,10 @@ public enum UserTypeMaster {
 	MASTER_ADMIN(6l, "Master Admin"),
 	FACILITATOR(7l, "Facilitator"),
 	ULB(8l, "Urban Local Body"),
-	BANK_PARTNER(9l,"Partner");
+	BANK_PARTNER(9l,"Partner"),
+	NABARD_ADMIN_USER(11l,"Nabard Admin User"),
+	NABARD_BANKER_USER(12l,"Nabard Banker User"),
+	ADMINSTRATOR(13l,"Administrator");
 
 	private Long id;
 	private String value;
