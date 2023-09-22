@@ -62,8 +62,29 @@ public class AesGcmEncryptionUtils {
 		return Base64.getEncoder().encodeToString((Base64.getEncoder().encodeToString(encData) + "::" + iv).getBytes());
 	}
 
+//	public static String decryptNew(String encodedStr) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
+//		String[] split = new String(Base64.getDecoder().decode(encodedStr)).split("::");
+//		SecretKey sKey = new SecretKeySpec(Base64.getDecoder().decode(key), ALGO_AES);
+//		return (decrypt(Base64.getDecoder().decode(split[0].getBytes()), sKey, split[1].getBytes()));
+//	}
+	
 	public static String decryptNew(String encodedStr) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
-		String[] split = new String(Base64.getDecoder().decode(encodedStr)).split("::");
+		try {
+			/*
+			 * invalid Base64 handle 
+			 */
+			Base64.getDecoder().decode(encodedStr.getBytes(StandardCharsets.UTF_8));
+		} catch (IllegalArgumentException e) {
+			return encodedStr;
+		}
+
+		String[] split = new String(Base64.getDecoder().decode(encodedStr.getBytes(StandardCharsets.UTF_8))).split("::");
+		
+		/*
+		 * invalid Encrypt String handle 
+		 */
+		if(null != split && split.length != 2)
+			return encodedStr;
 		SecretKey sKey = new SecretKeySpec(Base64.getDecoder().decode(key), ALGO_AES);
 		return (decrypt(Base64.getDecoder().decode(split[0].getBytes()), sKey, split[1].getBytes()));
 	}
