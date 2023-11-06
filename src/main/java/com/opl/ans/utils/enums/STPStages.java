@@ -26,7 +26,18 @@ public enum STPStages {
 	INTIMATE_START(13, "Intimate Api Start","",""),
 	INTIMATE_ERROR(14, "Intimate Api Error","",""), 
 	GENERATE_OFFER(15, "Generate Offer","",""),
-	FINAL_ACCEPTANCE(16, "Final Acceptance","","");
+	FINAL_ACCEPTANCE(16, "Final Acceptance","",""),
+	
+	
+	//AGRI STACK
+	CONSENT_REQUEST(601, "Post Consent Requests","",""),
+	CONSENT_RESPONSE(602, "Post Consent Request Acks","",""),
+	CHECK_CONSENT_STATUS(603, "Post Consent Status","",""),
+	UPDATE_CONSENT_STATUS(604, "Put Consent Status","",""),
+	POST_DATA_REQUEST(605, "Post Data Requests","",""),
+	POST_DATA_RESPONSE(606, "Post Data Request Acks","",""),
+	POST_DATA_STATUS(607, "Post Data Status","",""),
+	AGRI_GET_DATA(608, "Get Data","","")	;
 
 	private Integer id;
 	private String value;
