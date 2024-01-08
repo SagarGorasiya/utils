@@ -2,14 +2,15 @@ package com.opl.ans.utils.enums;
 
 public enum BusinessType {
 
-	EXISTING_BUSINESS(1l, "Business Loan", "eb", 1), 
-	PERSONAL_LOAN(3l, "Personal Loan", "pl", 2),
-	HOME_LOAN(5l, "Home Loan", "hl", 2), 
-	EDUCATION_LOAN(9l, "Education Loan", "el", 2), 
-	MUDRA_LOAN(10l, "Mudra Loan", "ml", 1),
-	AGRI_LOAN(11l, "Agri Loan", "al", 11),
-	LIVELIHOOD_LOAN(12l, "Livelihood Loan", "ll", 12),
-	AGRI_LOAN_KISAN_CREDIT_CARD(14l,"Agri Loan- Kisan Credit Card","al",14);
+	EXISTING_BUSINESS(1L, "Business Loan", "eb", 1),
+	PERSONAL_LOAN(3L, "Personal Loan", "pl", 2),
+	HOME_LOAN(5L, "Home Loan", "hl", 2),
+	EDUCATION_LOAN(9L, "Education Loan", "el", 2),
+	MUDRA_LOAN(10L, "Mudra Loan", "ml", 1),
+	AGRI_LOAN(11L, "Agri Loan", "al", 11),
+	LIVELIHOOD_LOAN(12L, "Livelihood Loan", "ll", 12),
+	AGRI_LOAN_KISAN_CREDIT_CARD(14L,"Agri Loan- Kisan Credit Card","al",14),
+	SOLAR_ROOF_TOP(15L,"Solar Roof Top Loan","sl",15);
 	
 
 	private Long id;

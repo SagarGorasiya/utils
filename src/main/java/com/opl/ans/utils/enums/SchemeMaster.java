@@ -25,7 +25,8 @@ public enum SchemeMaster {
 	STANDUP_INDIA(13L, 4L, "Stand Up India Scheme", "SUIS", 1),
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_RURAL_LIVELIHOODS_MISSION(14L, 5L, "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission", "NRLM", 12),
 	AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11),
-	KISAN_CREDIT_CARD(16L, 9L, "Kisan Credit Card", "KCC", 11);
+	KISAN_CREDIT_CARD(16L, 9L, "Kisan Credit Card", "KCC", 11),
+	SOLAR_ROOF_TOP(18L, 10L, "Solar Roof Top", "SOLAR", 15);
 
 	private final Long id;
 	private final Long loanMasterId;
