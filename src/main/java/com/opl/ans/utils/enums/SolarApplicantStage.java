@@ -7,18 +7,19 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum SolarApplicantStage {
     MCQ(1, "Required Basic Document"),
-    IDENTITY_VERIFICATION(2, "Identity Verification"),
-    PERSONAL_DETAILS(3, "Personal Details"),
-    CREDIT_DETAILS(4, "Credit Details"),
-    APPLICANT_DETAILS(5, "Applicant Details"),
-    MATCHES(6, "Matches"),
-    BRANCH_SELECTION(7, "Branch Selection"),
-    COMPLETED(8, "Completed"),
+    BASIC_DETAILS(2, "Basic Details"),
+    IDENTITY_VERIFICATION(3, "Identity Verification"),
+    PERSONAL_DETAILS(4, "Personal Details"),
+    CREDIT_DETAILS(5, "Credit Details"),
+    APPLICANT_DETAILS(6, "Applicant Details"),
+    MATCHES(7, "Matches"),
+    BRANCH_SELECTION(8, "Branch Selection"),
+    COMPLETED(9, "Completed"),
     CANCELLED(49, "Cancelled"),
     APPLICATION_EXPIRE(50, "Application Expire");
 
-    private final Integer id;
-    private final String value;
+    private Integer id;
+    private String value;
 
     public static SolarApplicantStage fromId(Integer v) {
         for (SolarApplicantStage c : SolarApplicantStage.values()) {
