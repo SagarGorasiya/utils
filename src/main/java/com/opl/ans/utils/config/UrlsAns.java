@@ -67,7 +67,7 @@ public class UrlsAns {
 			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
 //			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in/";
-//			domainUrl = "https://www.jansamarth.in";
+			domainUrl = "https://www.jansamarth.in";
 //			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
 //			domainUrl = "https://sit-ans.instantmseloans.in/gateway";
 	
@@ -232,10 +232,10 @@ public class UrlsAns {
 		STP(85,"domainUrlSTP"),
 		HUNTER(86,"domainUrlHUNTER"),
 		FITRANK(87,"domainUrlFITRANK"),
-		DOMAIN_URL_LOANS_SOLAR(68,"domainUrlLoansSolar"),
-		DOMAIN_URL_MATCH_ENGINE_SOLAR(71,"domainUrlMatchengineSolar"),
-		DOMAIN_URL_CIBIL_SOLAR(72,"domainUrlCibilSolar"),
-		DOMAIN_URL_PROPOSAL_SOLAR(73,"domainUrlProposalSolar");
+		DOMAIN_URL_LOANS_SOLAR(88,"domainUrlLoansSolar"),
+		DOMAIN_URL_MATCH_ENGINE_SOLAR(89,"domainUrlMatchengineSolar"),
+		DOMAIN_URL_CIBIL_SOLAR(90,"domainUrlCibilSolar"),
+		DOMAIN_URL_PROPOSAL_SOLAR(91,"domainUrlProposalSolar");
 
 
 		DomainUrlType(int id, String portUrl) {
