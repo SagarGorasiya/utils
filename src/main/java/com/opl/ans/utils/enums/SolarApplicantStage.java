@@ -1,0 +1,36 @@
+package com.opl.ans.utils.enums;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@Getter
+@AllArgsConstructor
+public enum SolarApplicantStage {
+    MCQ(1, "Required Basic Document"),
+    BASIC_DETAILS(2, "Basic Details"),
+    IDENTITY_VERIFICATION(3, "Identity Verification"),
+    PERSONAL_DETAILS(4, "Personal Details"),
+    CREDIT_DETAILS(5, "Credit Details"),
+    APPLICANT_DETAILS(6, "Applicant Details"),
+    MATCHES(7, "Matches"),
+    BRANCH_SELECTION(8, "Branch Selection"),
+    COMPLETED(9, "Completed"),
+    CANCELLED(49, "Cancelled"),
+    APPLICATION_EXPIRE(50, "Application Expire");
+
+    private Integer id;
+    private String value;
+
+    public static SolarApplicantStage fromId(Integer v) {
+        for (SolarApplicantStage c : SolarApplicantStage.values()) {
+            if (c.id.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v != null ? v.toString() : null);
+    }
+
+    public static SolarApplicantStage[] getAll() {
+        return SolarApplicantStage.values();
+    }
+}

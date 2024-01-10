@@ -160,7 +160,11 @@ public class UrlsAns {
 		STP_ANS(59,"stp_ans"),
 		HUNTER(60,"hunter"),
 		NAME_MATCH(61,"namematch"),
-		FIT_RANK(62,"fitrank");
+		FIT_RANK(62,"fitrank"),
+		LOANS_SOLAR(63,"loans_solar"),
+		MATCHENGINE_SOLAR(64,"matchengine_solar"),
+		CIBIL_SOLAR(65,"cibil_solar"),
+		PROPOSAL_SOLAR(66,"proposal_solar");
 
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
@@ -227,7 +231,11 @@ public class UrlsAns {
 		CBDT(84,"domainUrlCbdt"),
 		STP(85,"domainUrlSTP"),
 		HUNTER(86,"domainUrlHUNTER"),
-		FITRANK(87,"domainUrlFITRANK");
+		FITRANK(87,"domainUrlFITRANK"),
+		DOMAIN_URL_LOANS_SOLAR(88,"domainUrlLoansSolar"),
+		DOMAIN_URL_MATCH_ENGINE_SOLAR(89,"domainUrlMatchengineSolar"),
+		DOMAIN_URL_CIBIL_SOLAR(90,"domainUrlCibilSolar"),
+		DOMAIN_URL_PROPOSAL_SOLAR(91,"domainUrlProposalSolar");
 
 
 		DomainUrlType(int id, String portUrl) {
