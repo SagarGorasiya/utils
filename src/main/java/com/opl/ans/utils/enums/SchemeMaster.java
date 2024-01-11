@@ -68,6 +68,7 @@ public enum SchemeMaster {
 				return c;
 			}
 		}
+		
 		throw new IllegalArgumentException(v != null ? v.toString() : null);
 	}
 	public static SchemeMaster getByCode(String v) {
