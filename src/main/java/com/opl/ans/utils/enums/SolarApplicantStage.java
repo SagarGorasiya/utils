@@ -9,7 +9,7 @@ public enum SolarApplicantStage {
     MCQ(1, "Required Basic Document"),
     BASIC_DETAILS(2, "Basic Details"),
     IDENTITY_VERIFICATION(3, "Identity Verification"),
-    PERSONAL_DETAILS(4, "Personal Details"),
+    SOLAR_INSTALLATION_DETAILS(4, "Solar Installation Details"),
     CREDIT_DETAILS(5, "Credit Details"),
     APPLICANT_DETAILS(6, "Applicant Details"),
     MATCHES(7, "Matches"),
