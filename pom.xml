@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.opl.ans.utils</groupId>
 	<artifactId>ans-utils</artifactId>
-	<version>1.0.1</version>
+	<version>1.0.0</version>
 	<name>Aatmanirbhar Common Utils</name>
 	<build>
 		<plugins>
