@@ -3,11 +3,14 @@ package com.opl.ans.utils.enums;
 import java.util.ArrayList;
 import java.util.List;
 
+
+import lombok.extern.slf4j.Slf4j;
+
 /**
  * @author hitesh.suthar
  *
  */
-
+@Slf4j
 public enum SchemeMaster {
 	ALL_SCHEME(-1L, -1L, "All Scheme", "All", -1),
 	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS", 9), 
@@ -63,6 +66,7 @@ public enum SchemeMaster {
 	}
 
 	public static SchemeMaster getById(Long v) {
+		log.info("SchemeMaster.values() {}",SchemeMaster.values());
 		for (SchemeMaster c : SchemeMaster.values()) {
 			if (c.id.equals(v)) {
 				return c;
