@@ -8,6 +8,9 @@ import java.util.List;
  *
  */
 public enum SchemeMaster {
+
+	PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, "Pradhan Mantri MUDRA Yojna", "PMMY", 1),
+	STANDUP_INDIA(13L, 4L, "Stand Up India Scheme", "SUIS", 1),
 	SOLAR_ROOF_TOP(18L, 10L, "Roof Top Solar Installation Financing", "SOLAR", 15);
 
 	private final Long id;
