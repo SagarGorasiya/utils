@@ -18,11 +18,14 @@ public enum SchemeMaster {
 	AGRICULTURAL_MARKETING_INFRASTRUCTURE(7L, 6L, "Agricultural Marketing Infrastructure", "AMI", 11),
 	WEAVER_CREDIT_CARD(8L, 4L, "Weaver Mudra Scheme", "WMS", 1), 
 	PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, "Pradhan Mantri MUDRA Yojna", "PMMY", 1),
+	PM_SVANIDHI(10L, 4L, "Pradhan Mantri Street Vendor Aatmanirbhar Nidhi Scheme", "PMSVANidhi", 1),
+	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_URBAN_LIVELIHOODS_MISSION(11L, 5L, "Deendayal Antyodaya Yojana - National Urban Livelihoods Mission", "NULM", 12),
+	SELF_EMPLOYMENT_SCHEME_FOR_REHABILITATION_OF_MANUAL_SCAVENGERS(12L, 4L, "Self Employment Scheme for Rehabilitation of Manual Scavengers", "SRMS", 1),
 	STANDUP_INDIA(13L, 4L, "Stand Up India Scheme", "SUIS", 1),
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_RURAL_LIVELIHOODS_MISSION(14L, 5L, "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission", "NRLM", 12),
 	AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11),
 	KISAN_CREDIT_CARD(16L, 9L, "Kisan Credit Card", "KCC", 11),
-	SOLAR_ROOF_TOP(18L, 10L, "Roof Top Solar Installation Financing", "SOLAR", 15);
+	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15);
 
 	private final Long id;
 	private final Long loanMasterId;
