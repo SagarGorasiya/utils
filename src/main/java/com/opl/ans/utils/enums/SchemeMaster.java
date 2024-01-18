@@ -7,7 +7,6 @@ import java.util.List;
  * @author hitesh.suthar
  *
  */
-
 public enum SchemeMaster {
 	ALL_SCHEME(-1L, -1L, "All Scheme", "All", -1),
 	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS", 9), 
@@ -26,7 +25,7 @@ public enum SchemeMaster {
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_RURAL_LIVELIHOODS_MISSION(14L, 5L, "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission", "NRLM", 12),
 	AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11),
 	KISAN_CREDIT_CARD(16L, 9L, "Kisan Credit Card", "KCC", 11),
-	SOLAR_ROOF_TOP(18L, 10L, "Roof Top Solar Installation Financing", "SOLAR", 15);
+	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15);
 
 	private final Long id;
 	private final Long loanMasterId;
@@ -63,6 +62,7 @@ public enum SchemeMaster {
 	}
 
 	public static SchemeMaster getById(Long v) {
+
 		for (SchemeMaster c : SchemeMaster.values()) {
 			if (c.id.equals(v)) {
 				return c;
