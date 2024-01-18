@@ -236,8 +236,8 @@ public class UrlsAns {
 		DOMAIN_URL_LOANS_SOLAR(88,"domainUrlLoansSolar"),
 		DOMAIN_URL_MATCH_ENGINE_SOLAR(89,"domainUrlMatchengineSolar"),
 		DOMAIN_URL_CIBIL_SOLAR(90,"domainUrlCibilSolar"),
-		DOMAIN_URL_PROPOSAL_SOLAR(91,"domainUrlProposalSolar");
-
+		DOMAIN_URL_PROPOSAL_SOLAR(91,"domainUrlProposalSolar"),
+		DOMAIN_URL_ITR_SOLAR(92,"domainUrlItrSolar");
 
 		DomainUrlType(int id, String portUrl) {
 
