@@ -16,6 +16,8 @@ public enum AgriApplicantStage {
 	BRANCH_SELECTION(12, "Branch Selection"), 
 	COMPLETED(13, "Completed"),
 	FINANCIAL_DETAILS(14, "Financial Details"),
+	FISHERY_DETAILS(15, "Fishery Details"),
+	GUARANTOR_DETAILS(16, "Guarantor Details"),
 	CANCELLED(49, "Cancelled"),
 	APPLICATION_EXPIRE(50, "Application Expire");
 
