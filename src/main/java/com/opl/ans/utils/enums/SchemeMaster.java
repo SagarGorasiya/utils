@@ -25,7 +25,8 @@ public enum SchemeMaster {
 	DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_RURAL_LIVELIHOODS_MISSION(14L, 5L, "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission", "NRLM", 12),
 	AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11),
 	KISAN_CREDIT_CARD(16L, 9L, "Kisan Credit Card", "KCC", 11),
-	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15);
+	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15),
+	KISAN_CREDIT_CARD_FISHERIES(16L, 9L, "Kisan Credit Card-Fisheries", "KCCFIM", 11);
 
 	private final Long id;
 	private final Long loanMasterId;
