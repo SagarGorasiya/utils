@@ -19,7 +19,13 @@ public enum AgriApplicantStage {
 	FISHERY_DETAILS(15, "Fishery Details"),
 	GUARANTOR_DETAILS(16, "Guarantor Details"),
 	CANCELLED(49, "Cancelled"),
-	APPLICATION_EXPIRE(50, "Application Expire");
+	APPLICATION_EXPIRE(50, "Application Expire"),
+	
+	DEPOSITOR_DETAILS(17, "Depositor Details"),
+	REGISTRED_ACCOUNT(18, "Registred Account Details"),
+	NWR_SELECTION(19, "NWR Selection"),
+	COMMODITY_DETAILS(20, "Commodity Details"),
+	ACTIVE_NWR_DETAILS(21, "Active NWR Details");
 
 	private Integer id;
 	private String value;
