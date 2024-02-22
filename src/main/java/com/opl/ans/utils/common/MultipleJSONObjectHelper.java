@@ -19,6 +19,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.io.Serializable;
 import java.io.StringWriter;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -268,4 +269,15 @@ public class MultipleJSONObjectHelper implements Serializable {
 		    mapper.configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
 			return (T) mapper.convertValue(data, clazz);
 		}
+
+	@SuppressWarnings("unchecked")
+	public static <T> List<T> getListOfObjectsFromList(List<?> list, Class<T> clazz) {
+		if (OPLUtils.isObjectNullOrEmpty(list)) {
+			return Collections.emptyList();
+		}
+		ObjectMapper mapper = new ObjectMapper();
+		mapper.configure(Feature.AUTO_CLOSE_SOURCE, true);
+		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		return mapper.convertValue(list, mapper.getTypeFactory().constructCollectionType(List.class, clazz));
+	}
 }
