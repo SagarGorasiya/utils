@@ -92,5 +92,26 @@ public class DateUtils {
 			return null;
 		}
 	}
+	
+	public static Date getAddYearsToDates(Date date, Integer year) throws Exception {
+		Calendar calendar = Calendar.getInstance();
+		calendar.setTime(date);
+		calendar.add(Calendar.YEAR, year);
+		return calendar.getTime();
+	}
+	
+	public static Date getAddDaysToDates(Date date, Integer year) throws Exception {
+		Calendar calendar = Calendar.getInstance();
+		calendar.setTime(date);
+		calendar.add(Calendar.DATE, year);
+		return calendar.getTime();
+	}
+
+	public static Date getAddMonthsToDates(Date date, Integer month) throws Exception {
+		Calendar calendar = Calendar.getInstance();
+		calendar.setTime(date);
+		calendar.add(Calendar.MONTH, month);
+		return calendar.getTime();
+	}
 
 }
