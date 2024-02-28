@@ -25,7 +25,8 @@ public enum AgriApplicantStage {
 	REGISTRED_ACCOUNT(18, "Registred Account Details"),
 	NWR_SELECTION(19, "NWR Selection"),
 	COMMODITY_DETAILS(20, "Commodity Details"),
-	ACTIVE_NWR_DETAILS(21, "Active NWR Details");
+	ACTIVE_NWR_DETAILS(21, "Active NWR Details"),
+	FARMER_CONSENT(22, "Active NWR Details");
 
 	private Integer id;
 	private String value;
