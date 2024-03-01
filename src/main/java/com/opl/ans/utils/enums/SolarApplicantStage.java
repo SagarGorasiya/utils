@@ -15,6 +15,8 @@ public enum SolarApplicantStage {
     MATCHES(7, "Matches"),
     BRANCH_SELECTION(8, "Branch Selection"),
     COMPLETED(9, "Completed"),
+    ITR(10,"ITR"),
+    BANK_STATEMENT(11,"Bank Statement"),
     CANCELLED(49, "Cancelled"),
     APPLICATION_EXPIRE(50, "Application Expire");
 
