@@ -166,7 +166,8 @@ public class UrlsAns {
 		CIBIL_SOLAR(65,"cibil_solar"),
 		PROPOSAL_SOLAR(66,"proposal_solar"),
 		ITR_SOLAR(67,"itr_solar"),
-		ANALYZER_SOLAR(68, "analyzer_solar");
+		ANALYZER_SOLAR(68, "analyzer_solar"),
+		COMMON_REPORTS(68, "common_reports");
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 
