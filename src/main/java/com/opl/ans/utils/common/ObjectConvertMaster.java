@@ -24,8 +24,7 @@ public class ObjectConvertMaster {
 	public static Long toLong(Object obj) {
 		try {
 			if (!OPLUtils.isObjectNullOrEmpty(obj)) {
-				if (obj instanceof BigInteger) {
-					BigInteger value = (BigInteger) obj;
+				if (obj instanceof BigInteger value) {
 					return value.longValue();
 				} else if (obj instanceof Integer) {
 					Integer value = toInteger(obj);
@@ -45,8 +44,7 @@ public class ObjectConvertMaster {
 	public static String toString(Object obj) {
 		try {
 			if (!OPLUtils.isObjectNullOrEmpty(obj)) {
-				if (obj instanceof String) {
-					String value = (String) obj;
+				if (obj instanceof String value) {
 					return value;
 				} else {
 					return String.valueOf(obj);
@@ -72,8 +70,7 @@ public class ObjectConvertMaster {
 	public static Integer toInteger(Object obj) {
 		try {
 			if (!OPLUtils.isObjectNullOrEmpty(obj)) {
-				if (obj instanceof BigInteger) {
-					BigInteger value = (BigInteger) obj;
+				if (obj instanceof BigInteger value) {
 					return value.intValue();
 				} else {
 					return (Integer) obj;
@@ -88,9 +85,9 @@ public class ObjectConvertMaster {
 	public static Date toDate(Object obj) {
 		try {
 			if (!OPLUtils.isObjectNullOrEmpty(obj)) {
-				if (obj instanceof Long) {
+				if (obj instanceof Long long1) {
 					Calendar calendar = Calendar.getInstance();
-					calendar.setTimeInMillis((Long) obj);
+					calendar.setTimeInMillis(long1);
 					return calendar.getTime();
 				}
 				return (Date) obj;
@@ -104,8 +101,7 @@ public class ObjectConvertMaster {
 	public static Double toDouble(Object obj) {
 		try {
 			if (!OPLUtils.isObjectNullOrEmpty(obj)) {
-				if (obj instanceof BigDecimal) {
-					BigDecimal value = (BigDecimal) obj;
+				if (obj instanceof BigDecimal value) {
 					return value.doubleValue();
 				} else {
 					return (Double) obj;

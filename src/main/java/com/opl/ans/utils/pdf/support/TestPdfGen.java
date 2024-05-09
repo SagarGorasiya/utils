@@ -57,14 +57,18 @@ public class TestPdfGen {
 		request.parameters().put("auaCode", "Khyati");
 		request.parameters().put("auaName", "Temp Labs Private Limited");
 		request.parameters().put("auaAddress",
-				"#18/2A,Ace Business Park, Second Floor, Above Spencer's Hypermarket,"
-						+ "Bangalore - 560102, Karnataka");
+				"""
+				#18/2A,Ace Business Park, Second Floor, Above Spencer's Hypermarket,\
+				Bangalore - 560102, Karnataka\
+				""");
 
 		request.parameters().put("company", true);
 		request.parameters().put("saName", "Zero Mass Foundation");
 		request.parameters().put("saAddress",
-				"T-951, 5th Floor, Belapur Railway Station Commercial Complex,"
-				+ " Tower-4, Sector 11, CBD Belapur, Navi Mumbai - 400 614");
+				"""
+				T-951, 5th Floor, Belapur Railway Station Commercial Complex,\
+				 Tower-4, Sector 11, CBD Belapur, Navi Mumbai - 400 614\
+				""");
 
 		byte[] data = dpg.generate(request);
 		FileOutputStream fos =null;
