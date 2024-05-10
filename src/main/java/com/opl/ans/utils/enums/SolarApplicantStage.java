@@ -11,6 +11,7 @@ public enum SolarApplicantStage {
     IDENTITY_VERIFICATION(3, "Identity Verification"),
     SOLAR_INSTALLATION_DETAILS(4, "Solar Installation Details"),
     CREDIT_DETAILS(5, "Credit Details"),
+    UPLOAD_DOCUMENTS(6, "Credit Details"),
     APPLICANT_DETAILS(12, "Applicant Details"),
     MATCHES(7, "Matches"),
     BRANCH_SELECTION(8, "Branch Selection"),
