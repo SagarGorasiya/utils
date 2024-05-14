@@ -64,17 +64,11 @@ public class UrlsAns {
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
-			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
-//			domainUrl = "https://preprod-opl-atmanirbhar.instantmseloans.in/";
-//			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in/";
-//			domainUrl = "https://www.jansamarth.in/gateway";
-//			domainUrl = "https://qa-ans.instantmseloans.in/gateway";
-//			domainUrl = "https://sit-ans.instantmseloans.in/gateway";
-	
-			//https://qa-ans.instantmseloans.in/loans/loans/getApplicationDetails/11296
-//			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+//			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
+//            domainUrl = "https://sit-ans.instantmseloans.in";
+//			domainUrl = "https://qa-ans.instantmseloans.in";
+//			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
 //			System.err.println(domainUrl);
-//			System.err.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
@@ -167,7 +161,8 @@ public class UrlsAns {
 		PROPOSAL_SOLAR(66,"proposal_solar"),
 		ITR_SOLAR(67,"itr_solar"),
 		ANALYZER_SOLAR(68, "analyzer_solar"),
-		COMMON_REPORT(69, "common_reports");
+		COMMON_REPORT(69, "common_reports"),
+		VENDOR_REPORTS(70, "vendor_reports");
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 
