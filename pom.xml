@@ -16,7 +16,6 @@
 					<release>17</release>
 				</configuration>
 			</plugin>
-
 			<plugin>
 				<groupId>org.openrewrite.maven</groupId>
 				<artifactId>rewrite-maven-plugin</artifactId>
@@ -34,7 +33,6 @@
 					</dependency>
 				</dependencies>
 			</plugin>
-
 			<plugin>
 				<groupId>org.openrewrite.maven</groupId>
 				<artifactId>rewrite-maven-plugin</artifactId>
@@ -192,6 +190,10 @@
 					<artifactId>avalon-framework-impl</artifactId>
 					<groupId>org.apache.avalon.framework</groupId>
 				</exclusion>
+				<exclusion>
+					<artifactId>xml-apis</artifactId>
+					<groupId>xml-apis</groupId>
+				</exclusion>
 			</exclusions>
 		</dependency>
 		<dependency>
@@ -204,5 +206,11 @@
 			<artifactId>avalon-framework-impl</artifactId>
 			<version>4.2.0</version>
 		</dependency>
+		<!-- https://mvnrepository.com/artifact/javax.xml/jaxp-api -->
+		<!--<dependency>
+			<groupId>javax.xml</groupId>
+			<artifactId>jaxp-api</artifactId>
+			<version>1.4.2</version>
+		</dependency>-->
 	</dependencies>
 </project>
