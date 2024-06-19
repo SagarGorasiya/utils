@@ -37,7 +37,7 @@ public class CAMUtils {
 		} else if (obj instanceof Map map) {
 			Set keySet = map.keySet();
 			for (Object key : keySet) {
-				map.put(key,printFields(key, data));
+				map.put(key,printFields(map.get(key), data));
 			}
 		} else if (obj instanceof String string) {
 			obj = StringEscapeUtils.escapeXml(string.replaceAll("--", ""));
