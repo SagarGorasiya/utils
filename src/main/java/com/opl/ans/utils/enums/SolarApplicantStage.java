@@ -19,8 +19,7 @@ public enum SolarApplicantStage {
     ITR(10,"ITR"),
     BANK_STATEMENT(11,"Bank Statement"),
     CANCELLED(49, "Cancelled"),
-    APPLICATION_EXPIRE(50, "Application Expire"),
-    UPLOAD_DOCUMENTS(6, "Credit Details");
+    APPLICATION_EXPIRE(50, "Application Expire");
 
     private Integer id;
     private String value;
