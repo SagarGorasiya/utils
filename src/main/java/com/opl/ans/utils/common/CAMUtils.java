@@ -7,6 +7,7 @@ import java.text.ParseException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import org.apache.commons.lang.StringEscapeUtils;
 import org.slf4j.Logger;
@@ -29,21 +30,20 @@ public class CAMUtils {
 		} else {
 			return obj;
 		}
-		if (obj instanceof List) {
-			List<?> lst = (List) obj;
+		if (obj instanceof List lst) {
 			for (Object o : lst) {
 				o = printFields(o, data);
 			}
-		} else if (obj instanceof Map) {
-			Map<Object, Object> map = (Map) obj;
-			for (Map.Entry<Object, Object> setEntry : map.entrySet()) {
-				setEntry.setValue(printFields(setEntry.getValue(), data));
+		} else if (obj instanceof Map map) {
+			Set keySet = map.keySet();
+			for (Object key : keySet) {
+				map.put(key,printFields(map.get(key), data));
 			}
-		} else if (obj instanceof String) {
-			obj = StringEscapeUtils.escapeXml(((String) obj).replaceAll("--", ""));
+		} else if (obj instanceof String string) {
+			obj = StringEscapeUtils.escapeXml(string.replaceAll("--", ""));
 			return obj;
-		} else if (obj instanceof Double) {
-			if (!Double.isNaN((Double) obj)) {
+		} else if (obj instanceof Double double1) {
+			if (!Double.isNaN(double1)) {
 				return convertToDoubleForXml(obj, null);
 			}
 		} else {
@@ -80,8 +80,8 @@ public class CAMUtils {
 					if (data != null) {
 						data.put(field.getName(), value);
 					}
-					if (!OPLUtils.isObjectNullOrEmpty(value) && value instanceof Double
-							&& !Double.isNaN((Double) value)) {
+					if (!OPLUtils.isObjectNullOrEmpty(value) && value instanceof Double double1
+							&& !Double.isNaN(double1)) {
 						value = Double.parseDouble(decim.format(value));
 						if (data != null) {
 							value = decimal.format(value);

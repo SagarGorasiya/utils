@@ -12,10 +12,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-import javax.validation.ConstraintViolation;
-import javax.validation.Validation;
-import javax.validation.Validator;
-import javax.validation.ValidatorFactory;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -47,19 +47,19 @@ public class OPLUtils {
 	}
 
 	public static boolean isObjectNullOrEmpty(Object value) {
-		return (value == null || (value instanceof String ? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value) || "undefined".equals(value)) : false));
+		return (value == null || (value instanceof String s ? (s.isEmpty() || "".equals(s.trim()) || "null".equals(value) || "undefined".equals(value)) : false));
 	}
 
 	public static boolean isObjectNullOrEmptyOrDash(Object value) {
-		return (value == null || (value instanceof String ? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value) || "-".equals(value) || "undefined".equals(value)) : false));
+		return (value == null || (value instanceof String s ? (s.isEmpty() || "".equals(s.trim()) || "null".equals(value) || "-".equals(value) || "undefined".equals(value)) : false));
 	}
 
 	@SuppressWarnings("rawtypes")
 	public static boolean isObjectListNull(Object... args) {
 		for (Object object : args) {
 			boolean flag = false;
-			if (object instanceof List) {
-				flag = isListNullOrEmpty((List) object);
+			if (object instanceof List list) {
+				flag = isListNullOrEmpty(list);
 				if (flag)
 					return true;
 				else
@@ -401,15 +401,15 @@ public class OPLUtils {
 	        	if (OPLUtils.isObjectNullOrEmpty(number)) {
 					return null;
 				}
-	            if (number instanceof Long)
+	            if (number instanceof Long long1)
 	            	
-	            	longNumber = ((Long) number);
-	            else if (number instanceof Integer) {
-	            	longNumber = ((Integer) number).longValue();
+	            	longNumber =long1;
+	            else if (number instanceof Integer integer) {
+	            	longNumber = integer.longValue();
 	            } else if (number instanceof Double) {
 	            	longNumber = Double.valueOf(number.toString()).longValue();
-	            } else if (number instanceof String) {
-	            	longNumber = Long.valueOf((String) number);
+	            } else if (number instanceof String string) {
+	            	longNumber = Long.valueOf(string);
 	            }
 	            return NumbersUtils.convertIntoWord(longNumber);
 	        } catch (Exception e) {

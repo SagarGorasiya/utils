@@ -27,7 +27,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
-import javax.xml.bind.DatatypeConverter;
+import jakarta.xml.bind.DatatypeConverter;
 
 /**
  * @author sandip.bhetariya
@@ -183,11 +183,12 @@ public class AesGcmEncryptionUtils {
 
 	public static void main(String[] args) throws InvalidKeyException, InvalidAlgorithmParameterException, NoSuchAlgorithmException, NoSuchPaddingException, IllegalBlockSizeException, BadPaddingException {
 
-		String encData = AesGcmEncryptionUtils.encryptNew("\t This is developed by Sandip Bhetariya"
-				+ "   "
-				+ "\n"
-				+ "\t"
-				+ "®");
+		String encData = AesGcmEncryptionUtils.encryptNew("""
+					 This is developed by Sandip Bhetariya\
+				  \s
+					\
+				®\
+				""");
 		System.out.println(encData);
 		System.out.println("Dec Data : " + encData);
 		String decData = AesGcmEncryptionUtils.decryptNew(encData);

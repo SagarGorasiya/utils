@@ -11,6 +11,7 @@ public enum SolarApplicantStage {
     IDENTITY_VERIFICATION(3, "Identity Verification"),
     SOLAR_INSTALLATION_DETAILS(4, "Solar Installation Details"),
     CREDIT_DETAILS(5, "Credit Details"),
+    UPLOAD_DOCUMENTS(6, "Credit Details"),
     APPLICANT_DETAILS(12, "Applicant Details"),
     MATCHES(7, "Matches"),
     BRANCH_SELECTION(8, "Branch Selection"),
@@ -18,8 +19,7 @@ public enum SolarApplicantStage {
     ITR(10,"ITR"),
     BANK_STATEMENT(11,"Bank Statement"),
     CANCELLED(49, "Cancelled"),
-    APPLICATION_EXPIRE(50, "Application Expire"),
-    UPLOAD_DOCUMENTS(6, "Credit Details");
+    APPLICATION_EXPIRE(50, "Application Expire");
 
     private Integer id;
     private String value;
