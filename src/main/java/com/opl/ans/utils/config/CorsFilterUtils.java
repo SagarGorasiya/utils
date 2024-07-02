@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
+import com.opl.ans.utils.common.OPLUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -17,7 +18,7 @@ public class CorsFilterUtils {
 	static {
 //		FILTER_MAP.put("Access-Control-Allow-Origin", "*");//old
 //		FILTER_MAP.put("Access-Control-Allow-Methods", "*");//old
-		FILTER_MAP.put("Access-Control-Allow-Origin", UrlsAns.getAnsWebDomainURL().toString().replaceAll("https://","")); // new	
+		FILTER_MAP.put("Access-Control-Allow-Origin", UrlsAns.getAnsWebDomainURL().replaceAll("https://","")); // new
 		FILTER_MAP.put("Access-Control-Allow-Methods", "GET,POST"); // new 
 		FILTER_MAP.put("Access-Control-Max-Age", "3600");
 		FILTER_MAP.put("Access-Control-Allow-Headers",
@@ -39,7 +40,7 @@ public class CorsFilterUtils {
 		}
 		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
 			String origin = request.getHeader("origin");
-			if ((origin.contains("http://localhost:") || origin.contains("https://localhost:"))) {
+			if (!OPLUtils.isObjectNullOrEmpty(origin) && (origin.contains("http://localhost:") || origin.contains("https://localhost:"))) {
 				response.setStatus(HttpServletResponse.SC_OK);
 			} else {
 				response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
