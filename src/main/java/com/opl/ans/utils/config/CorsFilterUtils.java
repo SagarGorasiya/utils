@@ -19,10 +19,11 @@ public class CorsFilterUtils {
 //		FILTER_MAP.put("Access-Control-Allow-Origin", "*");//old
 //		FILTER_MAP.put("Access-Control-Allow-Methods", "*");//old
 		FILTER_MAP.put("Access-Control-Allow-Origin", UrlsAns.getAnsWebDomainURL().replaceAll("https://","")); // new
+//		FILTER_MAP.put("Access-Control-Allow-Origin", "*");//old
 		FILTER_MAP.put("Access-Control-Allow-Methods", "GET,POST"); // new 
 		FILTER_MAP.put("Access-Control-Max-Age", "3600");
 		FILTER_MAP.put("Access-Control-Allow-Headers",
-				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt");
+				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt,rrn");
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
 		FILTER_MAP.put("x-xss-protection", "1;mode=block");
 		FILTER_MAP.put("Content-Security-Policy", "frame-ancestors script-src 'self'");
@@ -30,6 +31,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("X-Content-Type-Options", "no sniff");
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");
 		FILTER_MAP.put("Pragma", "no-cache");
+
 
 	}
 
