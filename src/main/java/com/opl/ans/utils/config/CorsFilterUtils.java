@@ -40,6 +40,9 @@ public class CorsFilterUtils {
 		for (Entry<String, String> entery : entrySet) {
 			response.setHeader(entery.getKey(), entery.getValue());
 		}
+		System.out.println("request.getRequestURI() ::::::::: " + request.getRequestURI());
+		System.out.println("request.getMethod() ::::::::: " + request.getMethod());
+		System.out.println("request.getHeader('origin'); ::::::::: " + request.getHeader("origin"));
 		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
 			String origin = request.getHeader("origin");
 			if (!OPLUtils.isObjectNullOrEmpty(origin) && (origin.contains("http://localhost:") || origin.contains("https://localhost:"))) {
