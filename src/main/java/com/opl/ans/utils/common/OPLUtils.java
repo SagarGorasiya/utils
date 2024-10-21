@@ -425,4 +425,15 @@ public class OPLUtils {
 		    return (double) tmp / factor;
 		}
 
+		public static String removeSpecialCharactersFromString(String inputString){
+		 try{
+			 if (!isObjectNullOrEmpty(inputString)){
+				 return inputString.replaceAll("[<>;=:]|\\(", "");
+			 }
+		 }catch (Exception e){
+			 return inputString;
+		 }
+			return inputString;
+		}
+
 }
