@@ -428,12 +428,11 @@ public class OPLUtils {
 		public static String removeSpecialCharactersFromString(String inputString){
 		 try{
 			 if (!isObjectNullOrEmpty(inputString)){
-				 return inputString.replaceAll("[<>;=:]|\\(", "");
+				 return inputString.replaceAll("[^A-Za-z0-9 @&,.:;']", "").trim();
 			 }
-		 }catch (Exception e){
-			 return inputString;
+			return inputString==null? null : isStringEmpty(inputString);
+		 }catch (Exception ignored){
+			 return null;
 		 }
-			return inputString;
 		}
-
 }
