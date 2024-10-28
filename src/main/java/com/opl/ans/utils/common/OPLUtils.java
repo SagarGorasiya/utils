@@ -427,11 +427,12 @@ public class OPLUtils {
 
 		public static Boolean removeSpecialCharactersFromString(String inputString){
 		 try{
-			 if (!isObjectNullOrEmpty(inputString)){
-				 return inputString.matches("[A-Za-z0-9 @&,.:;']+$");
+			 if (isObjectNullOrEmpty(inputString)){
+				return false;
+			 }else{
+				 return !inputString.matches("[A-Za-z0-9 @&,.:;']+$");
 			 }
-			return false;
-		 }catch (Exception ignored){
+		 }catch (Exception e){
 			 return false;
 		 }
 		}
