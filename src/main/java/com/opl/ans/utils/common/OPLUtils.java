@@ -425,14 +425,14 @@ public class OPLUtils {
 		    return (double) tmp / factor;
 		}
 
-		public static String removeSpecialCharactersFromString(String inputString){
+		public static Boolean removeSpecialCharactersFromString(String inputString){
 		 try{
 			 if (!isObjectNullOrEmpty(inputString)){
-				 return inputString.replaceAll("[^A-Za-z0-9 @&,.:;']", "").trim();
+				 return inputString.matches("[A-Za-z0-9 @&,.:;']+$");
 			 }
-			return inputString==null? null : isStringEmpty(inputString);
+			return false;
 		 }catch (Exception ignored){
-			 return null;
+			 return false;
 		 }
 		}
 }
