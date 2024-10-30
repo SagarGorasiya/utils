@@ -425,7 +425,7 @@ public class OPLUtils {
 		    return (double) tmp / factor;
 		}
 
-		public static Boolean removeSpecialCharactersFromString(String inputString){
+		public static Boolean isStringContainsSpecialCharacters(String inputString){
 		 try{
 			 if (isObjectNullOrEmpty(inputString)){
 				return false;
