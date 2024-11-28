@@ -22,6 +22,7 @@ import org.apache.commons.codec.binary.Hex;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Deprecated
 @Convert
 public class EncryptionUtils implements AttributeConverter<String, String> {
 	private static final String ALGORITHM = "AES";

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Clob;
 import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.Collection;
@@ -436,4 +437,15 @@ public class OPLUtils {
 			 return false;
 		 }
 		}
+
+	@SuppressWarnings("unused")
+	public static String readClob(Clob clob) {
+		try {
+			if (clob != null)
+				return clob.getSubString(1, (int) clob.length());
+		} catch (Exception e) {
+			logger.error("Error while read clob data :: [{}]", e.getMessage());
+		}
+		return null;
+	}
 }
