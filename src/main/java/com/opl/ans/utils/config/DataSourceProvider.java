@@ -1,7 +1,7 @@
 package com.opl.ans.utils.config;
 
 
-import com.opl.ans.utils.encryption.EncryptionUtils;
+import com.opl.ans.utils.common.EncryptionUtils;
 
 public class DataSourceProvider {
 
@@ -25,6 +25,7 @@ public class DataSourceProvider {
 
 	private static String decryptKey(String key) {
 		String value = System.getenv(key);
+		@SuppressWarnings("deprecation")
 		EncryptionUtils cryptoConverter = new EncryptionUtils();
 		return cryptoConverter.convertToEntityAttribute(value);
 	}
