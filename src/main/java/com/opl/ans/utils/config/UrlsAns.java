@@ -1,7 +1,7 @@
 package com.opl.ans.utils.config;
 
-import com.opl.ans.utils.common.EncryptionUtils;
 import com.opl.ans.utils.common.OPLUtils;
+import com.opl.ans.utils.encryption.EncryptionUtils;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -19,7 +19,7 @@ public class UrlsAns {
 	private static final String ANS_APPLICATION_DOMAIN_URL = "ANS_APPLICATION_DOMAIN_URL";
 	private static final String ANS_WEB_DOMAIN_URL = "ANS_WEB_DOMAIN_URL";
 //	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
-	
+
 	private static final String ANS_PRESCREEN_DOMAIN_URL = "ANS_PRESCREEN_DOMAIN_URL";
 
 	public static final List<String> DOMAIN_URLS = new ArrayList<>(1);
@@ -40,11 +40,11 @@ public class UrlsAns {
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);
 	}
-	
+
 	public static String getPrescreenDomainURL() {
 		return System.getenv(ANS_PRESCREEN_DOMAIN_URL);
 	}
-	
+
 	public static String getAnsApplicationDomainURL() {
 		return System.getenv(ANS_APPLICATION_DOMAIN_URL);
 	}
@@ -65,8 +65,9 @@ public class UrlsAns {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
 //			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
-//            domainUrl = "https://sit-ans.instantmseloans.in";
-//			domainUrl = "https://qa-ans.instantmseloans.in";
+//            domainUrl = "https://sit-ans.instantmseloans.in/gateway";
+//			domainUrl = "https://qa-ans.instantmseloans.in/gateway/";
+//			domainUrl =  "https://www.jansamarth.in/gateway";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
 //			System.err.println(domainUrl);
 
@@ -90,13 +91,13 @@ public class UrlsAns {
 		}
 		return null;
 	}
-	
+
 	private static String removePort(String value) {
 		String url = "";
 		String[] split = value.split("/");
 		for (int i = 1; i < split.length; i++) {
 			String string = split[i];
-			url = url + "/" + string; 
+			url = url + "/" + string;
 		}
 		return url;
 	}
@@ -149,7 +150,7 @@ public class UrlsAns {
 		UDHYAM(54,"udhyam"),
 		CBDT(55,"cbdt"),
 		PARTNER(56,"partner"),
-		STP(57,"stp"), 
+		STP(57,"stp"),
 		KCC(58,"kcc_process"),
 		STP_ANS(59,"stp_ans"),
 		HUNTER(60,"hunter"),
