@@ -62,6 +62,7 @@ public interface DBDetails {
         String VENDOR_REPORTS = "vendor_reports";
         String VOTER_DETAILS = "voter_details";
         String WORK_FLOW = "workflow";
+        String DATA_PURGE = "data_purge";
     }
 
     interface DBShortName {
@@ -126,5 +127,6 @@ public interface DBDetails {
         String VENDOR_REPORTS = "VENDOR_RPT_";
         String VOTER_DETAILS = "VOTER_DETAIL_";
         String WORK_FLOW = "WORK_FLOW_";
+        String DATA_PURGE = "DATA_PURGE_";
     }
 }
