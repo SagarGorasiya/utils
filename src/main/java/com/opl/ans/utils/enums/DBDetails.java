@@ -40,7 +40,7 @@ public interface DBDetails {
         String OPL_DDE_INTEGRATION = "opl_dde_integration";
         String OTP_SERVICE = "otp_service";
         String PARTNER_CONFIG = "partner_config";
-        String PENNY_DROP = "penny_drop";
+        String PENNY_DROP = "pennydrop";
         String PRODUCT_ANS = "product_ans";
         String RETAIL_LOAN_APPLICATION = "retail_loan_application";
         String SB_ANS_CONFIG = "sb_ans_config";
