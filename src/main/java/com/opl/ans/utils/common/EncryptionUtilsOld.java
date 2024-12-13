@@ -1,13 +1,11 @@
 package com.opl.ans.utils.common;
 
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.Arrays;
 import java.util.Base64;
-import java.util.ResourceBundle;
 
 import javax.crypto.*;
 import javax.crypto.spec.IvParameterSpec;
@@ -24,7 +22,7 @@ import org.slf4j.LoggerFactory;
 
 @Deprecated
 @Convert
-public class EncryptionUtils implements AttributeConverter<String, String> {
+public class EncryptionUtilsOld implements AttributeConverter<String, String> {
 	private static final String ALGORITHM = "AES";
 	private static final String CHAR_ENCODING = "UTF-8";
 	private static final String KEY = "C@p!ta@W0rld#AES";
@@ -37,7 +35,7 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 			//# sourceMappingURL=crypto-js.min.js.map\
 			""";
 
-	private static final Logger logger = (Logger) LoggerFactory.getLogger(EncryptionUtils.class);
+	private static final Logger logger = (Logger) LoggerFactory.getLogger(EncryptionUtilsOld.class);
 
 	public String convertToDatabaseColumn(String plainText) {
 		// do some encryption
@@ -204,7 +202,7 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 		EncryptionRequest result = new EncryptionRequest();
 		try {
 			// For Local use
-//			cryptoMinJs = new FileReader(new File(EncryptionUtils.class.getClassLoader().getResource("crypto-js.min.js").getFile()));
+//			cryptoMinJs = new FileReader(new File(EncryptionUtilsOld.class.getClassLoader().getResource("crypto-js.min.js").getFile()));
 			// For server use
 			// cryptoMinJs = new FileReader("F:\\work\\Aatma\\projects\\ans-utils\\src\\main\\resources\\crypto-js.min.js");
 			ScriptEngineManager factory = new ScriptEngineManager();
@@ -225,7 +223,7 @@ public class EncryptionUtils implements AttributeConverter<String, String> {
 		EncryptionRequest result = new EncryptionRequest();
 		try {
 			// For Local use
-//			cryptoMinJs = new FileReader(new File(EncryptionUtils.class.getClassLoader().getResource("crypto-js.min.js").getFile()));
+//			cryptoMinJs = new FileReader(new File(EncryptionUtilsOld.class.getClassLoader().getResource("crypto-js.min.js").getFile()));
 			// For server use
 			cryptoMinJs = new FileReader("/apps/services/common/crypto-js.min.js");
 

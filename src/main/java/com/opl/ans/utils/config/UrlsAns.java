@@ -1,7 +1,7 @@
 package com.opl.ans.utils.config;
 
-import com.opl.ans.utils.common.EncryptionUtils;
 import com.opl.ans.utils.common.OPLUtils;
+import com.opl.ans.utils.encryption.MYSQLEncryption;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -32,11 +32,12 @@ public class UrlsAns {
 	}
 
 	public static String decryptKey(String key) {
-		String value = System.getenv(key);
-		@SuppressWarnings("deprecation")
-		EncryptionUtils cryptoConverter = new EncryptionUtils();
-		return cryptoConverter.convertToEntityAttribute(value);
-	}
+        try {
+            return MYSQLEncryption.decrypt(System.getenv(key));
+        } catch (Exception e) {
+			return null;
+        }
+    }
 
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);
@@ -70,6 +71,7 @@ public class UrlsAns {
 //			domainUrl = "https://qa-ans.instantmseloans.in/gateway/";
 //			domainUrl =  "https://www.jansamarth.in/gateway";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
+//			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
 //			System.err.println(domainUrl);
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {

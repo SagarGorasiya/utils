@@ -1,13 +1,13 @@
 package com.opl.ans.utils.config;
 
 
-import com.opl.ans.utils.common.EncryptionUtils;
+import com.opl.ans.utils.encryption.MYSQLEncryption;
 
 public class DataSourceProvider {
 
 	private static String databaseName = null;
-	private static String userName = null;
-	private static String password = null;
+	 private static String userName = null;
+	 private static String password = null;
 	private static String databaseNamePushPull = null;
 	private static String userNamePushPull = null;
 	private static String passwordPushPull = null;
@@ -24,11 +24,12 @@ public class DataSourceProvider {
 	private static final String PASS_KEY_PUSH_PULL = "ANS_DB_USER_PASS_PUSH_PULL";
 
 	private static String decryptKey(String key) {
-		String value = System.getenv(key);
-		@SuppressWarnings("deprecation")
-		EncryptionUtils cryptoConverter = new EncryptionUtils();
-		return cryptoConverter.convertToEntityAttribute(value);
-	}
+        try {
+            return MYSQLEncryption.decrypt(System.getenv(key));
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
 	public static String getDatabaseName() {
 		if (null == databaseName) {
