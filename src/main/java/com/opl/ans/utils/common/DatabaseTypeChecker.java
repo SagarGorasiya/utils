@@ -26,6 +26,14 @@ public class DatabaseTypeChecker {
      * If you are using MYSQL db then set value = 'native'
      */
     public static final String ID_GENERATOR_STRATEGY_AUTH = "native";
+        
+    /**
+     * If you are using ORACLE db then set value = 'com.opl.ans.common.logs.service.utils.CustomIdGenerator'
+     * If you are using MYSQL db then set value = 'native'
+     */
+    public static final String ID_GENERATOR_STRATEGY_LOGS = "native";
+    
+    
 
     @SuppressWarnings("unused")
     public static DataBaseType getDatabaseType() {
