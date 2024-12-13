@@ -21,6 +21,12 @@ public class DatabaseTypeChecker {
      */
     public static final String ID_GENERATOR_STRATEGY = "native";
 
+    /**
+     * If you are using ORACLE db then set value = 'com.opl.ans.common.service.auth.utils.CustomIdGenerator'
+     * If you are using MYSQL db then set value = 'native'
+     */
+    public static final String ID_GENERATOR_STRATEGY_AUTH = "native";
+
     @SuppressWarnings("unused")
     public static DataBaseType getDatabaseType() {
         String databaseUrl = DataSourceProvider.getDatabaseName();
