@@ -9,6 +9,18 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class DatabaseTypeChecker {
 
+    /**
+     * If you are using ORACLE db then make this flag true
+     * If you are using MYSQL db then make this flag false
+     */
+    public static final boolean IS_COMPRESSION_DISABLED = false;
+
+    /**
+     * If you are using ORACLE db then set value = 'com.opl.ans.config.utils.CustomIdGenerator'
+     * If you are using MYSQL db then set value = 'native'
+     */
+    public static final String ID_GENERATOR_STRATEGY = "native";
+
     @SuppressWarnings("unused")
     public static DataBaseType getDatabaseType() {
         String databaseUrl = DataSourceProvider.getDatabaseName();
