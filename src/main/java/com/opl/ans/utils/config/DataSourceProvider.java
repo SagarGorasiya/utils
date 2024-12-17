@@ -38,7 +38,7 @@ public class DataSourceProvider {
 //			databaseName = "jdbc:mysql://production-rds.cautmaxogxsa.ap-south-1.rds.amazonaws.com:3306/";
 //			databaseName = "jdbc:mysql://sit-jansamarth-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
 //			databaseName = "jdbc:mysql://uat-jansamarth-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
-//			databaseName = "jdbc:oracle:thin:@203.88.128.170:1536:orcl";
+			databaseName = "jdbc:oracle:thin:@203.88.128.170:1536:orcl";
 			return databaseName;
 		} else {
 			return databaseName;
