@@ -32,12 +32,12 @@ public class UrlsAns {
 	}
 
 	public static String decryptKey(String key) {
-        try {
-            return MYSQLEncryption.decrypt(System.getenv(key));
-        } catch (Exception e) {
+		try {
+			return MYSQLEncryption.decrypt(System.getenv(key));
+		} catch (Exception e) {
 			return null;
-        }
-    }
+		}
+	}
 
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);
@@ -52,9 +52,7 @@ public class UrlsAns {
 	}
 
 	public static String getAnsWebDomainURL() {
-
-//		return System.getenv(ANS_WEB_DOMAIN_URL);
-		return "https://qa-ansorcl.instantmseloans.in";
+		return System.getenv(ANS_WEB_DOMAIN_URL);
 	}
 
 	public static String getEnvNameForApplicationCode() {
@@ -73,7 +71,7 @@ public class UrlsAns {
 //			domainUrl = "https://qa-ans.instantmseloans.in/gateway/";
 //			domainUrl =  "https://www.jansamarth.in/gateway";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
-			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
+//			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
 //			System.err.println(domainUrl);
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
