@@ -32,12 +32,12 @@ public class UrlsAns {
 	}
 
 	public static String decryptKey(String key) {
-        try {
-            return MYSQLEncryption.decrypt(System.getenv(key));
-        } catch (Exception e) {
+		try {
+			return MYSQLEncryption.decrypt(System.getenv(key));
+		} catch (Exception e) {
 			return null;
-        }
-    }
+		}
+	}
 
 	public static String getEnvName() {
 		return System.getenv(ANS_ENVIRONMENT_NAME);

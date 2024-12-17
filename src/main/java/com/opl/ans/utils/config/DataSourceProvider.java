@@ -1,14 +1,13 @@
 package com.opl.ans.utils.config;
 
 
-import com.opl.ans.utils.encryption.MYSQLEncryption;
+import com.opl.ans.utils.encryption.EncryptionUtils;
 
 public class DataSourceProvider {
 
 	private static String databaseName = null;
-	 private static String userName = null;
-	 private static String password = null;
-	private static String databaseNamePushPull = null;
+	private static String userName = null;
+	private static String password = null;
 	private static String userNamePushPull = null;
 	private static String passwordPushPull = null;
 	// private static String readReplicaDatabaseName = null;
@@ -23,22 +22,31 @@ public class DataSourceProvider {
 	private static final String USER_NAME_KEY_PUSH_PULL = "ANS_DB_USER_NAME_PUSH_PULL";
 	private static final String PASS_KEY_PUSH_PULL = "ANS_DB_USER_PASS_PUSH_PULL";
 
+
+
+	//  private static String userName = "jns_prod_user";
+//  private static String password = "JNS#345@RDUSR";
+	private static String databaseNamePushPull = "jdbc:mysql://jansamarth-api-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
+
 	private static String decryptKey(String key) {
-        try {
-            return MYSQLEncryption.decrypt(System.getenv(key));
-        } catch (Exception e) {
-            return null;
-        }
-    }
+		String value = System.getenv(key);
+		@SuppressWarnings("deprecation")
+		EncryptionUtils cryptoConverter = new EncryptionUtils();
+		return cryptoConverter.convertToEntityAttribute(value);
+	}
 
 	public static String getDatabaseName() {
 		if (null == databaseName) {
-			databaseName = decryptKey(URL_KEY);
+//			databaseName = decryptKey(URL_KEY);
+
+//			databaseName ="jdbc:mysql://production-rds-dc.cautmaxogxsa.ap-south-1.rds.amazonaws.com:3306/";
+//			databaseName ="jdbc:oracle:thin:@192.168.50.67:1521/orcl";
 //			databaseName = "jdbc:mysql://qa-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
 //			databaseName = "jdbc:mysql://production-rds.cautmaxogxsa.ap-south-1.rds.amazonaws.com:3306/";
 //			databaseName = "jdbc:mysql://sit-jansamarth-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
 //			databaseName = "jdbc:mysql://uat-jansamarth-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
-//			databaseName = "jdbc:oracle:thin:@203.88.128.170:1536:orcl";
+			databaseName = "jdbc:oracle:thin:@203.88.128.170:1536:orcl";
+			System.err.println(databaseName);
 			return databaseName;
 		} else {
 			return databaseName;
@@ -47,7 +55,9 @@ public class DataSourceProvider {
 
 	public static String getUserName() {
 		if (null == userName) {
-			userName = decryptKey(USER_NAME_KEY);
+//			userName = decryptKey(USER_NAME_KEY);
+			userName="dbsidbi";
+//			userName="jns_prod_user";
 			return userName;
 		} else {
 			return userName;
@@ -56,7 +66,9 @@ public class DataSourceProvider {
 
 	public static String getPassword() {
 		if (null == password) {
-			password = decryptKey(PASS_KEY);
+//			password = decryptKey(PASS_KEY);
+			password = "qaaurora123";
+//			password = "JNS#345@RDUSR";
 			return password;
 		} else {
 			return password;
