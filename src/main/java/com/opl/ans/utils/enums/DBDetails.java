@@ -3,7 +3,7 @@ package com.opl.ans.utils.enums;
 public interface DBDetails {
 
     interface DBName {
-        String AADHAAR_DETAILS = "aadhaar_details";
+        String AADHAAR_DETAILS = "aadhar_details";
         String ADMIN_PANEL = "admin_panel";
         String AGRI_LOAN_APPLICATION = "agri_loan_application";
         String ANS_CONFIG = "ans_config";
