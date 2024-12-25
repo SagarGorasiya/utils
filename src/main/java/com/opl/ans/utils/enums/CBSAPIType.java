@@ -3,7 +3,8 @@ package com.opl.ans.utils.enums;
 public enum CBSAPIType {
 
 	PAN_VERIFICATION(1, "PAN_VERIFICATION"), 
-	BODY_OF_INDIVIDUALS(2, "");
+	UDYAM_SEND_OTP(2, "UDYAM_SEND_OTP"), 
+	UDYAM_VALIDATE_OTP(3, "UDYAM_VALIDATE_OTP");
 
 	private Integer id;
 	private String value;
