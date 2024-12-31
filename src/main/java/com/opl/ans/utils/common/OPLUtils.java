@@ -424,6 +424,14 @@ public class OPLUtils {
 		    long tmp = Math.round(value);
 		    return (double) tmp / factor;
 		}
+		
+		public static boolean isValueAtIndexValid(List<?> list, int index) {
+			if (index >= 0 && index < list.size()) {
+				Object value = list.get(index);
+				return value != null; // Returns true if value is not null
+			}
+			return false; // Returns false if index is out of bounds
+		}
 
 		public static Boolean isStringContainsSpecialCharacters(String inputString){
 		 try{
