@@ -448,4 +448,17 @@ public class OPLUtils {
 		}
 		return null;
 	}
+	
+	public static String getSchemeData(String name, boolean isShortName) {
+		Object schemeName;
+		if (isShortName) {
+			schemeName = System.getenv("BS_" + name + "_SCHEME_SHORT_NAME");
+		} else {
+			schemeName = System.getenv("BS_" + name + "_SCHEME_NAME");
+		}
+		if (!OPLUtils.isObjectNullOrEmpty(schemeName)) {
+			return schemeName.toString();
+		}
+		return null;
+	}
 }
