@@ -1,6 +1,7 @@
 package com.opl.ans.utils.config;
 
-import com.opl.ans.utils.common.EncryptionUtils;
+
+import com.opl.ans.utils.encryption.MYSQLEncryption;
 
 public class DataSourceProvider {
 
@@ -23,14 +24,21 @@ public class DataSourceProvider {
 	private static final String PASS_KEY_PUSH_PULL = "ANS_DB_USER_PASS_PUSH_PULL";
 
 	private static String decryptKey(String key) {
-		String value = System.getenv(key);
-		EncryptionUtils cryptoConverter = new EncryptionUtils();
-		return cryptoConverter.convertToEntityAttribute(value);
+        try {
+            return MYSQLEncryption.decrypt(System.getenv(key));
+        } catch (Exception e) {
+            return null;
+        }
 	}
 
 	public static String getDatabaseName() {
 		if (null == databaseName) {
 			databaseName = decryptKey(URL_KEY);
+//			databaseName = "jdbc:mysql://qa-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
+//			databaseName = "jdbc:mysql://production-rds.cautmaxogxsa.ap-south-1.rds.amazonaws.com:3306/";
+//			databaseName = "jdbc:mysql://sit-jansamarth-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
+//			databaseName = "jdbc:mysql://uat-jansamarth-db.c3uktmexdjnv.ap-south-1.rds.amazonaws.com:3306/";
+//			databaseName = "jdbc:oracle:thin:@203.88.128.170:1536:orcl";
 			return databaseName;
 		} else {
 			return databaseName;
