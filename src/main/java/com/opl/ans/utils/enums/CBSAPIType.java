@@ -8,7 +8,8 @@ public enum CBSAPIType {
 	GET_CIF_BY_PAN(4, "GET_CIF_BY_PAN"),
 	EXISTING_LOAN_DETAILS(5, "EXISTING_LOAN_DETAILS"),
 	CUSTOMER_DETAILS(5, "CUSTOMER_DETAILS"),
-	CGTMSE(6, "CGTMSE");
+	CGTMSE(6, "CGTMSE"),
+	SMS(7, "SMS");
 
 	private Integer id;
 	private String value;
