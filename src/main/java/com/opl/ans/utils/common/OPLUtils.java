@@ -332,6 +332,10 @@ public class OPLUtils {
 			return null;
 		}
 
+	public static Double roundOffInpAmtWithOneHundred(Double amount) {
+		amount = checkInfinityValueAndIsNAN(amount);
+		return roundOffNumberUpperLower(amount, 100, false);
+	}
 	 /**
 	  * Custom roundOff logic for scheme In-Principle amount round-off 
 	  */
