@@ -20,6 +20,7 @@ import jakarta.validation.ValidatorFactory;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.util.ObjectUtils;
 
 import com.opl.ans.utils.enums.ConstitutionEnum;
 import com.opl.ans.utils.enums.SwmsConstitution;
@@ -464,5 +465,20 @@ public class OPLUtils {
 			return schemeName.toString();
 		}
 		return null;
+	}
+	public static boolean isNullOrEmpty(Object obj){
+		if(obj == null)
+			return true;
+		if(obj instanceof String)
+			return isEmpty((String) obj);
+		return ObjectUtils.isEmpty(obj);
+	}
+	
+	public static boolean isEmpty(String str){
+		if(str == null)
+			return true;
+		
+		str = str.trim();
+		return str.isEmpty() || str.equalsIgnoreCase("null") || str.equals("{}") || str.equals("[]") || str.equalsIgnoreCase("undefined");
 	}
 }
