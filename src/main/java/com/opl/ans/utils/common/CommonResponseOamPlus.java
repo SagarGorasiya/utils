@@ -1,0 +1,21 @@
+package com.opl.ans.utils.common;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import lombok.Data;
+
+@Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class CommonResponseOamPlus {
+
+	private Integer status;
+	@JsonProperty(value = "data")
+	public ResponseData data;
+	public String message;
+	public String serverRequestId;
+	public String referenceId;
+
+}
