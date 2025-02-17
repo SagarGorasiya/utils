@@ -19,7 +19,13 @@ public enum STPStages {
 	NESL_FAILED(17, "NeSL Failed","","NeSL Failed"),
 	NESL_SUCCESS(18, "NeSL Success","","NeSL Success"),
 
-	
+	// SOLAR BOB STP
+	DUE_DILIGENCE_PENDING(19, "Due Diligence Pending","DUE_DILIGENCE_PENDING","Due Diligence Pending"),
+	DUE_DILIGENCE_COMPLETED(20, "Due Diligence Completed","DUE_DILIGENCE_COMPLETED","Due Diligence Completed"),
+	DUE_DILIGENCE_FAILED(21, "Due Diligence Failed","DUE_DILIGENCE_FAILED","Due Diligence Failed"),
+	LEGAL_HEIR_DETAILS(22, "Legal Heir Details","LEGAL_HEIR_DETAILS","Legal Heir Details"),
+	FATCA_DETAILS(23, "FATCA Details","FATCA_DETAILS","FATCA Details"),
+
 	//BCG
 	DE_DUP_INITIATE(11, "Dedup Initiate","",""), 
 	OPT_VERIFIED(12, "Otp Verified","",""), 
@@ -40,10 +46,10 @@ public enum STPStages {
 	AGRI_GET_DATA(608, "Get Data","",""),	
 	GET_CONSENT_ARTIFACT(609, "Get consent artifacts","","");
 
-	private Integer id;
-	private String value;
-	private String stpEnumValue;
-	private String displayName;
+	private final Integer id;
+	private final String value;
+	private final String stpEnumValue;
+	private final String displayName;
 
 
 

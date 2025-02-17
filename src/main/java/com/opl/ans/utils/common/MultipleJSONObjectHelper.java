@@ -1,27 +1,28 @@
 package com.opl.ans.utils.common;
 
-import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.JsonParser.Feature;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
-import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-
-import org.codehaus.jackson.map.DeserializationConfig;
-import org.json.JSONObject;
-import org.json.XML;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.Serializable;
 import java.io.StringWriter;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+
+import org.codehaus.jackson.map.DeserializationConfig;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.json.XML;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.core.JsonParser.Feature;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
+import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 
 public class MultipleJSONObjectHelper implements Serializable {
 
@@ -270,7 +271,6 @@ public class MultipleJSONObjectHelper implements Serializable {
 			return (T) mapper.convertValue(data, clazz);
 		}
 
-	@SuppressWarnings("unchecked")
 	public static <T> List<T> getListOfObjectsFromList(List<?> list, Class<T> clazz) {
 		if (OPLUtils.isObjectNullOrEmpty(list)) {
 			return Collections.emptyList();
@@ -280,4 +280,64 @@ public class MultipleJSONObjectHelper implements Serializable {
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 		return mapper.convertValue(list, mapper.getTypeFactory().constructCollectionType(List.class, clazz));
 	}
+
+	public static String XmlToJsonReadArrayKeys(String xmlString, List<String> keyNames) throws IOException {
+	    if (!OPLUtils.isObjectNullOrEmpty(xmlString)) {
+	        try {
+	            // Convert XML string to JSONObject
+	            JSONObject jObject = XML.toJSONObject(xmlString);
+
+	            // Ensure each key in the list is always represented as an array
+	            if(null != keyNames) {
+	            	for (String keyName : keyNames) {
+		                ensureKeyAsArray(jObject, keyName);
+		            }	
+	            }
+
+	            // Remove the top-level 'root' key, if present
+	            if (jObject.has("root")) {
+	                jObject = jObject.getJSONObject("root");
+	            }
+
+	            // Use Jackson ObjectMapper for pretty-printing the final JSON
+	            ObjectMapper mapper = new ObjectMapper();
+	            mapper.enable(SerializationFeature.INDENT_OUTPUT);
+	            return mapper.writeValueAsString(
+	                mapper.readValue(jObject.toString(), Object.class)
+	            );
+	        } catch (Exception e) {
+	            e.printStackTrace();
+	            return "{}"; // Return empty JSON in case of an error
+	        }
+	    }
+	    return "{}"; // Return empty JSON if input is null or empty
+	}
+
+	/**
+	 * Ensures that the specified key is always represented as a JSON array.
+	 *
+	 * @param jsonObject The JSON object to modify.
+	 * @param keyName The key to ensure as an array.
+	 */
+	private static void ensureKeyAsArray(JSONObject jsonObject, String keyName) {
+	    if (jsonObject.has(keyName)) {
+	        Object keyValue = jsonObject.get(keyName);
+
+	        // If the key is not already an array, wrap it in a JSONArray
+	        if (!(keyValue instanceof JSONArray)) {
+	            JSONArray jsonArray = new JSONArray();
+	            jsonArray.put(keyValue); // Wrap the value in an array
+	            jsonObject.put(keyName, jsonArray); // Replace the original value with the array
+	        }
+	    }
+
+	    // Recursively check nested JSONObjects
+	    for (String key : jsonObject.keySet()) {
+	        Object value = jsonObject.get(key);
+	        if (value instanceof JSONObject) {
+	            ensureKeyAsArray((JSONObject) value, keyName);
+	        }
+	    }
+	}
+
 }
