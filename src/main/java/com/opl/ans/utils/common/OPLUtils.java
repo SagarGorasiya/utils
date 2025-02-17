@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Clob;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -13,16 +14,18 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.util.ObjectUtils;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.opl.ans.utils.enums.ConstitutionEnum;
+import com.opl.ans.utils.enums.SwmsConstitution;
+
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import com.opl.ans.utils.enums.ConstitutionEnum;
-import com.opl.ans.utils.enums.SwmsConstitution;
 
 public class OPLUtils {
 
@@ -331,7 +334,6 @@ public class OPLUtils {
         }
         return null;
     }
-
     /**
      * Custom roundOff logic for scheme In-Principle amount round-off
      */
@@ -347,6 +349,11 @@ public class OPLUtils {
         }
         return roundedVal;
     }
+
+	public static Double roundOffInpAmtWithOneHundred(Double amount) {
+		amount = checkInfinityValueAndIsNAN(amount);
+		return roundOffNumberUpperLower(amount, 100, false);
+	}
 
     public static Double roundOffNumberUpperLower(Double number, Integer multiple, Boolean isFloor) {
         Double result = multiple.doubleValue();
@@ -452,4 +459,80 @@ public class OPLUtils {
         }
         return null;
     }
+	
+	public static String getSchemeData(String name, boolean isShortName) {
+		Object schemeName;
+		if (isShortName) {
+			schemeName = System.getenv("BS_" + name + "_SCHEME_SHORT_NAME");
+		} else {
+			schemeName = System.getenv("BS_" + name + "_SCHEME_NAME");
+		}
+		if (!OPLUtils.isObjectNullOrEmpty(schemeName)) {
+			return schemeName.toString();
+		}
+		return null;
+	}
+	public static boolean isNullOrEmpty(Object obj){
+		if(obj == null)
+			return true;
+		if(obj instanceof String)
+			return isEmpty((String) obj);
+		return ObjectUtils.isEmpty(obj);
+	}
+	
+	public static boolean isEmpty(String str){
+		if(str == null)
+			return true;
+		
+		str = str.trim();
+		return str.isEmpty() || str.equalsIgnoreCase("null") || str.equals("{}") || str.equals("[]") || str.equalsIgnoreCase("undefined");
+	}
+	
+	public static class JsonConvert {
+		public static <T> T convertJSONToObjectResponse(String response, Class<T> classType) {
+			ObjectMapper mapper = new ObjectMapper();
+			try {
+				return mapper.readValue(response, classType);
+			} catch (Exception e) {
+				logger.error("Exception {} ", e);
+				return null;
+			}
+		}
+	}
+	
+	public enum MediaType {
+		ALL("ALL", "*/*"), APPLICATION_ATOM_XML("APPLICATION_ATOM_XML", "application/atom+xml"), APPLICATION_FORM_URLENCODED("APPLICATION_FORM_URLENCODED", "application/x-www-form-urlencoded"),
+		APPLICATION_JSON("APPLICATION_JSON", "application/json"), APPLICATION_JSON_UTF8("APPLICATION_JSON_UTF8", "application/json;charset=UTF-8"),
+		APPLICATION_OCTET_STREAM("APPLICATION_OCTET_STREAM", "application/octet-stream"), APPLICATION_PDF("APPLICATION_PDF", "application/pdf"),
+		APPLICATION_RSS_XML("APPLICATION_RSS_XML", "application/rss+xml"), APPLICATION_XHTML_XML("APPLICATION_XHTML_XML", "application/xhtml+xml"),
+		APPLICATION_XML("APPLICATION_XML", "application/xml"), MULTIPART_FORM_DATA("MULTIPART_FORM_DATA", "multipart/form-data"), TEXT_HTML("TEXT_HTML", "text/html"),
+		TEXT_PLAIN("TEXT_PLAIN", "text/plain"), TEXT_XML("APPLICATION_JSON", "text/xml"), IMAGE_GIF("IMAGE_GIF", "image/gif"), IMAGE_JPEG("IMAGE_JPEG", "image/jpeg"),
+		IMAGE_PNG("IMAGE_PNG", "image/png");
+
+		private final String mediaType;
+		private final String value;
+
+		MediaType(String mediaType, String value) {
+			this.mediaType = mediaType;
+			this.value = value;
+		}
+
+		public String getMediaType() {
+			return mediaType;
+		}
+
+		public String getValue() {
+			return value;
+		}
+	}
+	
+	private static List<String> messageList;
+
+	public static List<String> getMessageList() {
+		return messageList;
+	}
+
+	public static void setMessageListEmpty() {
+		OPLUtils.messageList = new ArrayList<>();
+	}
 }

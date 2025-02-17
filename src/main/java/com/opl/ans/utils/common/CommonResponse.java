@@ -1,6 +1,8 @@
 package com.opl.ans.utils.common;
 
 import java.io.Serializable;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * USE FOR COMMON REPONSE IN ALL REPOSITORY
@@ -15,6 +17,8 @@ public class CommonResponse implements Serializable {
 	private String message;
 
 	private Object data;
+	
+	private List<?> listData = Collections.emptyList();
 
 	private Integer status;
 
@@ -149,6 +153,14 @@ public class CommonResponse implements Serializable {
 
 	public void setApplicationId(Long applicationId) {
 		this.applicationId = applicationId;
+	}
+	
+	public List<?> getListData() {
+		return listData;
+	}
+
+	public void setListData(List<?> listData) {
+		this.listData = listData;
 	}
 
 	public CommonResponse(String message, Integer status, Boolean flag, Integer msgCode, Integer responseType) {
