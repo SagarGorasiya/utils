@@ -37,6 +37,9 @@ public class ApiCBSDataRequest implements Serializable {
 	@JsonProperty("call-method")
 	private Integer callMethod;
 
+	@JsonProperty("is-ssl-skip")
+	private Boolean isSslSkip;
+
 	public ApiCBSDataRequest() {
 		super();
 		this.connectTimeout = 60;
