@@ -1,4 +1,4 @@
-package com.opl.ans.utils.common;
+package com.opl.ans.utils.model.oamplus;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;

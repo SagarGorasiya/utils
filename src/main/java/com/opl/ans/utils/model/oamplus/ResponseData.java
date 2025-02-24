@@ -1,4 +1,4 @@
-package com.opl.ans.utils.common;
+package com.opl.ans.utils.model.oamplus;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -14,6 +14,12 @@ import lombok.NoArgsConstructor;
 public class ResponseData {
 	
 	private String referenceId;
+	private String statusMessage;
+	private String statusCode;
+	private String requestId;
+	@JsonProperty(value = "execURL")
+	private String execURL;
+	private Long sessionId;
 	@JsonProperty(value = "result")
 	private Result result;
 
