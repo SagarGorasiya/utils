@@ -535,4 +535,31 @@ public class OPLUtils {
 	public static void setMessageListEmpty() {
 		OPLUtils.messageList = new ArrayList<>();
 	}
+	
+	public static String convertTOCommaSpe(String[] name){
+		try {
+			if(name!=null) {
+				if (name.length > 0) {
+				    StringBuilder nameBuilder = new StringBuilder();
+		
+				    for (String n : name) {
+				        nameBuilder.append("").append(n.replace("'", "\\'")).append(",");
+				        // can also do the following
+				        // nameBuilder.append("'").append(n.replace("'", "''")).append("',");
+				    }
+		
+				    nameBuilder.deleteCharAt(nameBuilder.length() - 1);
+		
+				    return nameBuilder.toString();
+				} else {
+				    return null;
+				}
+			}else {
+				return null;
+			}
+		}catch (Exception e) {
+			return null;
+		}
+		
+	}
 }
