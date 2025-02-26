@@ -7,6 +7,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.util.Base64;
+import java.util.UUID;
 
 /**
  * @author sandip.bhetariya
@@ -19,7 +20,7 @@ public class AESEncryptionUtilitySBI {
 	private static final String ALGORITHM = "AES";
 	private static final String CHAR_ENCODING = "UTF-8";
 	private static final String TRANSFORMATION = "AES/CBC/PKCS5Padding";
-	private static final byte[] IV = "09-05-2018 11:50".getBytes();
+//	private static final byte[] IV = "09-05-2018 11:50".getBytes();
 	private static SecretKeySpec skeySpec;
 	private static IvParameterSpec ivspec;
 	private static Cipher cipher;
@@ -31,7 +32,8 @@ public class AESEncryptionUtilitySBI {
 	static {
 		try {
 			skeySpec = new SecretKeySpec(generateKey(), ALGORITHM);
-			ivspec = new IvParameterSpec(IV);
+			String iv = UUID.randomUUID().toString().replaceAll("-", "").substring(16);
+			ivspec = new IvParameterSpec(iv.getBytes());
 			cipher = Cipher.getInstance(TRANSFORMATION);
 		} catch (Exception e) {
 			logger.error("Error Msg-=======>" + e.getMessage());
