@@ -13,7 +13,7 @@ public class ORACLEEncryption {
 
     private static final String ALGORITHM = "AES";
     private static final String TRANSFORMATION = "AES/CBC/PKCS5Padding";
-    private static final String KEY = EnvironmentProperties.getValue(EnvironmentProperties.DB_EU_KEY, true);
+    private static final String KEY = EnvironmentProperties.getValue(EnvironmentProperties.DATABASE_ENCRYPTION_KEY, true);
 
     public static String encrypt(String plainText) throws Exception {
         assert KEY != null;

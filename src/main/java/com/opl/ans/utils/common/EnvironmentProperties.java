@@ -7,7 +7,8 @@ import java.util.Base64;
 @Component
 public interface EnvironmentProperties {
 
-    String DB_EU_KEY = "DB_EU_KEY";
+    String DATABASE_ENCRYPTION_KEY = "EU_KEY"; // THIS KEY IS USE FOR COMMON NOTIFICATION CODE. DO NOT CHANGE.
+    String NIC_API_ENCRYPTION_KEY = "NIC_API_ENCRYPTION_KEY";
 
     static String getValue(String key) {
         return getValue(key, false);
