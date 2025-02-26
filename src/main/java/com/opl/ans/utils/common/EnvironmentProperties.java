@@ -7,7 +7,7 @@ import java.util.Base64;
 @Component
 public interface EnvironmentProperties {
 
-    String EU_KEY = "EU_KEY";
+    String DB_EU_KEY = "DB_EU_KEY";
 
     static String getValue(String key) {
         return getValue(key, false);

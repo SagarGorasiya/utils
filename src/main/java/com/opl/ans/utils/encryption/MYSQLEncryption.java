@@ -14,7 +14,7 @@ public class MYSQLEncryption {
     private static final String ALGORITHM = "AES";
     private static final String CHAR_ENCODING = "UTF-8";
 
-    private static final String KEY = EnvironmentProperties.getValue(EnvironmentProperties.EU_KEY, true);
+    private static final String KEY = EnvironmentProperties.getValue(EnvironmentProperties.DB_EU_KEY, true);
 
     public static String encrypt(String plainText) throws Exception {
         assert KEY != null;
