@@ -22,6 +22,8 @@ public interface EnvironmentProperties {
 			String value = System.getenv(key);
 			if (!isGetDecodedValue)
 				return value;
+			if(OPLUtils.isObjectNullOrEmpty(value))
+				return null;
 			return new String(Base64.getDecoder().decode(value));
 		} catch (Exception e) {
 			e.printStackTrace();
