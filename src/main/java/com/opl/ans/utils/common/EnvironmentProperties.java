@@ -9,6 +9,7 @@ public interface EnvironmentProperties {
 
 	String DATABASE_ENCRYPTION_KEY = "EU_KEY"; // THIS KEY IS USE FOR COMMON NOTIFICATION CODE. DO NOT CHANGE.
 	String NIC_API_ENCRYPTION_KEY = "NIC_API_ENCRYPTION_KEY";
+	String ENCRYPTION_AES_CBC_PKC5 = "ENCRYPTION_AES_CBC_PKC5";
 
 	static String getValue(String key) {
 		return getValue(key, false);
