@@ -30,6 +30,10 @@ public enum STPStages {
 	DROP_TO_LLPS(26, "Drop to LLPS","DROP_TO_LLPS","Drop to LLPS"),
 	LEGAL_HEIR_DETAILS(27, "Legal Heir Details","LEGAL_HEIR_DETAILS","Legal Heir Details"),
 	FATCA_DETAILS(28, "FATCA Details","FATCA_DETAILS","FATCA Details"),
+	CHARGE_COLLECTION_FAILED(29, "Charge Collection Failed","CHARGE_COLLECTION_FAILED","Charge Collection Failed"),
+	CHARGE_COLLECTION_SUCCESS(30, "Charge Collection Sucess","CHARGE_COLLECTION_SUCCESS","Charge Collection Sucess"),
+	DISBRUSMENT_FAILED(31, "Disbrusment Failed","DISBRUSMENT_FAILED","Disbrusment Failed"),
+	DISBRUSMENT_SUCCESS(32, "Disbrusment Success","DISBRUSMENT_SUCCESS","Disbrusment Success"),
 
 	//BCG
 	DE_DUP_INITIATE(11, "Dedup Initiate","",""),
