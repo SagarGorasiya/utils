@@ -562,4 +562,10 @@ public class OPLUtils {
 		}
 		
 	}
+	
+	public static boolean isObjectNullOrEmptyOrZero(Object value) {
+		return (value == null || (value instanceof String
+				? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value)
+						|| "undefined".equals(value) || "0".equals(value) || "0.0".equals(value)) : value.equals(0d) || (value.equals(0.0d) || (value.equals(0.0) || (value.equals(0))))));
+	}
 }
