@@ -9,8 +9,8 @@ public enum PlusPersonalApplicantStage {
     KFS(5, "Key Fact Statement"),
     DOCUMENT_SIGNING(6, "Document Signing"),
     E_MANDATE(7, "E-Mandate"),
-    DISBURSEMENT(8, "Disbursement"),
-    COMPLETED(9, "Completed"),
+//    DISBURSEMENT(8, "Disbursement"),
+    COMPLETED(8, "Completed"),
     CANCELLED(49, "Cancelled"),
     APPLICATION_EXPIRE(50, "Application Expire");
 
