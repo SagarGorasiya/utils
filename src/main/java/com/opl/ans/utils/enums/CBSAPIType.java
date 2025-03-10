@@ -9,7 +9,8 @@ public enum CBSAPIType {
 	EXISTING_LOAN_DETAILS(5, "EXISTING_LOAN_DETAILS"),
 	CUSTOMER_DETAILS(5, "CUSTOMER_DETAILS"),
 	CGTMSE(6, "CGTMSE"),
-	SMS(7, "SMS");
+	SMS(7, "SMS"),
+	DEDUPE(8, "DEDUPE");
 
 	private Integer id;
 	private String value;
