@@ -34,6 +34,7 @@ public enum STPStages {
 	CHARGE_COLLECTION_SUCCESS(30, "Charge Collection Sucess","CHARGE_COLLECTION_SUCCESS","Charge Collection Sucess"),
 	DISBRUSMENT_FAILED(31, "Disbrusment Failed","DISBRUSMENT_FAILED","Disbrusment Failed"),
 	DISBRUSMENT_SUCCESS(32, "Disbrusment Success","DISBRUSMENT_SUCCESS","Disbrusment Success"),
+	BANK_SPECIFIC_ELIGIBILITY(33, "Bank Specific Eligibility","BANK_SPECIFIC_ELIGIBILITY","Bank Specific Eligibility"),
 
 	//BCG
 	DE_DUP_INITIATE(11, "Dedup Initiate","",""),
