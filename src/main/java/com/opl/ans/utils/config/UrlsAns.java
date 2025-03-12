@@ -11,14 +11,16 @@ import java.util.ResourceBundle;
 
 public class UrlsAns {
 
-	private static final ResourceBundle bundle = ResourceBundle.getBundle("urls");
-
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
+	private static final String ANS_URL_FILE = "ANS_URL_FILE";
 	private static final String ANS_ENVIRONMENT_NAME = "ANS_ENVIRONMENT_NAME";
 	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 	private static final String ANS_APPLICATION_DOMAIN_URL = "ANS_APPLICATION_DOMAIN_URL";
 	private static final String ANS_WEB_DOMAIN_URL = "ANS_WEB_DOMAIN_URL";
-//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
+
+
+	//load urls file from environment variable
+	private static final ResourceBundle bundle = ResourceBundle.getBundle(OPLUtils.isObjectNullOrEmpty(System.getenv(ANS_URL_FILE)) ? "urls" : System.getenv(ANS_URL_FILE));
 
 	private static final String ANS_PRESCREEN_DOMAIN_URL = "ANS_PRESCREEN_DOMAIN_URL";
 
