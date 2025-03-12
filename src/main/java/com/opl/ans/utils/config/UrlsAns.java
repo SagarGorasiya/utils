@@ -72,6 +72,7 @@ public class UrlsAns {
 //			domainUrl =  "https://www.jansamarth.in/gateway";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
 //			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
+//			domainUrl =  "https://www.jansamarth.in/gateway";
 //			System.err.println(domainUrl);
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
@@ -166,7 +167,8 @@ public class UrlsAns {
 		ITR_SOLAR(67,"itr_solar"),
 		ANALYZER_SOLAR(68, "analyzer_solar"),
 		COMMON_REPORT(69, "common_reports"),
-		VENDOR_REPORTS(70, "vendor_reports");
+		VENDOR_REPORTS(70, "vendor_reports"),
+		GST_AGRI(71, "gst_agri");
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 
