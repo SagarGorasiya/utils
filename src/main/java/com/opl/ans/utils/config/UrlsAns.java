@@ -3,10 +3,17 @@ package com.opl.ans.utils.config;
 import com.opl.ans.utils.common.OPLUtils;
 import com.opl.ans.utils.encryption.MYSQLEncryption;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.PropertyResourceBundle;
 import java.util.ResourceBundle;
 
 public class UrlsAns {
@@ -25,6 +32,8 @@ public class UrlsAns {
 	private static final String ANS_PRESCREEN_DOMAIN_URL = "ANS_PRESCREEN_DOMAIN_URL";
 
 	public static final List<String> DOMAIN_URLS = new ArrayList<>(1);
+	
+	private static final String URL_RESOURCE_FILE_PATH = "URL_RESOURCE_FILE_PATH";
 
 	static {
 		DOMAIN_URLS.add("SIT");
@@ -64,7 +73,7 @@ public class UrlsAns {
 		}
 		return "-".concat(envName);
 	}
-
+	
 	public static String getLocalIpAddress(UrlType urlType) {
 		try {
 			String domainUrl = System.getenv(DOMAIN_URL);
@@ -74,28 +83,72 @@ public class UrlsAns {
 //			domainUrl =  "https://www.jansamarth.in/gateway";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
 //			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
+//			domainUrl = "https://qa-iborcl.instantmseloans.in/gateway";
 //			System.err.println(domainUrl);
+			
+			domainUrl = "localhost";
+			
+			 ResourceBundle resourceBundle = loadResourceBundleFromFile(System.getenv(URL_RESOURCE_FILE_PATH));
+			 
+			 if(resourceBundle == null) {
+				 resourceBundle = bundle;
+			 }
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
 				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
-				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
+				StringBuilder strUrl = new StringBuilder().append(resourceBundle.getString(UrlType.HTTP.getPortUrl()))
 						.append(serverIp);
-				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
+				return strUrl.append(resourceBundle.getString(urlType.getPortUrl())).toString();
 			} else {
 				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
 					for (String s : DOMAIN_URLS) {
 						if (!OPLUtils.isObjectNullOrEmpty(ANS_API_GATEWAY) && !OPLUtils.isObjectNullOrEmpty(getEnvName()) && s.equalsIgnoreCase(getEnvName())) {
-							return domainUrl.concat(decryptKey(ANS_API_GATEWAY).concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+							return domainUrl.concat(decryptKey(ANS_API_GATEWAY).concat(removePort(resourceBundle.getString(urlType.getPortUrl())).toString()));
 						}
 					}
 				}
-				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+				return domainUrl.concat(removePort(resourceBundle.getString(urlType.getPortUrl())).toString());
 			}
+//			e.printStackTrace();
 		} catch (UnknownHostException e) {
+//			e.printStackTrace();
+		} catch (IOException e) {
 //			e.printStackTrace();
 		}
 		return null;
 	}
+
+//	public static String getLocalIpAddress(UrlType urlType) {
+//		try {
+//			String domainUrl = System.getenv(DOMAIN_URL);
+////			String ansApiGateway = System.getenv(ANS_API_GATEWAY);
+////            domainUrl = "https://sit-ans.instantmseloans.in/gateway";
+////			domainUrl = "https://qa-ans.instantmseloans.in/gateway/";
+////			domainUrl =  "https://www.jansamarth.in/gateway";
+////			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
+////			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
+////			System.err.println(domainUrl);
+//
+//			if ("localhost".equalsIgnoreCase(domainUrl)) {
+//				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
+//				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
+//						.append(serverIp);
+//				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
+//			} else {
+//				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
+//					for (String s : DOMAIN_URLS) {
+//						if (!OPLUtils.isObjectNullOrEmpty(ANS_API_GATEWAY) && !OPLUtils.isObjectNullOrEmpty(getEnvName()) && s.equalsIgnoreCase(getEnvName())) {
+//							return domainUrl.concat(decryptKey(ANS_API_GATEWAY).concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+//						}
+//					}
+//				}
+//				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
+//			}
+//		} catch (UnknownHostException e) {
+////			e.printStackTrace();
+//		}
+//		return null;
+//	}
 
 	private static String removePort(String value) {
 		String url = "";
@@ -263,5 +316,30 @@ public class UrlsAns {
 			return portUrl;
 		}
 	}
+	
+	
+	public static ResourceBundle loadResourceBundleFromFile(String filePath) throws IOException {
+        // Create a custom Control that loads from a specific file
+        ResourceBundle.Control control = new ResourceBundle.Control() {
+            @Override
+            public List<String> getFormats(String baseName) {
+                return Arrays.asList("properties");
+            }
+
+            @Override
+            public ResourceBundle newBundle(String baseName, Locale locale, String format, ClassLoader loader, boolean reload) throws IOException {
+                if (format.equals("properties")) {
+                    FileInputStream inputStream = new FileInputStream(filePath);
+                    try (Reader reader = new InputStreamReader(inputStream, "UTF-8")) {
+                        return new PropertyResourceBundle(reader);
+                    }
+                }
+                return null;
+            }
+        };
+
+        // Load the resource bundle using the custom control
+        return ResourceBundle.getBundle("urls", Locale.getDefault(), control);
+    }
 
 }
