@@ -1,6 +1,6 @@
 package com.opl.ans.utils.model.oamplus;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -26,6 +26,6 @@ public class ResponseData {
 	private Result result;
 	
 	@JsonProperty("STATUS")
-	public ArrayList<CGTMSEStatus> CGTMSEStatus;
+	public List<CGTMSEStatus> CGTMSEStatus;
 
 }
