@@ -45,6 +45,14 @@ public class CorsFilterUtils {
 			response.setHeader(entery.getKey(), entery.getValue());
 			logger.info("KEY [{}], VALUE [{}]", entery.getKey(), entery.getValue());
 		}
+		
+		String accessToken = request.getHeader("tk_ac");
+		String refreshToken = request.getHeader("tk_rc");
+		String username = request.getHeader("ur_cu");
+		String loginToken = request.getHeader("tk_lg");
+
+		logger.info("CorsFilterUtils accessToken [{}],refreshToken [{}],username [{}],loginToken [{}] ", accessToken,refreshToken,username,loginToken);
+		
 		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
 			String origin = request.getHeader("origin");
 			if (!OPLUtils.isObjectNullOrEmpty(origin) && (origin.contains("http://localhost:") || origin.contains("https://localhost:"))) {
