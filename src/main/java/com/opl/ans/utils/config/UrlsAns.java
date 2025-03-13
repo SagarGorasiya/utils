@@ -1,13 +1,16 @@
 package com.opl.ans.utils.config;
 
-import com.opl.ans.utils.common.OPLUtils;
-import com.opl.ans.utils.encryption.MYSQLEncryption;
-
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.PropertyResourceBundle;
 import java.util.ResourceBundle;
+
+import com.opl.ans.utils.common.OPLUtils;
+import com.opl.ans.utils.encryption.MYSQLEncryption;
 
 public class UrlsAns {
 
@@ -17,11 +20,11 @@ public class UrlsAns {
 	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 	private static final String ANS_APPLICATION_DOMAIN_URL = "ANS_APPLICATION_DOMAIN_URL";
 	private static final String ANS_WEB_DOMAIN_URL = "ANS_WEB_DOMAIN_URL";
+	private static final String IB_ANS_URL_FILE_PATH = "IB_ANS_URL_FILE_PATH";
 
 
 	//load urls file from environment variable
-	private static final ResourceBundle bundle = ResourceBundle.getBundle(OPLUtils.isObjectNullOrEmpty(System.getenv(ANS_URL_FILE)) ? "urls" : System.getenv(ANS_URL_FILE));
-
+	private static final ResourceBundle bundle = !OPLUtils.isObjectNullOrEmpty(System.getenv(IB_ANS_URL_FILE_PATH )) ? getResourceBundle(System.getenv(IB_ANS_URL_FILE_PATH )) : ResourceBundle.getBundle(OPLUtils.isObjectNullOrEmpty(System.getenv(ANS_URL_FILE)) ? "urls" : System.getenv(ANS_URL_FILE));
 	private static final String ANS_PRESCREEN_DOMAIN_URL = "ANS_PRESCREEN_DOMAIN_URL";
 
 	public static final List<String> DOMAIN_URLS = new ArrayList<>(1);
@@ -263,5 +266,17 @@ public class UrlsAns {
 			return portUrl;
 		}
 	}
+	
+	public static ResourceBundle getResourceBundle(String filePath) {
+        ResourceBundle bundle = null;
+        try (InputStream inputStream = new FileInputStream(filePath)) {
+            bundle = new PropertyResourceBundle(inputStream);
+        } catch (Exception e) {
+//            e.printStackTrace();
+        }
+        return bundle;
+    }
+	
+	
 
 }
