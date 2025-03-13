@@ -8,12 +8,16 @@ import java.util.Set;
 import com.opl.ans.utils.common.OPLUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class CorsFilterUtils {
 
 	public static final Map<String, String> FILTER_MAP = new HashMap<>();
 	private static final String OPTIONS = "OPTIONS";
 	private static final String TRACE = "TRACE";
+	
+	private static final Logger logger = LoggerFactory.getLogger(CorsFilterUtils.class);
 
 	static {
 //		FILTER_MAP.put("Access-Control-Allow-Origin", "*");//old
@@ -39,6 +43,7 @@ public class CorsFilterUtils {
 		Set<Entry<String, String>> entrySet = CorsFilterUtils.FILTER_MAP.entrySet();
 		for (Entry<String, String> entery : entrySet) {
 			response.setHeader(entery.getKey(), entery.getValue());
+			logger.info("KEY [{}], VALUE [{}]", entery.getKey(), entery.getValue());
 		}
 		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
 			String origin = request.getHeader("origin");
