@@ -21,6 +21,9 @@ public class CAMUtils {
 
 	static DecimalFormat decimal = new DecimalFormat("#,##0.00");
 
+	public static final String NAME_MATCH_BUREAU = "Bureau";
+	public static final String NO_SHARING_DATA = "OFF";
+
 	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static Object printFields(Object obj, Map<String, Object> data) throws Exception {
 		if (obj != null) {
