@@ -43,7 +43,7 @@ public class CorsFilterUtils {
 		Set<Entry<String, String>> entrySet = CorsFilterUtils.FILTER_MAP.entrySet();
 		for (Entry<String, String> entery : entrySet) {
 			response.setHeader(entery.getKey(), entery.getValue());
-			logger.info("KEY [{}], VALUE [{}]", entery.getKey(), entery.getValue());
+//			logger.info("KEY [{}], VALUE [{}]", entery.getKey(), entery.getValue());
 		}
 		
 		String accessToken = request.getHeader("tk_ac");
@@ -51,7 +51,7 @@ public class CorsFilterUtils {
 		String username = request.getHeader("ur_cu");
 		String loginToken = request.getHeader("tk_lg");
 
-		logger.info("CorsFilterUtils accessToken [{}],refreshToken [{}],username [{}],loginToken [{}] ", accessToken,refreshToken,username,loginToken);
+//		logger.info("CorsFilterUtils accessToken [{}],refreshToken [{}],username [{}],loginToken [{}] ", accessToken,refreshToken,username,loginToken);
 		
 		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
 			String origin = request.getHeader("origin");
