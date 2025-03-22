@@ -44,7 +44,12 @@ public enum STPStages {
 	POST_DATA_RESPONSE(606, "Post Data Request Acks","",""),
 	POST_DATA_STATUS(607, "Post Data Status","",""),
 	AGRI_GET_DATA(608, "Get Data","",""),	
-	GET_CONSENT_ARTIFACT(609, "Get consent artifacts","","");
+	GET_CONSENT_ARTIFACT(609, "Get consent artifacts","",""),
+	DISBRUSMENT_SUCCESS(32, "Disbrusment Success","DISBRUSMENT_SUCCESS","Disbrusment Success"),
+	DISBRUSMENT_FAILED(31, "Disbrusment Failed","DISBRUSMENT_FAILED","Disbrusment Failed"),
+	CHARGE_COLLECTION_FAILED(29, "Charge Collection Failed","CHARGE_COLLECTION_FAILED","Charge Collection Failed"),
+	CHARGE_COLLECTION_SUCCESS(30, "Charge Collection Sucess","CHARGE_COLLECTION_SUCCESS","Charge Collection Sucess"),
+	;
 
 	private final Integer id;
 	private final String value;
