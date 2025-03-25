@@ -15,7 +15,8 @@ public enum ProposalStatus {
 	DIGITAL_SANCTION(11,"Digital Sanction"),
 	EXPIRED(12,"Expired"),
 	READY_TO_DISBURSE(13,"Ready to Disburse"),
-	INELIGIBLE(14,"Ineligible");
+	INELIGIBLE(14,"Ineligible"),
+	Terminate(15,"Terminate");
 
 	private Integer id;
 	private String value;
