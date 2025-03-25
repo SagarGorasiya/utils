@@ -1,6 +1,7 @@
 package com.opl.ans.utils.common;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -568,4 +569,45 @@ public class OPLUtils {
 				? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value)
 						|| "undefined".equals(value) || "0".equals(value) || "0.0".equals(value)) : value.equals(0d) || (value.equals(0.0d) || (value.equals(0.0) || (value.equals(0))))));
 	}
+	
+	
+
+    public static boolean isObjectNullOrEmptyForAllFilds(Object object) {
+        if (object == null) {
+            return true;
+        }
+        if (object instanceof String) {
+            return ((String) object).isEmpty();
+        }
+        if (object instanceof List) {
+            return ((List<?>) object).isEmpty();
+        }
+        return false;
+    }
+
+    // Generic method to check any domain class object for null or empty fields
+    public static boolean isObjectFieldsNullOrEmpty(Object object) {
+        if (object == null) {
+            return true;
+        }
+
+        Class<?> objectClass = object.getClass();
+        Field[] fields = objectClass.getDeclaredFields();
+
+        for (Field field : fields) {
+            field.setAccessible(true); 
+            try {
+                Object value = field.get(object);
+
+                if (isObjectNullOrEmptyForAllFilds(value)) {
+                    return true;
+                }
+
+            } catch (IllegalAccessException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return false;
+    }
 }
