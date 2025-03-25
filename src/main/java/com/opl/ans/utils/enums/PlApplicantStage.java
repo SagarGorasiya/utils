@@ -11,8 +11,7 @@ public enum PlApplicantStage {
 	EMANDATE(7, "E Mandate"),
 	COMPLETED(8, "Completed"),
 	CANCELLED(49, "Cancelled"),
-	APPLICATION_EXPIRED(50, "Application Expired"),
-	IN_ELIGIBLE(9 , "In-Eligible")
+	APPLICATION_EXPIRED(50, "Application Expired")
 	;
 
 	private Integer id;

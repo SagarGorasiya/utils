@@ -12,8 +12,7 @@ public enum PlusPersonalApplicantStage {
 //    DISBURSEMENT(8, "Disbursement"),
     COMPLETED(8, "Completed"),
     CANCELLED(49, "Cancelled"),
-    APPLICATION_EXPIRE(50, "Application Expire"),
-    IN_ELIGIBLE(9 , "In-Eligible")
+    APPLICATION_EXPIRE(50, "Application Expire")
     ;
 
     private Integer id;
