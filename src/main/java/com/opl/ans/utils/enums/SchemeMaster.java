@@ -30,7 +30,7 @@ public enum SchemeMaster {
 	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15),
 	KISAN_CREDIT_CARD_FISHERIES(19L, 9L, "Kisan Credit Card-Fisheries", "KCCFIM", 11),
 	NWR_AGRI(20L, 11L, "e-Kisan Upaj Nidhi", "EKUN", 11),
-	PERSONAL_LOAN(21L, 8L, "Select Plus loan", "SPL", 3);
+	PERSONAL_LOAN(21L, 13L, "Select Plus loan", "SPL", 3);
 
 	private final Long id;
 	private final Long loanMasterId;
