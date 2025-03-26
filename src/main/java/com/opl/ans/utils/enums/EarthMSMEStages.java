@@ -9,7 +9,6 @@ public enum EarthMSMEStages {
     GST(3, "GST"),
     BANK_STATEMENT(4, "BS"),
     ITR(5, "ITR"),
-
     BUREAU(6, "Bureau");
 
     private final Integer id;
