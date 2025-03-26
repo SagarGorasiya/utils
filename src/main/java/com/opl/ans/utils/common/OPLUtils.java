@@ -40,8 +40,12 @@ public class OPLUtils {
     public static final Double DEFAULT_ZERO = 0.0d;
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("0.00");
 
-    public static String formatDouble(double value) {
-        return DECIMAL_FORMAT.format(value);
+    public static Double formatDouble(double value) {
+        try {
+            return Double.parseDouble(DECIMAL_FORMAT.format(value));
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     public static boolean isListNullOrEmpty(Collection<?> data) {
