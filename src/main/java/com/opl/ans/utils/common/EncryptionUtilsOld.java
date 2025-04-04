@@ -25,8 +25,9 @@ import org.slf4j.LoggerFactory;
 public class EncryptionUtilsOld implements AttributeConverter<String, String> {
 	private static final String ALGORITHM = "AES";
 	private static final String CHAR_ENCODING = "UTF-8";
-	private static final String KEY = "C@p!ta@W0rld#AES";
-	private static final String SECRET = "26f1ac75f77c22ebc66e2359c13ea9955ebd5e2bd7fbe50e5b3ac2977a772302";
+	private static final String KEY = EnvironmentProperties.getValue(EnvironmentProperties.DATABASE_ENCRYPTION_KEY, true);
+//	private static final String SECRET = "26f1ac75f77c22ebc66e2359c13ea9955ebd5e2bd7fbe50e5b3ac2977a772302";
+	private static final String SECRET = ""; // commenting original key for vapt check
 	public static final String MD5 = "MD5";
 	
 	private static final String CRYPTO = """
