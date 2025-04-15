@@ -595,7 +595,7 @@ public class OPLUtils {
     }
 
     // Generic method to check any domain class object for null or empty fields
-    public static boolean isObjectFieldsNullOrEmpty(Object object) {
+    public static boolean isObjectFieldsNullOrEmpty(Object object, Object... ignoreFields) {
         if (object == null) {
             return true;
         }
@@ -606,8 +606,10 @@ public class OPLUtils {
         for (Field field : fields) {
             field.setAccessible(true); 
             try {
+                if (Arrays.asList(ignoreFields).contains(field.getName())) {
+                    continue;
+                }
                 Object value = field.get(object);
-
                 if (isObjectNullOrEmptyForAllFilds(value)) {
                     return true;
                 }
