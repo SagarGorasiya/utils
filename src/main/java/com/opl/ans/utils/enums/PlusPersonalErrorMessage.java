@@ -14,7 +14,7 @@ public enum PlusPersonalErrorMessage {
 	CUSTOMER_DETAILS_FAILURE(110, "CUSTOMER_DETAILS_FAILURE", "Error 110 - Customer details fetching failure. plase try againg later or contact support", ""),
 	CIBIL_HARD_PING_API_ERROR(201, "CIBIL_HARD_PING_API_ERROR", "Error 201 - Error in Bureau hit, Please try again after sometime or contact support", "Error 201 - Error in Bureau hit."),
 	CIBIL_CHARGES_COLLECTION_API_FAIL_STATUS(202, "CIBIL_CHARGES_COLLECTION_API_FAIL_STATUS", "Error 202 : CIBIL charges detail not fetched, Please try again after sometime or contact your base branch.", "Error 202 : CIBIL charges detail not fetched."),
-	MAXIMUM_LOGIN_ATTEMPTS(505, "MAXIMUM_LOGIN_ATTEMPTS", "Error 505 - You have reached maximum login attempts. Please try again next day or contact support.", "Error 505 - You have reached maximum login attempts. Please try again next day or contact support."),
+	MAXIMUM_LOGIN_ATTEMPTS(505, "MAXIMUM_LOGIN_ATTEMPTS", "Error 505 - You have reached maximum login attempts. Please try again next day or contact support.", ""),
 	LOAN_ACCOUNT_OPENING_FAILED(601, "LOAN_ACCOUNT_OPENING_FAILED", "Error 601 - Loan account opening failed. Please try again after sometime or contact support", "Error 601 - Loan account opening failed. Please try again after sometime or contact support"),
 	DISBURSEMENT_IS_PENDING(602, "DISBURSEMENT_IS_PENDING", "Error 602 -  Disbursement Details failed. Please try again after sometime or contact support", "Error 602 -  Disbursement Details failed. Please try again after sometime or contact support"),
 	DO_NOT_PROCEED_FURTHER(1000, "DO_NOT_PROCEED_FURTHER", "", ""),
