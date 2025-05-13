@@ -10,7 +10,7 @@ public enum PlusPersonalErrorMessage {
 	FUNCTIONAL_LIABILITY_API_LOANSTATUS_MISMATCH(106, "FUNCTIONAL_LIABILITY_API_LOANSTATUS_MISMATCH", "Error 106 - Default status found in your existing credit facilities. As per bank policy, you are not eligible for a UCO Select Plus Loan. Please contact your branch for further assistance.", "106 - Default status has been found in CBS existing credit facilities."),
 	FUNCTIONAL_LIABILITY_API_SCHMCODES_MISMATCH(107, "FUNCTIONAL_LIABILITY_API_SCHMCODES_MISMATCH", "Error 107 - You currently have an active PQPL or Select Plus Loan. As per bank policy, you are not eligible for a UCO Select Plus Loan. Please contact your branch for further assistance.", "107 - As per CBS record Borrower have an active PQPL or Select Plus Loan."),
 	FUNCTIONAL_LIABILITY_API_APPLICABLE_LOAN_AMOUNT_MISMATCH(108, "FUNCTIONAL_LIABILITY_API_APPLICABLE_LOAN_AMOUNT_MISMATCH", "Error 108 - Based on your current UCO outstanding liability, you do not fall under the eligibility criteria for a UCO Select Plus Loan. Please contact your branch for further assistance.", "108 - Based on current UCO outstanding liability, boorower does not fall under the eligibility criteria for a UCO Select Plus Loan."),
-	INCORRECT_MOBILE_NUMBER_FROM_CBS(109, "INCORRECT_MOBILE_NUMBER_FROM_CBS", "Error 109 - Incorrect mobile number found in the CBS record. Please contact your base branch to update your mobile number.", ""),
+	INCORRECT_MOBILE_NUMBER_FROM_CBS(109, "INCORRECT_MOBILE_NUMBER_FROM_CBS", "Error 109 - Incorrect mobile number found in the CBS record. Please contact your base branch to update your mobile number.", "No mobile number is registered against the entered Employee ID. Please contact the administrator."),
 	CUSTOMER_DETAILS_FAILURE(110, "CUSTOMER_DETAILS_FAILURE", "Error 110 - Customer details fetching failure. plase try againg later or contact support", ""),
 	FUNCTIONAL_LIABILITY_API_ACCOUNT_NOT_EXIST(111, "FUNCTIONAL_LIABILITY_API_ACCOUNT_NOT_EXIST", "Error 111 - Account does not exist", "Error 111 - Account does not exist"),
 	FUNCTIONAL_LIABILITY_API_CUSTOMER_NOT_ACTIVE_ACCOUNT(112, "FUNCTIONAL_LIABILITY_API_CUSTOMER_NOT_ACTIVE_ACCOUNT", "Customer do not have any active loan", "Customer do not have any active loan"),
@@ -20,7 +20,8 @@ public enum PlusPersonalErrorMessage {
 	LOAN_ACCOUNT_OPENING_FAILED(601, "LOAN_ACCOUNT_OPENING_FAILED", "Error 601 - Loan account opening failed. Please try again after sometime or contact support", "Error 601 - Loan account opening failed. Please try again after sometime or contact support"),
 	DISBURSEMENT_IS_PENDING(602, "DISBURSEMENT_IS_PENDING", "Error 602 -  Disbursement Details failed. Please try again after sometime or contact support", "Error 602 -  Disbursement Details failed. Please try again after sometime or contact support"),
 	DO_NOT_PROCEED_FURTHER(1000, "DO_NOT_PROCEED_FURTHER", "", ""),
-	APPLICATION_HAS_ENCOUNTERED_ERROR(1001, "APPLICATION_HAS_ENCOUNTERED_ERROR", "The application has encountered some error, please try after some time !!", "The application has encountered some error, please try after some time !!");
+	APPLICATION_HAS_ENCOUNTERED_ERROR(1001, "APPLICATION_HAS_ENCOUNTERED_ERROR", "The application has encountered some error, please try after some time !!", "The application has encountered some error, please try after some time !!"),
+	EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED(1003, "EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED", "The entered Employee ID is invalid or not registered. Please contact the administrator.", "The entered Employee ID is invalid or not registered. Please contact the administrator.");
 	
 	private Integer id;
 	private String errorName;
