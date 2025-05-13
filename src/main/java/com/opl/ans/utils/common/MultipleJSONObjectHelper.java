@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JavaType;
 import org.codehaus.jackson.map.DeserializationConfig;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -352,6 +353,7 @@ public class MultipleJSONObjectHelper implements Serializable {
 	    }
 	}
 	public static List<?> getListOfObjectFromString(String data, Class<?> aClass) throws IOException {
-		return new ObjectMapper().readValue(data, new TypeReference<List<?>>() {});
+		JavaType type = new ObjectMapper().getTypeFactory().constructCollectionType(List.class, aClass);
+		return new ObjectMapper().readValue(data, type);
 	}
 }
