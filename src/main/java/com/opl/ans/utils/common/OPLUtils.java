@@ -1,10 +1,13 @@
 package com.opl.ans.utils.common;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.Reader;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Blob;
 import java.sql.Clob;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -621,4 +624,47 @@ public class OPLUtils {
 
         return false;
     }
+    
+    
+    public static String clobOrBlobToString(Object data) {
+		   if(data instanceof String) {
+			   return String.valueOf(data);
+		   }else if(data instanceof Clob) {
+			   return clobToString((Clob)data);
+		   }else if(data instanceof Blob) {
+			   return convertBlobToString((Blob)data);
+		   }
+		   return null;
+	   }
+  
+		public static String clobToString(Clob data) {
+			if (!OPLUtils.isObjectNullOrEmpty(data)) {
+				StringBuilder sb = new StringBuilder();
+				try {
+					Reader reader = data.getCharacterStream();
+					BufferedReader br = new BufferedReader(reader);
+					String line;
+					while (null != (line = br.readLine())) {
+						sb.append(line);
+					}
+					br.close();
+				} catch (Exception e) {
+					logger.info("Exception while casting clobToString {} ",e);
+				}
+				return sb.toString();
+			}
+			return null;
+		}
+		
+		public static String convertBlobToString(Blob blob) {
+			try {
+				byte[] bdata = blob.getBytes(1, (int) blob.length());
+				String text = new String(bdata);
+				return text;
+			} catch (Exception e) {
+				logger.info("Exception while casting convertBlobToString {}",e);
+				e.printStackTrace();
+			}
+			return null;
+		}
 }
