@@ -21,7 +21,11 @@ public enum PlusPersonalErrorMessage {
 	DISBURSEMENT_IS_PENDING(602, "DISBURSEMENT_IS_PENDING", "Error 602 -  Disbursement Details failed. Please try again after sometime or contact support", "Error 602 -  Disbursement Details failed. Please try again after sometime or contact support"),
 	DO_NOT_PROCEED_FURTHER(1000, "DO_NOT_PROCEED_FURTHER", "", ""),
 	APPLICATION_HAS_ENCOUNTERED_ERROR(1001, "APPLICATION_HAS_ENCOUNTERED_ERROR", "The application has encountered some error, please try after some time !!", "The application has encountered some error, please try after some time !!"),
-	EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED(1003, "EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED", "The entered Employee ID is invalid or not registered. Please contact the administrator.", "The entered Employee ID is invalid or not registered. Please contact the administrator.");
+	EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED(1003, "EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED", "The entered Employee ID is invalid or not registered. Please contact the administrator.", "The entered Employee ID is invalid or not registered. Please contact the administrator."),
+	NESL_ESTAMP_NOT_AVAIL(2001,"NESL_ESTAMP_NOT_AVAIL","","NESL e-stamp is not available in the borrower's state. Please initiate sign-stamp in the agreement manually at the time of due diligence."),
+	OTHER_BANK_ACC_EMANDATE(2002,"OTHER_BANK_ACC_EMANDATE","","Borrower has selected a bank account other than UCO Bank for repayment, so the e-mandate should be initiated manually at the branch level and updated accordingly at the time of due diligence."),
+	NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE(2003,"NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE","","Please initiate the sign-stamp in the agreement and the e-mandate manually at the branch level, and update both accordingly at the time of due diligence.");
+	;
 	
 	private Integer id;
 	private String errorName;
