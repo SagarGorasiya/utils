@@ -24,7 +24,8 @@ public enum PlusPersonalErrorMessage {
 	EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED(1003, "EMPLOYEE_ID_IS_INVALID_OR_NOT_REGISTERED", "The entered Employee ID is invalid or not registered. Please contact the administrator.", "The entered Employee ID is invalid or not registered. Please contact the administrator."),
 	NESL_ESTAMP_NOT_AVAIL(2001,"NESL_ESTAMP_NOT_AVAIL","","NESL e-stamp is not available in the borrower's state. Please initiate sign-stamp in the agreement manually at the time of due diligence."),
 	OTHER_BANK_ACC_EMANDATE(2002,"OTHER_BANK_ACC_EMANDATE","","Borrower has selected a bank account other than UCO Bank for repayment, so the e-mandate should be initiated manually at the branch level and updated accordingly at the time of due diligence."),
-	NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE(2003,"NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE","","Please initiate the sign-stamp in the agreement and the e-mandate manually at the branch level, and update both accordingly at the time of due diligence.");
+	NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE(2003,"NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE","","Please initiate the sign-stamp in the agreement and the e-mandate manually at the branch level, and update both accordingly at the time of due diligence."),
+	MISMATCH_NESL_BORRWER_DETAILS(2004,"MISMATCH_NESL_BORRWER_DETAILS","","Borrower details does not fully match with the e-signed person’s details.")
 	;
 	
 	private Integer id;
