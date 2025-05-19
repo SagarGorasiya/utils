@@ -392,6 +392,14 @@ public class OPLUtils {
         return value.replace("\n", "").replace("\r", "").replaceAll("[\\p{Cf}]", "");
     }
 
+    //split string 
+    public static String[] splitStringByComma(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return new String[0];
+        }
+        return value.trim().split("\\s*,\\s*"); 
+    }
+    
     public static String getOrdinalNumber(Integer value) {
 
         if (OPLUtils.isObjectNullOrEmpty(value)) {
