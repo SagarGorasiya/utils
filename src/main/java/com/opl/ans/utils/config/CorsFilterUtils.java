@@ -1,9 +1,7 @@
 package com.opl.ans.utils.config;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.Map.Entry;
-import java.util.Set;
 
 import com.opl.ans.utils.common.OPLUtils;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,8 +10,11 @@ import jakarta.servlet.http.HttpServletResponse;
 public class CorsFilterUtils {
 
 	public static final Map<String, String> FILTER_MAP = new HashMap<>();
-	private static final String OPTIONS = "OPTIONS";
-	private static final String TRACE = "TRACE";
+//	private static final String OPTIONS = "OPTIONS";
+//	private static final String TRACE = "TRACE";
+
+	private static final List<String> METHODS = Arrays.asList("OPTIONS", "TRACE");
+	private static final List<String> METHODS1 = Arrays.asList("GET", "POST");
 
 	static {
 //		FILTER_MAP.put("Access-Control-Allow-Origin", "*");//old
@@ -30,6 +31,10 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
 		FILTER_MAP.put("X-Content-Type-Options", "no sniff");
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");
+		//addde for ib vapt patches
+		FILTER_MAP.put("Referrer-Policy", "no-referrer");
+		FILTER_MAP.put("Permissions-Policy", "geolocation 'none'; camera 'none'; speaker 'none'; always;");
+		FILTER_MAP.put("X-Permitted-Cross-Domain-Policies", "master-only");
 		FILTER_MAP.put("Pragma", "no-cache");
 
 
@@ -40,7 +45,16 @@ public class CorsFilterUtils {
 		for (Entry<String, String> entery : entrySet) {
 			response.setHeader(entery.getKey(), entery.getValue());
 		}
-		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
+//		if (OPTIONS.equalsIgnoreCase(request.getMethod()) || TRACE.equalsIgnoreCase(request.getMethod())) {
+//			String origin = request.getHeader("origin");
+//			if (!OPLUtils.isObjectNullOrEmpty(origin) && (origin.contains("http://localhost:") || origin.contains("https://localhost:"))) {
+//				response.setStatus(HttpServletResponse.SC_OK);
+//			} else {
+//				response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+//			}
+//			return Boolean.TRUE;
+//		}
+		if (METHODS.contains(request.getMethod())) {
 			String origin = request.getHeader("origin");
 			if (!OPLUtils.isObjectNullOrEmpty(origin) && (origin.contains("http://localhost:") || origin.contains("https://localhost:"))) {
 				response.setStatus(HttpServletResponse.SC_OK);
@@ -48,8 +62,15 @@ public class CorsFilterUtils {
 				response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
 			}
 			return Boolean.TRUE;
+		}else {
+			if (METHODS1.contains(request.getMethod())) {
+				return Boolean.FALSE;
+			}else {
+				response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+				return Boolean.TRUE;
+			}
 		}
-		return Boolean.FALSE;
+
 	}
 
 }
