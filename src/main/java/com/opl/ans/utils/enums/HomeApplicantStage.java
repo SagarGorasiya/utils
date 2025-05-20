@@ -16,6 +16,8 @@ public enum HomeApplicantStage {
 	MATCHES(12, "Matches"),
 	BRANCH_SELECTION(13, "Branch Selection"), 
 	COMPLETED(14, "Completed"),
+	GST_DETAILS(15, "GST Details"),
+	EMPLOYMENT_DETAILS(16, "Employment Details"),
 	CANCELLED(49, "Cancelled"),
 	APPLICATION_EXPIRE(50, "Application Expire");
 

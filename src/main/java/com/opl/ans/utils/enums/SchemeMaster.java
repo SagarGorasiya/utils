@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @author hitesh.suthar
+ * @author OPL
  *
  */
 @Getter
@@ -33,7 +33,7 @@ public enum SchemeMaster {
 	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15),
 	KISAN_CREDIT_CARD_FISHERIES(19L, 9L, "Kisan Credit Card-Fisheries", "KCCFIM", 11),
 	NWR_AGRI(20L, 11L, "e-Kisan Upaj Nidhi", "EKUN", 11),
-	NRLM_SHG_ENTERPRISE_LOAN(22L, 5L, "NRLM SHG Enterprise Loan", "SHGEL", 12);
+	PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5);
 
 	private final Long id;
 	private final Long loanMasterId;
