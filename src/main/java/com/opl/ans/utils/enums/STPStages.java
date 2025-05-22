@@ -54,7 +54,7 @@ public enum STPStages {
 	POST_DATA_REQUEST(605, "Post Data Requests","",""),
 	POST_DATA_RESPONSE(606, "Post Data Request Acks","",""),
 	POST_DATA_STATUS(607, "Post Data Status","",""),
-	AGRI_GET_DATA(608, "Get Data","",""),
+	AGRI_GET_DATA(608, "Get Data","",""),	
 	GET_CONSENT_ARTIFACT(609, "Get consent artifacts","","");
 
 	private final Integer id;

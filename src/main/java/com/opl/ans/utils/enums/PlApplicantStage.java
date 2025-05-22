@@ -7,7 +7,7 @@ public enum PlApplicantStage {
 	ITR(3, "ITR"),
 	OFFER_SELECTION(4, "Offer Selection"), 
 	KFS(5, "KFS"), 
-	DOCUMENT_SIGNING(6, "Document Signingt"), 
+	DOCUMENT_SIGNING(6, "Document Signing"), 
 	EMANDATE(7, "E Mandate"),
 	COMPLETED(8, "Completed"),
 	CANCELLED(49, "Cancelled"),

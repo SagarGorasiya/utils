@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JavaType;
 import org.codehaus.jackson.map.DeserializationConfig;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,6 +23,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.util.StdDateFormat;
 import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 
@@ -114,6 +117,16 @@ public class MultipleJSONObjectHelper implements Serializable {
 		} else {
 			return "{}";
 		}
+	}
+	public static String getStringOfObject(Object object) throws IOException {
+	    if (object != null) {
+	        ObjectMapper objectMapper = new ObjectMapper();
+	        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+	        objectMapper.setDateFormat(new StdDateFormat().withColonInTimeZone(true));
+	        return objectMapper.writeValueAsString(object);
+	    } else {
+	        return "{}";
+	    }
 	}
 
 	/*
@@ -339,5 +352,8 @@ public class MultipleJSONObjectHelper implements Serializable {
 	        }
 	    }
 	}
-
+	public static List<?> getListOfObjectFromString(String data, Class<?> aClass) throws IOException {
+		JavaType type = new ObjectMapper().getTypeFactory().constructCollectionType(List.class, aClass);
+		return new ObjectMapper().readValue(data, type);
+	}
 }

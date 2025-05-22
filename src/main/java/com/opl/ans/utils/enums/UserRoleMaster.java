@@ -19,7 +19,9 @@ public enum UserRoleMaster {
 	STATE_VERIFIER(28l, "State Verifier"),
 	BANK_PARTNER(29l, "Bank Partner"),
 	BANK_SUB_PARTNER(30l, "Bank Sub Partner"),
-	BANK_LED_GENERATOR(31l, "Bank Led Generator");
+	BANK_LED_GENERATOR(31l, "Bank Led Generator"),
+	LOAN_PROCESSING_MAKER(32l, "Loan Processing Maker"),
+	LOAN_PROCESSING_CHECKER(33l, "Loan Processing Checker");
 
 
 	private Long id;

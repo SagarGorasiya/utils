@@ -7,7 +7,9 @@ public enum LoanType {
     AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure", "Agri Infrastructure Loan", "कृषि अवसंरचना ऋण"), LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans", "Livelihood Loan", "आजीविका ऋण"),
     AGRI_LOAN_KISAL_CREDIT_CARD(9, "Agri Loan- Kisan Credit Card", "Agri Loan- Kisan Credit Card", "Agri Loan- Kisan Credit Card", "कृषि अवसंरचना ऋण"),
     RENEWABLE_ENERGY(10, "Renewable Energy", "Renewable Energy", "Renewable Energy", "Renewable Energy"),
-    AGRI_LOAN_E_NWR(11, "e-NWR Loan", "e-NWR Loan", "e-NWR Loan", "e-NWR Loan");
+    AGRI_LOAN_E_NWR(11, "e-NWR Loan", "e-NWR Loan", "e-NWR Loan", "e-NWR Loan"),
+    IB_MSME_DIGI_LOAN(12, "IB MSME Loan", "IB MSME Loan", "IB MSME Digital Loan", "IB MSME Digital Loan"),
+    PERSONAL_LOAN(13, "Personal Loan", "Personal Loan", "Personal Loan", "Personal Loan");
 
     private final Integer id;
     private final String value;

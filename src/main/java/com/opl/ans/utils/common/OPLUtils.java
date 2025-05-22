@@ -1,11 +1,16 @@
 package com.opl.ans.utils.common;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.Reader;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Blob;
 import java.sql.Clob;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -20,9 +25,12 @@ import jakarta.validation.ValidatorFactory;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.util.ObjectUtils;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.opl.ans.utils.enums.ConstitutionEnum;
 import com.opl.ans.utils.enums.SwmsConstitution;
+
 
 public class OPLUtils {
 
@@ -34,6 +42,15 @@ public class OPLUtils {
     public static final String REPLACE = ",";
 
     public static final Double DEFAULT_ZERO = 0.0d;
+    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("0.00");
+
+    public static Double formatDouble(double value) {
+        try {
+            return Double.parseDouble(DECIMAL_FORMAT.format(value));
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
     public static boolean isListNullOrEmpty(Collection<?> data) {
         return (data == null || data.isEmpty());
@@ -348,6 +365,11 @@ public class OPLUtils {
         return roundedVal;
     }
 
+	public static Double roundOffInpAmtWithOneHundred(Double amount) {
+		amount = checkInfinityValueAndIsNAN(amount);
+		return roundOffNumberUpperLower(amount, 100, false);
+	}
+
     public static Double roundOffNumberUpperLower(Double number, Integer multiple, Boolean isFloor) {
         Double result = multiple.doubleValue();
         if (number % multiple == 0) {
@@ -372,6 +394,14 @@ public class OPLUtils {
         return value.replace("\n", "").replace("\r", "").replaceAll("[\\p{Cf}]", "");
     }
 
+    //split string 
+    public static String[] splitStringByComma(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return new String[0];
+        }
+        return value.trim().split("\\s*,\\s*"); 
+    }
+    
     public static String getOrdinalNumber(Integer value) {
 
         if (OPLUtils.isObjectNullOrEmpty(value)) {
@@ -452,4 +482,199 @@ public class OPLUtils {
         }
         return null;
     }
+	
+	public static String getSchemeData(String name, boolean isShortName) {
+		Object schemeName;
+		if (isShortName) {
+			schemeName = System.getenv("BS_" + name + "_SCHEME_SHORT_NAME");
+		} else {
+			schemeName = System.getenv("BS_" + name + "_SCHEME_NAME");
+		}
+		if (!OPLUtils.isObjectNullOrEmpty(schemeName)) {
+			return schemeName.toString();
+		}
+		return null;
+	}
+	public static boolean isNullOrEmpty(Object obj){
+		if(obj == null)
+			return true;
+		if(obj instanceof String)
+			return isEmpty((String) obj);
+		return ObjectUtils.isEmpty(obj);
+	}
+	
+	public static boolean isEmpty(String str){
+		if(str == null)
+			return true;
+		
+		str = str.trim();
+		return str.isEmpty() || str.equalsIgnoreCase("null") || str.equals("{}") || str.equals("[]") || str.equalsIgnoreCase("undefined");
+	}
+	
+	public static class JsonConvert {
+		public static <T> T convertJSONToObjectResponse(String response, Class<T> classType) {
+			ObjectMapper mapper = new ObjectMapper();
+			try {
+				return mapper.readValue(response, classType);
+			} catch (Exception e) {
+				logger.error("Exception {} ", e);
+				return null;
+			}
+		}
+	}
+	
+	public enum MediaType {
+		ALL("ALL", "*/*"), APPLICATION_ATOM_XML("APPLICATION_ATOM_XML", "application/atom+xml"), APPLICATION_FORM_URLENCODED("APPLICATION_FORM_URLENCODED", "application/x-www-form-urlencoded"),
+		APPLICATION_JSON("APPLICATION_JSON", "application/json"), APPLICATION_JSON_UTF8("APPLICATION_JSON_UTF8", "application/json;charset=UTF-8"),
+		APPLICATION_OCTET_STREAM("APPLICATION_OCTET_STREAM", "application/octet-stream"), APPLICATION_PDF("APPLICATION_PDF", "application/pdf"),
+		APPLICATION_RSS_XML("APPLICATION_RSS_XML", "application/rss+xml"), APPLICATION_XHTML_XML("APPLICATION_XHTML_XML", "application/xhtml+xml"),
+		APPLICATION_XML("APPLICATION_XML", "application/xml"), MULTIPART_FORM_DATA("MULTIPART_FORM_DATA", "multipart/form-data"), TEXT_HTML("TEXT_HTML", "text/html"),
+		TEXT_PLAIN("TEXT_PLAIN", "text/plain"), TEXT_XML("APPLICATION_JSON", "text/xml"), IMAGE_GIF("IMAGE_GIF", "image/gif"), IMAGE_JPEG("IMAGE_JPEG", "image/jpeg"),
+		IMAGE_PNG("IMAGE_PNG", "image/png");
+
+		private final String mediaType;
+		private final String value;
+
+		MediaType(String mediaType, String value) {
+			this.mediaType = mediaType;
+			this.value = value;
+		}
+
+		public String getMediaType() {
+			return mediaType;
+		}
+
+		public String getValue() {
+			return value;
+		}
+	}
+	
+	private static List<String> messageList;
+
+	public static List<String> getMessageList() {
+		return messageList;
+	}
+
+	public static void setMessageListEmpty() {
+		OPLUtils.messageList = new ArrayList<>();
+	}
+	
+	public static String convertTOCommaSpe(String[] name){
+		try {
+			if(name!=null) {
+				if (name.length > 0) {
+				    StringBuilder nameBuilder = new StringBuilder();
+		
+				    for (String n : name) {
+				        nameBuilder.append("").append(n.replace("'", "\\'")).append(",");
+				        // can also do the following
+				        // nameBuilder.append("'").append(n.replace("'", "''")).append("',");
+				    }
+		
+				    nameBuilder.deleteCharAt(nameBuilder.length() - 1);
+		
+				    return nameBuilder.toString();
+				} else {
+				    return null;
+				}
+			}else {
+				return null;
+			}
+		}catch (Exception e) {
+			return null;
+		}
+		
+	}
+	
+	public static boolean isObjectNullOrEmptyOrZero(Object value) {
+		return (value == null || (value instanceof String
+				? (((String) value).isEmpty() || "".equals(((String) value).trim()) || "null".equals(value)
+						|| "undefined".equals(value) || "0".equals(value) || "0.0".equals(value)) : value.equals(0d) || (value.equals(0.0d) || (value.equals(0.0) || (value.equals(0))))));
+	}
+	
+	
+
+    public static boolean isObjectNullOrEmptyForAllFilds(Object object) {
+        if (object == null) {
+            return true;
+        }
+        if (object instanceof String) {
+            return ((String) object).isEmpty();
+        }
+        if (object instanceof List) {
+            return ((List<?>) object).isEmpty();
+        }
+        return false;
+    }
+
+    // Generic method to check any domain class object for null or empty fields
+    public static boolean isObjectFieldsNullOrEmpty(Object object, Object... ignoreFields) {
+        if (object == null) {
+            return true;
+        }
+
+        Class<?> objectClass = object.getClass();
+        Field[] fields = objectClass.getDeclaredFields();
+
+        for (Field field : fields) {
+            field.setAccessible(true); 
+            try {
+                if (Arrays.asList(ignoreFields).contains(field.getName())) {
+                    continue;
+                }
+                Object value = field.get(object);
+                if (isObjectNullOrEmptyForAllFilds(value)) {
+                    return true;
+                }
+
+            } catch (IllegalAccessException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return false;
+    }
+    
+    
+    public static String clobOrBlobToString(Object data) {
+		   if(data instanceof String) {
+			   return String.valueOf(data);
+		   }else if(data instanceof Clob) {
+			   return clobToString((Clob)data);
+		   }else if(data instanceof Blob) {
+			   return convertBlobToString((Blob)data);
+		   }
+		   return null;
+	   }
+  
+		public static String clobToString(Clob data) {
+			if (!OPLUtils.isObjectNullOrEmpty(data)) {
+				StringBuilder sb = new StringBuilder();
+				try {
+					Reader reader = data.getCharacterStream();
+					BufferedReader br = new BufferedReader(reader);
+					String line;
+					while (null != (line = br.readLine())) {
+						sb.append(line);
+					}
+					br.close();
+				} catch (Exception e) {
+					logger.info("Exception while casting clobToString {} ",e);
+				}
+				return sb.toString();
+			}
+			return null;
+		}
+		
+		public static String convertBlobToString(Blob blob) {
+			try {
+				byte[] bdata = blob.getBytes(1, (int) blob.length());
+				String text = new String(bdata);
+				return text;
+			} catch (Exception e) {
+				logger.info("Exception while casting convertBlobToString {}",e);
+				e.printStackTrace();
+			}
+			return null;
+		}
 }
