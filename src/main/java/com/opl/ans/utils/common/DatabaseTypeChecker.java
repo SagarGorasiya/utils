@@ -13,25 +13,25 @@ public class DatabaseTypeChecker {
      * If you are using ORACLE db then make this flag true
      * If you are using MYSQL db then make this flag false
      */
-    public static final boolean IS_COMPRESSION_DISABLED = false;
+    public static final boolean IS_COMPRESSION_DISABLED = true;
 
     /**
      * If you are using ORACLE db then set value = 'com.opl.ans.config.utils.CustomIdGenerator'
      * If you are using MYSQL db then set value = 'native'
      */
-    public static final String ID_GENERATOR_STRATEGY = "native";
+    public static final String ID_GENERATOR_STRATEGY = "com.opl.ans.config.utils.CustomIdGenerator";
 
     /**
      * If you are using ORACLE db then set value = 'com.opl.ans.common.service.auth.utils.CustomIdGenerator'
      * If you are using MYSQL db then set value = 'native'
      */
-    public static final String ID_GENERATOR_STRATEGY_AUTH = "native";
+    public static final String ID_GENERATOR_STRATEGY_AUTH = "com.opl.ans.common.service.auth.utils.CustomIdGenerator";
         
     /**
      * If you are using ORACLE db then set value = 'com.opl.ans.common.logs.service.utils.CustomIdGenerator'
      * If you are using MYSQL db then set value = 'native'
      */
-    public static final String ID_GENERATOR_STRATEGY_LOGS = "native";
+    public static final String ID_GENERATOR_STRATEGY_LOGS = "com.opl.ans.common.logs.service.utils.CustomIdGenerator";
     
     
 
