@@ -90,7 +90,7 @@ public class CompressionUtils implements AttributeConverter<String, byte[]> {
 				}
 				inflater.end();
 
-				return outputStream.toString(StandardCharsets.UTF_8.name());
+				return outputStream.toString(StandardCharsets.UTF_8);
 			} catch (Exception e) {
 				throw new RuntimeException(e);
 			}

@@ -20,6 +20,7 @@ public class UrlsAns {
 	private static final String ANS_API_GATEWAY = "ANS_API_GATEWAY";
 	private static final String ANS_APPLICATION_DOMAIN_URL = "ANS_APPLICATION_DOMAIN_URL";
 	private static final String ANS_WEB_DOMAIN_URL = "ANS_WEB_DOMAIN_URL";
+//	private static final String DOMAIN_URL = "ANS_DOMAIN_URL_QA";
 	private static final String IB_ANS_URL_FILE_PATH = "IB_ANS_URL_FILE_PATH";
 
 
@@ -77,6 +78,7 @@ public class UrlsAns {
 //			domainUrl =  "https://www.jansamarth.in/gateway";
 //			domainUrl = "https://uat-opl-atmanirbhar.instantmseloans.in";
 //			domainUrl = "https://qa-ansorcl.instantmseloans.in/gateway/";
+//			domainUrl =  "https://www.jansamarth.in/gateway";
 //			System.err.println(domainUrl);
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
@@ -172,7 +174,8 @@ public class UrlsAns {
 		ANALYZER_SOLAR(68, "analyzer_solar"),
 		COMMON_REPORT(69, "common_reports"),
 		VENDOR_REPORTS(70, "vendor_reports"),
-		BANKS_CBS_API(71, "banks_cbs_api");
+		BANKS_CBS_API(71, "banks_cbs_api"),
+		GST_AGRI(72, "gst_agri");
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 

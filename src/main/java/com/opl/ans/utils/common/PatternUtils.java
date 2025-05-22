@@ -37,7 +37,7 @@ public class PatternUtils {
                 continue;
             field.setAccessible(true);  // To access private fields
             Object value = field.get(object);  // Get the value of the field
-            if (value instanceof String fieldValue) {  // Check if the field is a string
+            if (!OPLUtils.isObjectNullOrEmpty(value) && value instanceof String fieldValue) {  // Check if the field is a string
                 if (isCallDefault) {
                     fieldValue = fieldValue.replaceAll(ALPHA_NUMERIC_SPECIAL_CHARACTERS_ALLOW, "");
                 }

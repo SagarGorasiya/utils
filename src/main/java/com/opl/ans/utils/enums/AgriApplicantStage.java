@@ -1,5 +1,8 @@
 package com.opl.ans.utils.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum AgriApplicantStage {
 
 	MCQ(1, "Required Basic Document"), 
@@ -26,25 +29,21 @@ public enum AgriApplicantStage {
 	NWR_SELECTION(19, "NWR Selection"),
 	COMMODITY_DETAILS(20, "Commodity Details"),
 	ACTIVE_NWR_DETAILS(21, "Active NWR Details"),
-	FARMER_CONSENT(22, "Farmer Consent");
+	FARMER_CONSENT(22, "Farmer Consent"),
+	// ADDED FOR EKUN NEW CHANGES --WDRA-133
+	MUDRA_GSTIN_LIST_DETAILS(23, "Mudra GSTIN List Details"),
+	MUDRA_GST_DETAILS(24, "Mudra GST Details"),;
 
-	private Integer id;
-	private String value;
 
-	private AgriApplicantStage(Integer id, String value) {
+	private final Integer id;
+	private final String value;
+
+	AgriApplicantStage(Integer id, String value) {
 		this.id = id;
 		this.value = value;
 	}
 
-	public Integer getId() {
-		return id;
-	}
-
-	public String getValue() {
-		return value;
-	}
-
-	public static AgriApplicantStage fromId(Integer v) {
+    public static AgriApplicantStage fromId(Integer v) {
 		for (AgriApplicantStage c : AgriApplicantStage.values()) {
 			if (c.id.equals(v)) {
 				return c;

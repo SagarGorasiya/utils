@@ -18,6 +18,11 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.util.ObjectUtils;
@@ -26,10 +31,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.opl.ans.utils.enums.ConstitutionEnum;
 import com.opl.ans.utils.enums.SwmsConstitution;
 
-import jakarta.validation.ConstraintViolation;
-import jakarta.validation.Validation;
-import jakarta.validation.Validator;
-import jakarta.validation.ValidatorFactory;
 
 public class OPLUtils {
 
@@ -347,6 +348,7 @@ public class OPLUtils {
         }
         return null;
     }
+
     /**
      * Custom roundOff logic for scheme In-Principle amount round-off
      */

@@ -1,14 +1,19 @@
 package com.opl.ans.utils.enums;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import com.opl.ans.utils.common.OPLUtils;
 
 /**
- * @author hitesh.suthar
+ * @author OPL
  *
  */
+@Getter
+@AllArgsConstructor
 public enum SchemeMaster {
 	ALL_SCHEME(-1L, -1L, "All Scheme", "All", -1),
 	CENTRAL_SECTOR_INTEREST_SUBSIDY(1L, 8L, "Central Sector Interest Subsidy", "CSIS", 9), 
@@ -30,7 +35,8 @@ public enum SchemeMaster {
 	SOLAR_ROOF_TOP(18L, 10L, "Solar Rooftop Financing", "SOLAR", 15),
 	KISAN_CREDIT_CARD_FISHERIES(19L, 9L, "Kisan Credit Card-Fisheries", "KCCFIM", 11),
 	NWR_AGRI(20L, 11L, "e-Kisan Upaj Nidhi", "EKUN", 11),
-	PERSONAL_LOAN(21L, 13L, "Select Plus loan", "SPL", 3);
+	PERSONAL_LOAN(21L, 13L, "Select Plus loan", "SPL", 3),
+	PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5);
 
 	private final Long id;
 	private final Long loanMasterId;
@@ -38,35 +44,7 @@ public enum SchemeMaster {
 	private final String shortName;
 	private final Integer bussinessTypeId;
 
-	private SchemeMaster(Long id, Long loanMasterId, String name, String shortName, Integer bussinessTypeId) {
-		this.id = id;
-		this.loanMasterId = loanMasterId;
-		this.name = name;
-		this.shortName = shortName;
-		this.bussinessTypeId = bussinessTypeId;
-	}
-
-	public Long getId() {
-		return id;
-	}
-
-	public Long getLoanMasterId() {
-		return loanMasterId;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public String getShortName() {
-		return shortName;
-	}
-
-	public Integer getBussinessTypeId() {
-		return bussinessTypeId;
-	}
-
-	public static SchemeMaster getById(Long v) {
+    public static SchemeMaster getById(Long v) {
 
 		for (SchemeMaster c : SchemeMaster.values()) {
 			if (c.id.equals(v)) {

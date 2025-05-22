@@ -3,6 +3,7 @@ package com.opl.ans.utils.enums;
 public enum MsmeApplicantStage {
 
 	MCQ(1, "Required Basic Document"), 
+	API_INITIALIZED(1, "API initialized"), 
 	IDENTITY_VERIFICATION(2, "Identity Verification"), 
 	PERSONAL_DETAILS(3, "Personal Details"),
 	ITR(4, "ITR"), 
