@@ -25,7 +25,8 @@ public enum PlusPersonalErrorMessage {
 	NESL_ESTAMP_NOT_AVAIL(2001,"NESL_ESTAMP_NOT_AVAIL","","NESL e-Stamp is not available in the borrower's state. Please initiate physical sign and stamp on the agreement manually and confirm the e-mandate details during due diligence."),
 	OTHER_BANK_ACC_EMANDATE(2002,"OTHER_BANK_ACC_EMANDATE","","Borrower has selected a repayment account with a bank other than UCO Bank. Please confirm the e-mandate details during due diligence."),
 	NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE(2003,"NESL_ESTAMP_NOT_AVAIL_AND_OTHER_BANK_ACC_EMANDATE","","NESL e-Stamp is not available in the borrower's state. Please initiate physical sign and stamp on the agreement manually and confirm the e-mandate details during due diligence."),
-	MISMATCH_NESL_BORRWER_DETAILS(2004,"MISMATCH_NESL_BORRWER_DETAILS","","Mismatch found between borrower details and NESL e-sign data. Please review it and also confirm the e-mandate details during due diligence.")
+	MISMATCH_NESL_BORRWER_DETAILS(2004,"MISMATCH_NESL_BORRWER_DETAILS","","Mismatch found between borrower details and NESL e-sign data. Please review it and also confirm the e-mandate details during due diligence."),
+	SAVING_LOAN_ACCOUNT_IS_NULL_HEAD(2005,"SAVING_LOAN_ACCOUNT_IS_NULL_HEAD","","Borrower has operative account with another bank. Please confirm the e-mandate details during due diligence.");
 	;
 	
 	private Integer id;
