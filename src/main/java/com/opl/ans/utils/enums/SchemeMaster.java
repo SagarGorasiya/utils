@@ -36,7 +36,7 @@ public enum SchemeMaster {
 	KISAN_CREDIT_CARD_FISHERIES(19L, 9L, "Kisan Credit Card-Fisheries", "KCCFIM", 11),
 	NWR_AGRI(20L, 11L, "e-Kisan Upaj Nidhi", "EKUN", 11),
 	PERSONAL_LOAN(21L, 13L, "Select Plus loan", "SPL", 3),
-	PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5);
+	PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban 2.0", "PMAY-U", 5);
 
 	private final Long id;
 	private final Long loanMasterId;
