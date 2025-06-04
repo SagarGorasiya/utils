@@ -457,7 +457,7 @@ public class OPLUtils {
     }
 
     public static Boolean isStringContainsSpecialCharacters(String inputString) {
-        return isStringContainsSpecialCharacters(inputString, "[A-Za-z0-9 @&,.:;']+$");
+        return isStringContainsSpecialCharacters(inputString, "[A-Za-z0-9 @&,.:;_']+$");
     }
 
     public static Boolean isStringContainsSpecialCharacters(String inputString, String pattern) {
