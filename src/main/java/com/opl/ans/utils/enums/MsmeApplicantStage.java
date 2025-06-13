@@ -24,9 +24,9 @@ public enum MsmeApplicantStage {
 	CANCELLED(49, "Cancelled"),
 	APPLICATION_EXPIRE(50, "Application Expire"),
 	KEY_FACT_STATEMENT(19, "Key Fact Statement"),
-	GET_DIGITAL_APPROVAL(25, "Get Digital Approval"),
-	PROVISIONAL_KFS(26, "Provisional KFS"),
-	DIGITAL_APPROVAL(27, "Digital Approval");
+	GET_DIGITAL_APPROVAL(9, "Get Digital Approval"),
+	PROVISIONAL_KFS(14, "Provisional KFS"),
+	DIGITAL_APPROVAL(15, "Digital Approval");
 
 	private Integer id;
 	private String value;
