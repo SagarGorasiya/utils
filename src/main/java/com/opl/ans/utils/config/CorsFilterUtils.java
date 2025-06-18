@@ -21,9 +21,7 @@ public class CorsFilterUtils {
         FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
         FILTER_MAP.put("x-xss-protection", "1;mode=block");
         //Changes for PSB VAPT Changes
-        // script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;
-        // frame-ancestors 'none'
-        FILTER_MAP.put("Content-Security-Policy", "script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com;");
+        FILTER_MAP.put("Content-Security-Policy", "frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com 'unsafe-inline';");
         FILTER_MAP.put("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
         FILTER_MAP.put("X-Content-Type-Options", "no sniff");
         FILTER_MAP.put("Cache-control", "no-store, no-cache");
