@@ -8,25 +8,27 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public enum LhdShglApplicantStage {
-	CBDT(1, "CBDT"), 
-	GSTIN(2, "Request for GSTIN"), 
-	FETCH_GSTIN(3, "Fetch All GSTIN Details"),
-	GSTIN_OTP(4, "Request for GSTIN OTP"), 
-	GSTIN_VALIDATE_OTP(5, "Gst Validate OTP"),
-	GSTIN_MISSING_MONTH_DATA(6, "Update gst Missing Month Data"), 
-	PENNYDROP(7, "Bank verification"),
-	BUERAU(8, "Buerau"), 
-	LOAN_AND_OTHER_DETAILS(9, "Loan and other details"), 
-	GET_BANK_OFFER(10, "Get bank offer"),
-	SELECT_BANK_OFFER(12, "Select Bank offer"), 
-	GET_BRANCH(13, "Get Branch"), 
-	SELECT_BRANCH(14, "Select Branch"),
-	COMPLETED(11, "Completed"), 
-	CANCELLED(49, "Cancelled"), 
-	APPLICATION_EXPIRE(50, "Application Expire");
+	CBDT(1, "CBDT","/save_cbdt"), 
+	GSTIN(2, "Request for GSTIN","/check-profile-mapping"), 
+	FETCH_GSTIN(3, "Fetch All GSTIN Details","/fetch-application-data"),
+	GSTIN_OTP(4, "Request for GSTIN OTP",""), 
+	GSTIN_VALIDATE_OTP(5, "Gst Validate OTP",""),
+	GSTIN_MISSING_MONTH_DATA(6, "Update gst Missing Month Data",""), 
+	ALL_GSTIN_VERIFIED(7,"All Gstin Verified",""),
+	PENNYDROP(8, "Bank verification",""),
+	BUERAU(9, "Buerau",""), 
+	LOAN_AND_OTHER_DETAILS(10, "Loan and other details",""), 
+	GET_BANK_OFFER(12, "Get bank offer",""),
+	SELECT_BANK_OFFER(13, "Select Bank offer",""), 
+	GET_BRANCH(14, "Get Branch",""), 
+	SELECT_BRANCH(15, "Select Branch",""),
+	COMPLETED(11, "Completed",""), 
+	CANCELLED(49, "Cancelled",""), 
+	APPLICATION_EXPIRE(50, "Application Expire","");
 
 	private Integer id;
 	private String value;
+	private String endpoint;
 
 	public static LhdShglApplicantStage fromId(Integer v) {
 		for (LhdShglApplicantStage c : LhdShglApplicantStage.values()) {

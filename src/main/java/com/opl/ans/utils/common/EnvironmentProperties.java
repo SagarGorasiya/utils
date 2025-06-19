@@ -14,7 +14,6 @@ public interface EnvironmentProperties {
 	String DMS_SECRET_KEY = "DMS_SECRET_KEY";
 	String ITR_MSME_KEY = "ITR_MSME_KEY";
 	String IS_DB_PASSWORD_ENCRYPTED = "IS_DB_PASSWORD_ENCRYPTED";
-	
 
 	static String getValue(String key) {
 		return getValue(key, false);

@@ -177,7 +177,8 @@ public class UrlsAns {
 		BANKS_CBS_API(71, "banks_cbs_api"),
 		GST_AGRI(72, "gst_agri"),
 		GST_RETAIL(73, "gst_retail"),
-		ITR_LIVELIHOOD(74, "itr_livelihood");
+		ITR_LIVELIHOOD(74, "itr_livelihood"),
+		GST_LIVELIHOOD(75, "gst_livelihood");
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 

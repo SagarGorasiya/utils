@@ -5,7 +5,8 @@ public enum CbsLoginTypeMaster {
 	MOBILE(1l, "Mobile"),
 	PAN(2l, "Pan"),
 	CIF_NUMBER(3l, "CifNumber"),
-	ACCOUNT_NUMBER(4l, "AccountNumber");
+	LOAN_ACCOUNT_NUMBER(4l, "LoanAccountNumber"),
+	SAVING_ACCOUNT_NUMBER(5l, "SavingAccountNumber");
 	
 
 	private Long id;
