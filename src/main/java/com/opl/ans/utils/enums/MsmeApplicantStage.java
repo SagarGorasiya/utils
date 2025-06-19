@@ -23,7 +23,10 @@ public enum MsmeApplicantStage {
 	MUDRA_BUSINESS_LOAN_DETAILS(18, "Business Loan Details"),
 	CANCELLED(49, "Cancelled"),
 	APPLICATION_EXPIRE(50, "Application Expire"),
-	KEY_FACT_STATEMENT(19, "Key Fact Statement");
+	KEY_FACT_STATEMENT(19, "Key Fact Statement"),
+	GET_DIGITAL_APPROVAL(9, "Get Digital Approval"),
+	PROVISIONAL_KFS(14, "Provisional KFS"),
+	DIGITAL_APPROVAL(15, "Digital Approval");
 
 	private Integer id;
 	private String value;
