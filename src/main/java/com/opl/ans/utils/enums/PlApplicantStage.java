@@ -13,18 +13,18 @@ public enum PlApplicantStage {
 	CANCELLED(49, "Cancelled"),
 	APPLICATION_EXPIRED(50, "Application Expired"),
 
-    BRANCH_SELECTION(12, "Branch Selection"),
-    NABARD_REQUIRED_DOCUMENT(1, "Required Documents"),
-    IDENTITY_VERIFICATION(2, "Identity Verification"),
-    BANK_STATEMENT(5, "Bank Statement"),
-    MUDRA_BUSINESS_DETAILS(16, "Business Details"),
-    MUDRA_BUSINESS_LOAN_DETAILS(18, "Business Loan Details"),
-    CREDIT_DETAILS(8, "Credit Details"),
-    APPLICANT_DETAILS(10, "Applicant Details"),
-    MATCHES(11, "Matches"),
-    GET_DIGITAL_APPROVAL(25, "Get Digital Approval"),
-    PROVISIONAL_KFS(26, "Provisional KFS"),
-    DIGITAL_APPROVAL(27, "Digital Approval");
+	BRANCH_SELECTION(101, "Branch Selection"),
+	REQUIRED_DOCUMENTS(102, "Required Documents"),
+	IDENTITY_VERIFICATION(103, "Identity Verification"),
+	BANK_STATEMENT(104, "Bank Statement"),
+	PERSONAL_DETAILS(105, "Personal Details"),
+	LOAN_DETAILS(106, "Loan Details"),
+	CREDIT_DETAILS(107, "Credit Details"),
+	APPLICANT_DETAILS(108, "Applicant Details"),
+	MATCHES(109, "Matches"),
+	GET_DIGITAL_APPROVAL(110, "Get Digital Approval"),
+	PROVISIONAL_KFS(111, "Provisional KFS"),
+	DIGITAL_APPROVAL(112, "Digital Approval");
 
 	private Integer id;
 	private String value;
