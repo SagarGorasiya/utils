@@ -38,8 +38,7 @@ public enum SchemeMaster {
 	PERSONAL_LOAN(21L, 13L, "Select Plus loan", "SPL", 3),
 	PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5),
 	NABARD_BUSINESS_LOAN(23L, 4L, "Business Loan", "BL", 1),
-	NABARD_PERSONAL_LOAN(24L, 13L, "Personal Loan", "PL", 3),
-	NABARD_KISAN_CREDIT_CARD(16L, 9L, "Agri Loan – Crop Loan", "ALCL", 1);
+	NABARD_PERSONAL_LOAN(24L, 13L, "Personal Loan", "PL", 3);
 
 	private final Long id;
 	private final Long loanMasterId;
