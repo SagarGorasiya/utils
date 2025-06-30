@@ -10,7 +10,6 @@ import com.opl.ans.utils.common.OPLUtils;
 
 /**
  * @author OPL
- *
  */
 @Getter
 @AllArgsConstructor
@@ -41,61 +40,62 @@ public enum SchemeMaster {
     AUTO_LOAN(24L, 14L, "Auto Loan", "AL", 16),
     GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17);
 
-	private final Long id;
-	private final Long loanMasterId;
-	private final String name;
-	private final String shortName;
-	private final Integer bussinessTypeId;
+    private final Long id;
+    private final Long loanMasterId;
+    private final String name;
+    private final String shortName;
+    private final Integer bussinessTypeId;
 
     public static SchemeMaster getById(Long v) {
 
-		for (SchemeMaster c : SchemeMaster.values()) {
-			if (c.id.equals(v)) {
-				return c;
-			}
-		}
-		
-		throw new IllegalArgumentException(v != null ? v.toString() : null);
-	}
-	public static SchemeMaster getByCode(String v) {
-		for (SchemeMaster c : SchemeMaster.values()) {
-			if (c.shortName.equals(v)) {
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v != null ? v.toString() : null);
-	}
+        for (SchemeMaster c : SchemeMaster.values()) {
+            if (c.id.equals(v)) {
+                return c;
+            }
+        }
 
-	public static SchemeMaster[] getAll() {
-		return SchemeMaster.values();
-	}
+        throw new IllegalArgumentException(v != null ? v.toString() : null);
+    }
 
-	public static List<SchemeMaster> getAllByLoanId(Long loanTypeId) {
-		List<SchemeMaster> list = new ArrayList<>();
-		for (SchemeMaster c : SchemeMaster.values()) {
-			if (c.loanMasterId.equals(loanTypeId)) {
-				list.add(c);
-			}
-		}
-		return list;
-	}
+    public static SchemeMaster getByCode(String v) {
+        for (SchemeMaster c : SchemeMaster.values()) {
+            if (c.shortName.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v != null ? v.toString() : null);
+    }
 
-	public static Long getLoanIdFromScheme(Long schemeId) {
-		for (SchemeMaster c : SchemeMaster.values()) {
-			if (c.id.equals(schemeId)) {
-				return c.getLoanMasterId();
-			}
-		}
-		return null;
-	}
-	
-	public static SchemeMaster getByLoanMasterId(Long v) {
-		for (SchemeMaster c : SchemeMaster.values()) {
-			if (c.loanMasterId.equals(v)) {
-				return c;
-			}
-		}
-		throw new IllegalArgumentException(v != null ? v.toString() : null);
-	}
+    public static SchemeMaster[] getAll() {
+        return SchemeMaster.values();
+    }
+
+    public static List<SchemeMaster> getAllByLoanId(Long loanTypeId) {
+        List<SchemeMaster> list = new ArrayList<>();
+        for (SchemeMaster c : SchemeMaster.values()) {
+            if (c.loanMasterId.equals(loanTypeId)) {
+                list.add(c);
+            }
+        }
+        return list;
+    }
+
+    public static Long getLoanIdFromScheme(Long schemeId) {
+        for (SchemeMaster c : SchemeMaster.values()) {
+            if (c.id.equals(schemeId)) {
+                return c.getLoanMasterId();
+            }
+        }
+        return null;
+    }
+
+    public static SchemeMaster getByLoanMasterId(Long v) {
+        for (SchemeMaster c : SchemeMaster.values()) {
+            if (c.loanMasterId.equals(v)) {
+                return c;
+            }
+        }
+        throw new IllegalArgumentException(v != null ? v.toString() : null);
+    }
 
 }
