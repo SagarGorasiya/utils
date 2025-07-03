@@ -12,8 +12,20 @@ public enum PlusPersonalApplicantStage {
 //    DISBURSEMENT(8, "Disbursement"),
     COMPLETED(8, "Completed"),
     CANCELLED(49, "Cancelled"),
-    APPLICATION_EXPIRE(50, "Application Expire")
-    ;
+    APPLICATION_EXPIRE(50, "Application Expire"),
+
+    BRANCH_SELECTION(101, "Branch Selection"),
+    MCQ(102, "Required Documents"),
+    IDENTITY_VERIFICATION(103, "Identity Verification"),
+    BANK_STATEMENT(104, "Bank Statement"),
+    PERSONAL_DETAILS(105, "Personal Details"),
+    LOAN_DETAILS(106, "Loan Details"),
+    CREDIT_DETAILS(107, "Credit Details"),
+    APPLICANT_DETAILS(108, "Applicant Details"),
+    MATCHES(109, "Matches"),
+    GET_DIGITAL_APPROVAL(110, "Get Digital Approval"),
+    PROVISIONAL_KFS(111, "Provisional KFS"),
+    DIGITAL_APPROVAL(112, "Digital Approval");
 
     private Integer id;
     private String value;
