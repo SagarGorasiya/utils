@@ -1,2 +1,2 @@
 @Library('MySharedLibrary') _
-jenkinsfile_ANS_OnlyBuild_IB()
+jenkinsfile_ANS_OnlyBuild()
