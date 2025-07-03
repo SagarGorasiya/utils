@@ -19,7 +19,7 @@ public enum LhdShglApplicantStage {
     PENNYDROP(8, "Bank verification","verifyBankAccount","/accountValidation/accountVerification"),
     BUERAU(9, "Buerau","verifyBureauDetails","/shgel/personalDetails/saveOrUpdate"),
     LOAN_AND_OTHER_DETAILS(10, "Loan and other details","updateLoanDetails","/shgel/submitLoanDetailsForBRE"),
-    GET_BANK_OFFER(12, "Get bank offer","getBankOffer",""),
+    GET_BANK_OFFER(12, "Get bank offer","getBankOffer","/shgel/matches/calculateMatches"),
     SELECT_BANK_OFFER(13, "Select Bank offer","selectBankOffer",""),
     GET_BRANCH(14, "Get Branch","getBranches","/user/get/branchListBasedOnCityOrStateOrOrgId"),
     SELECT_BRANCH(15, "Select Branch","branchSelection",""),
