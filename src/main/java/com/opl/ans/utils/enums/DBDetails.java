@@ -63,6 +63,7 @@ public interface DBDetails {
         String VOTER_DETAILS = "voter_details";
         String WORK_FLOW = "workflow";
         String DATA_PURGE = "data_purge";
+        String EARTH_CONFIG = "earth_config";
     }
 
     interface DBShortName {
@@ -128,5 +129,6 @@ public interface DBDetails {
         String VOTER_DETAILS = "VOTER_DETAIL_";
         String WORK_FLOW = "WORK_FLOW_";
         String DATA_PURGE = "DATA_PURGE_";
+        String EARTH_CONFIG = "EARTH_CONFIG_";
     }
 }
