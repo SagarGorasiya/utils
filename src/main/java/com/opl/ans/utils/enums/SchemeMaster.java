@@ -37,6 +37,7 @@ public enum SchemeMaster {
 	PERSONAL_LOAN(21L, 13L, "Select Plus loan", "SPL", 3),
 	PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5),
 	BUSINESS_LOAN(23L, 4L, "Business Loan", "BL", 1), AUTO_LOAN(24L, 14L, "Auto Loan", "AL", 16),
+	NRLM_SHG_ENTERPRISE_LOAN(23L, 5L, "	NRLM SHG Enterprise Loan", "SHGL", 12),
 	GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17);
 
 	private final Long id;
