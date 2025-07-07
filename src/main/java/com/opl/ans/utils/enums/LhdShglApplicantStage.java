@@ -15,7 +15,7 @@ public enum LhdShglApplicantStage {
     GSTIN_OTP(4, "Request for GSTIN OTP","getGstOtp","/requestOTP"),
     GSTIN_VALIDATE_OTP(5, "Gst Validate OTP","validateOtp","/getOTPForAuthToken"),
     GSTIN_MISSING_MONTH_DATA(6, "Update gst Missing Month Data","updateMissingMonthDetails","/saveDataForProjectedSalesGrowthData"),
-    ALL_GSTIN_VERIFIED(7,"All Gstin Verified","checkAllGstInVerificationStatus",""),
+    ALL_GSTIN_VERIFIED(7,"All Gstin Verified","checkAllGstInVerificationStatus","/proceed-gst"),
     PENNYDROP(8, "Bank verification","verifyBankAccount","/accountValidation/accountVerification"),
     BUERAU(9, "Buerau","verifyBureauDetails","/shgel/personalDetails/saveOrUpdate"),
     LOAN_AND_OTHER_DETAILS(10, "Loan and other details","updateLoanDetails","/shgel/submitLoanDetailsForBRE"),
