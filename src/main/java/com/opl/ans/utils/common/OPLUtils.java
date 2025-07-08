@@ -482,6 +482,13 @@ public class OPLUtils {
         }
         return null;
     }
+
+    public static String getSchemeData(String name, boolean isShortName, String defaultValue) {
+        String schemeData = getSchemeData(name, isShortName);
+        if (schemeData == null)
+            schemeData = defaultValue;
+        return schemeData;
+    }
 	
 	public static String getSchemeData(String name, boolean isShortName) {
 		Object schemeName;
@@ -495,6 +502,7 @@ public class OPLUtils {
 		}
 		return null;
 	}
+
 	public static boolean isNullOrEmpty(Object obj){
 		if(obj == null)
 			return true;
