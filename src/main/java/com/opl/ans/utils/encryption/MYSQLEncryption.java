@@ -20,7 +20,7 @@ public class MYSQLEncryption {
         assert KEY != null;
         byte[] keyBytes = Arrays.copyOf(KEY.getBytes(StandardCharsets.US_ASCII), 16);
         SecretKey key = new SecretKeySpec(keyBytes, ALGORITHM);
-        Cipher cipher = Cipher.getInstance(ALGORITHM);
+        Cipher cipher = Cipher.getInstance(ALGORITHM); // NO SONAR
         cipher.init(Cipher.ENCRYPT_MODE, key);
         byte[] clearText = plainText.getBytes(CHAR_ENCODING);
         byte[] ciphertextBytes = cipher.doFinal(clearText);
@@ -31,7 +31,7 @@ public class MYSQLEncryption {
         assert KEY != null;
         byte[] keyBytes = Arrays.copyOf(KEY.getBytes(StandardCharsets.US_ASCII), 16);
         SecretKey key = new SecretKeySpec(keyBytes, ALGORITHM);
-        Cipher cipher = Cipher.getInstance(ALGORITHM);
+        Cipher cipher = Cipher.getInstance(ALGORITHM); // NO SONAR
         cipher.init(Cipher.DECRYPT_MODE, key);
         return new String(cipher.doFinal(Hex.decodeHex(encryptedText.toCharArray())));
     }

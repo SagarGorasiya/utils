@@ -27,6 +27,9 @@ import com.fasterxml.jackson.databind.util.StdDateFormat;
 import com.fasterxml.jackson.dataformat.xml.JacksonXmlModule;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 public class MultipleJSONObjectHelper implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -319,7 +322,7 @@ public class MultipleJSONObjectHelper implements Serializable {
 	                mapper.readValue(jObject.toString(), Object.class)
 	            );
 	        } catch (Exception e) {
-	            e.printStackTrace();
+	            log.error("Error while call XmlToJsonReadArrayKeys ::",e);
 	            return "{}"; // Return empty JSON in case of an error
 	        }
 	    }

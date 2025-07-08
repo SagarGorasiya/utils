@@ -15,6 +15,9 @@ import javax.xml.transform.stream.StreamSource;
 
 import com.opl.ans.utils.pdf.IPdfGenerator;
 import com.opl.ans.utils.pdf.PdfRequest;
+
+import lombok.extern.slf4j.Slf4j;
+
 import org.apache.avalon.framework.configuration.Configuration;
 import org.apache.avalon.framework.configuration.DefaultConfigurationBuilder;
 import org.apache.commons.lang.StringUtils;
@@ -31,6 +34,7 @@ import org.apache.velocity.app.VelocityEngine;
 import org.apache.velocity.runtime.RuntimeConstants;
 import org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader;
 import org.apache.xmlgraphics.image.loader.ImageManager;
+import javax.xml.XMLConstants;
 
 
 
@@ -38,7 +42,7 @@ import org.apache.xmlgraphics.image.loader.ImageManager;
 /**
  * @author Khyati Desai
  */
-
+@Slf4j
 public class DefaultPdfGenerator implements IPdfGenerator {
 
 	private VelocityEngine vengine;
@@ -74,6 +78,12 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 
 		//Setup JAXP using identity transformer
 		TransformerFactory factory = TransformerFactory.newInstance();
+		try {
+		factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+		factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+		}catch(Exception e) {
+			log.error("Error :: ",e);
+		}
 		Transformer transformer = factory.newTransformer(); // identity transformer
 		//Setup input and output for XSLT transformation
 		//Setup input stream
@@ -99,6 +109,13 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 
 		//Setup JAXP using identity transformer
 		TransformerFactory factory = TransformerFactory.newInstance();
+		try {
+			factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+			factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
+		} catch (Exception e) {
+		   log.error("Error ::",e);
+		}
+		
 		Transformer transformer = factory.newTransformer(); // identity transformer
 		//Setup input and output for XSLT transformation
 		//Setup input stream
