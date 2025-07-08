@@ -175,7 +175,8 @@ public class UrlsAns {
 		COMMON_REPORT(69, "common_reports"),
 		VENDOR_REPORTS(70, "vendor_reports"),
 		BANKS_CBS_API(71, "banks_cbs_api"),
-		GST_AGRI(72, "gst_agri");
+		GST_AGRI(72, "gst_agri"),
+		WORKFLOW_ENGINE(73, "workflow_engine");
 		// PAYMENT_GATEWAY(13,
 		// "payment_gateway"),
 
@@ -248,7 +249,8 @@ public class UrlsAns {
 		DOMAIN_URL_PROPOSAL_SOLAR(91,"domainUrlProposalSolar"),
 		DOMAIN_URL_ITR_SOLAR(92,"domainUrlItrSolar"),
 		DOMAIN_URL_ANALYZER_SOLAR(93, "domainUrlanalyzerSolar"),
-		DOMAIN_BANKS_CBS_API(94, "domainUrlBankCBSApi");
+		DOMAIN_BANKS_CBS_API(94, "domainUrlBankCBSApi"),
+		DOMAIN_WORKFLOW_ENGINE(95, "domainUrlWorkflowEngine");
 		
 
 		DomainUrlType(int id, String portUrl) {
