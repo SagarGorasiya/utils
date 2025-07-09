@@ -2,14 +2,19 @@ package com.opl.ans.utils.enums;
 
 public enum LoanType {
 
-    HOME_LOAN(3, "Home Loan", "Home Loan", "Home Loan", "गृह ऋण"), EDUCATION_LOAN(8, "Education Loan", "Education Loan", "Education Loan", "शिक्षा ऋण"), WORKING_CAPITAL(1, "Working Capital", "Working Capital", "", ""),
-    TERM_LOAN(2, "Term Loan", "Term Loan", "", ""), BUSINESS_ACTIVITY(4, "Business Activity", "Business Activity", "Business Activity Loan", "व्यावसायिक गतिविधि ऋण"),
-    AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure", "Agri Infrastructure Loan", "कृषि अवसंरचना ऋण"), LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans", "Livelihood Loan", "आजीविका ऋण"),
+    HOME_LOAN(3, "Home Loan", "Home Loan", "Home Loan", "गृह ऋण"),
+    EDUCATION_LOAN(8, "Education Loan", "Education Loan", "Education Loan", "शिक्षा ऋण"),
+    WORKING_CAPITAL(1, "Working Capital", "Working Capital", "", ""),
+    TERM_LOAN(2, "Term Loan", "Term Loan", "", ""), 
+    BUSINESS_ACTIVITY(4, "Business Activity", "Business Activity", "Business Activity Loan", "व्यावसायिक गतिविधि ऋण"),
+    AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure", "Agri Infrastructure Loan", "कृषि अवसंरचना ऋण"),
+    LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans", "Livelihood Loan", "आजीविका ऋण"),
     AGRI_LOAN_KISAL_CREDIT_CARD(9, "Agri Loan- Kisan Credit Card", "Agri Loan- Kisan Credit Card", "Agri Loan- Kisan Credit Card", "कृषि अवसंरचना ऋण"),
     RENEWABLE_ENERGY(10, "Renewable Energy", "Renewable Energy", "Renewable Energy", "Renewable Energy"),
     AGRI_LOAN_E_NWR(11, "e-NWR Loan", "e-NWR Loan", "e-NWR Loan", "e-NWR Loan"),
     IB_MSME_DIGI_LOAN(12, "IB MSME Loan", "IB MSME Loan", "IB MSME Digital Loan", "IB MSME Digital Loan"),
-    PERSONAL_LOAN(13, "Personal Loan", "Personal Loan", "Personal Loan", "Personal Loan");
+    PERSONAL_LOAN(13, "Personal Loan", "Personal Loan", "Personal Loan", "Personal Loan"),
+    SKILL_LOAN(18, "Skill Loan", "Skill Loan", "Skill Loan", "कौशल ऋण");
 
     private final Integer id;
     private final String value;
