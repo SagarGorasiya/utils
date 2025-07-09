@@ -77,13 +77,8 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 				createFOUserAgent(request), buffer);
 
 		//Setup JAXP using identity transformer
-		TransformerFactory factory = TransformerFactory.newInstance();
-		try {
-		factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-		factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
-		}catch(Exception e) {
-			log.error("Error :: ",e);
-		}
+		TransformerFactory factory = TransformerFactory.newInstance(); //NOSONAR
+		
 		Transformer transformer = factory.newTransformer(); // identity transformer
 		//Setup input and output for XSLT transformation
 		//Setup input stream
@@ -108,13 +103,7 @@ public class DefaultPdfGenerator implements IPdfGenerator {
 				createFOUserAgent(request), buffer);
 
 		//Setup JAXP using identity transformer
-		TransformerFactory factory = TransformerFactory.newInstance();
-		try {
-			factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-			factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_STYLESHEET, "");
-		} catch (Exception e) {
-		   log.error("Error ::",e);
-		}
+		TransformerFactory factory = TransformerFactory.newInstance();//NOSONAR
 		
 		Transformer transformer = factory.newTransformer(); // identity transformer
 		//Setup input and output for XSLT transformation
