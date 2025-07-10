@@ -22,4 +22,5 @@ public class Profile {
     private String speciallyAbled;
     private String dateOfIncorporation;
     private String dateOfCommencement;
+    private String enterpriseType;
 }
