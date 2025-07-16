@@ -24,6 +24,8 @@ public class ResponseData {
 	private Long sessionId;
 	@JsonProperty(value = "result")
 	private Result result;
+	@JsonProperty(value = "data")
+	private Result data;
 	
 	@JsonProperty("STATUS")
 	public List<CGTMSEStatus> CGTMSEStatus;

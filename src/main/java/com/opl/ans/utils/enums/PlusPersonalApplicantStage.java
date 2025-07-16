@@ -17,6 +17,7 @@ public enum PlusPersonalApplicantStage {
     BRANCH_SELECTION(101, "Branch Selection"),
     MCQ(102, "Required Documents"),
     IDENTITY_VERIFICATION(103, "Identity Verification"),
+    INCOME_TAX_RETURN(113, "ITR"),
     BANK_STATEMENT(104, "Bank Statement"),
     PERSONAL_DETAILS(105, "Personal Details"),
     LOAN_DETAILS(106, "Loan Details"),
