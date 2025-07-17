@@ -21,7 +21,7 @@ public enum LhdShglApplicantStage {
     LOAN_AND_OTHER_DETAILS(10, "Loan and other details","updateLoanDetails","/shgel/submitLoanDetailsForBRE"),
     GET_BANK_OFFER(12, "Get bank offer","getBankOffer","/shgel/matches/calculateMatches"),
     SELECT_BANK_OFFER(13, "Select Bank offer","selectBankOffer","/shgel/matches/matchList"),
-    GET_BRANCH(14, "Get Branch","getBranches","/user/get/branchListBasedOnCityOrStateOrOrgId"),
+    GET_BRANCH(14, "Get Branch","getBranches","/get/branchListBasedOnCityOrStateOrOrgId"),
     SELECT_BRANCH(15, "Select Branch","branchSelection",""),
     COMPLETED(11, "Completed","",""),
     CANCELLED(49, "Cancelled","",""),
