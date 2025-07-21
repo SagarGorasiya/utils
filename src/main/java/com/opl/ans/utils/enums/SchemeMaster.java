@@ -38,6 +38,8 @@ public enum SchemeMaster {
     PRADHAN_MANTRI_AWAS_YOJANA_URBAN(22L, 3L, "Pradhan Mantri Awas Yojana - Urban", "PMAY-U", 5),
     BUSINESS_LOAN(23L, 4L, "Business Loan", "BL", 1),
     AUTO_LOAN(24L, 14L, "Auto Loan", "AL", 16),
+    NRLM_SHG_ENTERPRISE_LOAN(25L, 5L, "	NRLM SHG Enterprise Loan", "SHGEL", 12),
+    CREDIT_GUARANTEE_FUND_SCHEME_FOR_SKILL_DEVELOPMENT(27L, 18L, "Credit Guarantee Fund Scheme for Skill Development", "CGFSSD", 18),
     GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17);
 
     private final Long id;
