@@ -84,7 +84,7 @@ public class UrlsAns {
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
 //				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
-						.append(domainUrl);
+						.append("localhost");
 				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
 			} else {
 				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
