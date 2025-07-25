@@ -82,9 +82,9 @@ public class UrlsAns {
 //			System.err.println(domainUrl);
 
 			if ("localhost".equalsIgnoreCase(domainUrl)) {
-				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
+//				String serverIp = InetAddress.getLocalHost().getHostAddress().trim();
 				StringBuilder strUrl = new StringBuilder().append(bundle.getString(UrlType.HTTP.getPortUrl()))
-						.append(serverIp);
+						.append(domainUrl);
 				return strUrl.append(bundle.getString(urlType.getPortUrl())).toString();
 			} else {
 				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
