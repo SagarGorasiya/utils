@@ -18,7 +18,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Access-Control-Allow-Methods", "GET,POST"); // new
 		FILTER_MAP.put("Access-Control-Max-Age", "1800");
 		FILTER_MAP.put("Access-Control-Allow-Headers",
-				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt,rrn");
+				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt,rrn,Campaign-Source");
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
 		FILTER_MAP.put("x-xss-protection", "1;mode=block");
 		// Changes for PSB VAPT Changes
