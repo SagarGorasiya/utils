@@ -96,7 +96,7 @@ public class UrlsAns {
 				}
 				return domainUrl.concat(removePort(bundle.getString(urlType.getPortUrl())).toString());
 			}
-		} catch (UnknownHostException e) {
+		} catch (Exception e) {
 //			e.printStackTrace();
 		}
 		return null;
