@@ -25,7 +25,8 @@ public enum LhdShglApplicantStage {
     SELECT_BRANCH(15, "Select Branch","branchSelection",""),
     COMPLETED(11, "Completed","",""),
     CANCELLED(49, "Cancelled","",""),
-    APPLICATION_EXPIRE(50, "Application Expire","","");
+    APPLICATION_EXPIRE(50, "Application Expire","",""),
+    UDHYAM(16, "UDHYAM verification", "verifyUdhyamDetails", "/get-details");
 
 	private Integer id;
 	private String value;
