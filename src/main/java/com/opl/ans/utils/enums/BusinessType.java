@@ -15,7 +15,8 @@ public enum BusinessType {
 	AGRI_LOAN(11L, "Agri Loan", "al", 11, 3L),
 	LIVELIHOOD_LOAN(12L, "Livelihood Loan", "ll", 12, 2L),
 	AGRI_LOAN_KISAN_CREDIT_CARD(14L,"Agri Loan- Kisan Credit Card","al",14,3L),
-	RENEWABLE_ENERGY(15L,"Renewable Energy","sl",15, 2L);
+	RENEWABLE_ENERGY(15L,"Renewable Energy","sl",15, 2L),
+	SKILL_LOAN(18L,"Skill Loan","CGFSSD",18, 18L);
 	
 
 	private final Long id;

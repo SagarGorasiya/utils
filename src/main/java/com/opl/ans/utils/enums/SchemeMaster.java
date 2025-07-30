@@ -39,7 +39,8 @@ public enum SchemeMaster {
     BUSINESS_LOAN(23L, 4L, "Business Loan", "BL", 1, "BL"),
     AUTO_LOAN(24L, 14L, "Auto Loan", "AL", 16, "AL"),
 	NRLM_SHG_ENTERPRISE_LOAN(25L, 5L, "	NRLM SHG Enterprise Loan", "SHGL", 12, "SHGL"),
-    GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17, "GL");
+    GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17, "GL"),
+    CREDIT_GUARANTEE_FUND_SCHEME_FOR_SKILL_DEVELOPMENT(27L, 18L, "Credit Guarantee Fund Scheme for Skill Development", "CGFSSD", 18, "CGFSSD");
 
     private final Long id;
     private final Long loanMasterId;
@@ -48,13 +49,13 @@ public enum SchemeMaster {
     private final Integer bussinessTypeId;
     private final String code;
 
-    public static SchemeMaster getById(Long v) {
+	public static SchemeMaster getById(Long v) {
 
-        for (SchemeMaster c : SchemeMaster.values()) {
-            if (c.id.equals(v)) {
-                return c;
-            }
-        }
+		for (SchemeMaster c : SchemeMaster.values()) {
+			if (c.id.equals(v)) {
+				return c;
+			}
+		}
 
 		throw new IllegalArgumentException(v != null ? v.toString() : null);
 	}
