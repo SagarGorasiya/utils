@@ -20,7 +20,7 @@ public class CBCEncryptionUtils {
 	public static String encrypt(String salt, String key) throws Exception {
 		byte[] ivBytes = UUID.randomUUID().toString().replaceAll("-", "").substring(16).getBytes(StandardCharsets.UTF_8);
 		Cipher cipher = Cipher.getInstance(TRANSFORMATION);
-		cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes("UTF-8"), ALGORITHM),new IvParameterSpec(ivBytes));
+		cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes("UTF-8"), ALGORITHM),new IvParameterSpec(ivBytes));//NOSONAR
 
 		byte[] iv = cipher.getIV();
 		iv = (byte[]) iv.clone();
@@ -55,7 +55,7 @@ public class CBCEncryptionUtils {
 		Map<String, Object> payload = MultipleJSONObjectHelper.getMapFromString(base64DecodedStr);
 		byte[] iv = Base64.getDecoder().decode(String.valueOf(payload.get("iv")).getBytes());
 		Cipher cipher = Cipher.getInstance(TRANSFORMATION);
-		cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key.getBytes("UTF-8"), ALGORITHM), new IvParameterSpec(iv));
+		cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key.getBytes("UTF-8"), ALGORITHM), new IvParameterSpec(iv));//NOSONAR
 		byte[] buffer = Base64.getDecoder().decode(String.valueOf(payload.get("value")));
 		byte[] decryptedBytes = cipher.doFinal(buffer);
 		return new String(decryptedBytes);

@@ -32,7 +32,11 @@ public enum AgriApplicantStage {
 	FARMER_CONSENT(22, "Farmer Consent"),
 	// ADDED FOR EKUN NEW CHANGES --WDRA-133
 	MUDRA_GSTIN_LIST_DETAILS(23, "Mudra GSTIN List Details"),
-	MUDRA_GST_DETAILS(24, "Mudra GST Details"),;
+	MUDRA_GST_DETAILS(24, "Mudra GST Details"),
+
+	GET_DIGITAL_APPROVAL(25, "Get Digital Approval"),
+	PROVISIONAL_KFS(26, "Provisional KFS"),
+	DIGITAL_APPROVAL(27, "Digital Approval");
 
 
 	private final Integer id;

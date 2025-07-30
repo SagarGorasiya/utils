@@ -32,6 +32,13 @@ import com.opl.ans.utils.enums.ConstitutionEnum;
 import com.opl.ans.utils.enums.SwmsConstitution;
 
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.util.ObjectUtils;
+
+import com.opl.ans.utils.enums.ConstitutionEnum;
+import com.opl.ans.utils.enums.SwmsConstitution;
+
 public class OPLUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(OPLUtils.class);
@@ -636,7 +643,7 @@ public class OPLUtils {
                 }
 
             } catch (IllegalAccessException e) {
-                e.printStackTrace();
+            	logger.error("Error while call isObjectFieldsNullOrEmpty ::",e);
             }
         }
 
@@ -681,7 +688,7 @@ public class OPLUtils {
 				return text;
 			} catch (Exception e) {
 				logger.info("Exception while casting convertBlobToString {}",e);
-				e.printStackTrace();
+				
 			}
 			return null;
 		}
