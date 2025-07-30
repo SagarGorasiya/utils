@@ -41,6 +41,15 @@ public enum LhdShglApplicantStage {
 		}
 		throw new IllegalArgumentException(v != null ? v.toString() : null);
 	}
+	
+	public static LhdShglApplicantStage fromApiName(String v) {
+		for (LhdShglApplicantStage c : LhdShglApplicantStage.values()) {
+			if (c.apiName.equalsIgnoreCase(v)) {
+				return c;
+			}
+		}
+		throw new IllegalArgumentException(v != null ? v.toString() : null);
+	}
 
 	public static LhdShglApplicantStage[] getAll() {
 		return LhdShglApplicantStage.values();
