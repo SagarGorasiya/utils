@@ -2,11 +2,14 @@ package com.opl.ans.utils.common;
 
 import java.util.Base64;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
 public interface EnvironmentProperties {
 
+	Logger logger = LoggerFactory.getLogger(EnvironmentProperties.class);
 	String DATABASE_ENCRYPTION_KEY = "EU_KEY"; // THIS KEY IS USE FOR COMMON NOTIFICATION CODE. DO NOT CHANGE.
 	String DATABASE_ENCRYPTION_KEY_ORACLE = "EU_KEY_ORACLE"; // THIS KEY IS USE FOR COMMON NOTIFICATION CODE. DO NOT CHANGE.
 	String SERVER_IPS_FOR_AUTHENTICATION = "SERVER_IPS_FOR_AUTHENTICATION";
@@ -32,7 +35,7 @@ public interface EnvironmentProperties {
 				return null;
 			return new String(Base64.getDecoder().decode(value));
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Exception while call getValue :::",e);
 			return null;
 		}
 	}

@@ -12,6 +12,8 @@ import java.util.ResourceBundle;
 import com.opl.ans.utils.common.OPLUtils;
 import com.opl.ans.utils.encryption.MYSQLEncryption;
 
+import lombok.extern.slf4j.Slf4j;
+@Slf4j
 public class UrlsAns {
 
 	private static final String DOMAIN_URL = "ANS_DOMAIN_URL";
@@ -41,7 +43,8 @@ public class UrlsAns {
 		try {
 			return MYSQLEncryption.decrypt(System.getenv(key));
 		} catch (Exception e) {
-			return null;
+			 log.error("Decryption failed ", e);
+			 return null;
 		}
 	}
 
@@ -90,7 +93,10 @@ public class UrlsAns {
 				if (!OPLUtils.isListNullOrEmpty(DOMAIN_URLS)) {
 					for (String s : DOMAIN_URLS) {
 						if (!OPLUtils.isObjectNullOrEmpty(ANS_API_GATEWAY) && !OPLUtils.isObjectNullOrEmpty(getEnvName()) && s.equalsIgnoreCase(getEnvName())) {
-							return domainUrl.concat(decryptKey(ANS_API_GATEWAY).concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+							String decryptKey = decryptKey(ANS_API_GATEWAY);
+							if(decryptKey != null) {
+								return domainUrl.concat(decryptKey.concat(removePort(bundle.getString(urlType.getPortUrl())).toString()));
+							}
 						}
 					}
 				}
@@ -98,6 +104,7 @@ public class UrlsAns {
 			}
 		} catch (UnknownHostException e) {
 //			e.printStackTrace();
+			log.error("Error ::",e);
 		}
 		return null;
 	}

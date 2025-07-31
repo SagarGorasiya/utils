@@ -9,21 +9,21 @@ import jakarta.servlet.http.HttpServletResponse;
 
 public class CorsFilterUtils {
 
-	public static final Map<String, String> FILTER_MAP = new HashMap<>();
-	private static final List<String> METHODS = Arrays.asList("OPTIONS", "TRACE");
-	private static final List<String> METHODS1 = Arrays.asList("GET", "POST");
+    public static final Map<String, String> FILTER_MAP = new HashMap<>();
+    private static final List<String> METHODS = Arrays.asList("OPTIONS", "TRACE");
+    private static final List<String> METHODS1 = Arrays.asList("GET", "POST");
 
 	static {
 		FILTER_MAP.put("Access-Control-Allow-Origin", UrlsAns.getAnsWebDomainURL().replaceAll("https://", "")); // new
 		FILTER_MAP.put("Access-Control-Allow-Methods", "GET,POST"); // new
-		FILTER_MAP.put("Access-Control-Max-Age", "1800");
+		FILTER_MAP.put("Access-Control-Max-Age", "3600");
 		FILTER_MAP.put("Access-Control-Allow-Headers",
 				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt,rrn,Campaign-Source");
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
 		FILTER_MAP.put("x-xss-protection", "1;mode=block");
 		// Changes for PSB VAPT Changes
 		FILTER_MAP.put("Content-Security-Policy",
-				"frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com 'unsafe-inline' 'unsafe-eval';");
+				"frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://livechat-staging.autonom8.com https://connect.facebook.net https://tgscript.s3.amazonaws.com 'unsafe-inline' 'unsafe-eval';");
 		FILTER_MAP.put("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
 		FILTER_MAP.put("X-Content-Type-Options", "no sniff");
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");

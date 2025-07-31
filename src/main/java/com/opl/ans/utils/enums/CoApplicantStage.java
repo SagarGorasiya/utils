@@ -17,6 +17,7 @@ public enum CoApplicantStage {
 	PL_BRANCH_SELECTION(101, "Branch Selection"),
 	PL_REQUIRED_DOCUMENTS(102, "Required Documents"),
 	PL_IDENTITY_VERIFICATION(103, "Identity Verification"),
+	PL_INCOME_TAX_RETURN(113, "ITR"),
 	PL_BANK_STATEMENT(104, "Bank Statement"),
 	PL_PERSONAL_DETAILS(105, "Personal Details"),
 	PL_LOAN_DETAILS(106, "Loan Details"),
