@@ -30,7 +30,10 @@ public enum MsmeApplicantStage {
 
 	COMPLETED(13, "Completed", 19),
 	CANCELLED(49, "Cancelled", 20),
-	APPLICATION_EXPIRE(50, "Application Expire", 21);
+	APPLICATION_EXPIRE(50, "Application Expire", 21),
+	GET_DIGITAL_APPROVAL(25, "Get Digital Approval",22),
+	PROVISIONAL_KFS(26, "Provisional KFS",23),
+	DIGITAL_APPROVAL(27, "Digital Approval",24);
 
 	private final Integer id;
 	private final String value;

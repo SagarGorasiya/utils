@@ -20,7 +20,12 @@ public enum HomeApplicantStage {
 	MUDRA_GST_DETAILS(17, "Mudra GST Details"),
 	EMPLOYMENT_DETAILS(16, "Employment Details"),
 	CANCELLED(49, "Cancelled"),
-	APPLICATION_EXPIRE(50, "Application Expire");
+	APPLICATION_EXPIRE(50, "Application Expire"),
+
+	//for HL nabard
+	GET_DIGITAL_APPROVAL(25, "Get Digital Approval"),
+	PROVISIONAL_KFS(26, "Provisional KFS"),
+	DIGITAL_APPROVAL(27, "Digital Approval");
 
 	private Integer id;
 	private String value;
