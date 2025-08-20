@@ -36,7 +36,9 @@ public enum STPStages {
 	DISBRUSMENT_SUCCESS(32, "Disbrusment Success","DISBRUSMENT_SUCCESS","Disbrusment Success"),
 	BANK_SPECIFIC_ELIGIBILITY(33, "Bank Specific Eligibility","BANK_SPECIFIC_ELIGIBILITY","Bank Specific Eligibility"),
 	BANK_SPECIFIC_PARAMETERS_CALCULATION(34, "Bank Specific Parameters Calculation","BANK_SPECIFIC_PARAMETERS_CALCULATION","Bank Specific Parameters Calculation"),
-
+	FETCH_CUSTOMER_DETAILS(35, "Fetch Customer Details","FETCH_CUSTOMER_DETAILS","Fetch Customer Details"),
+	NESL_INITIATED(36, "Nesl Initiated","NESL_INITIATED","Nesl Initiated"),
+	NESL_RE_INITIATED(37, "Nesl Re Initiated","NESL_RE_INITIATED","Nesl Re Initiated"),
 	//BCG
 	DE_DUP_INITIATE(11, "Dedup Initiate","",""),
 	OPT_VERIFIED(12, "Otp Verified","",""),
