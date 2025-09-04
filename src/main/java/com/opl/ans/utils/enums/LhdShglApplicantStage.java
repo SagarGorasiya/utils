@@ -23,7 +23,7 @@ public enum LhdShglApplicantStage {
     SELECT_BANK_OFFER(13, "Select Bank offer","selectBankOffer","/shgel/matches/matchList"),
     GET_BRANCH(14, "Get Branch","getBranches","/get/branchListBasedOnCityOrStateOrOrgId"),
     SELECT_BRANCH(15, "Select Branch","branchSelection",""),
-    COMPLETED(11, "Completed","",""),
+    COMPLETED(11, "Completed","getDigitalApprovalLetter",""),
     CANCELLED(49, "Cancelled","",""),
     APPLICATION_EXPIRE(50, "Application Expire","",""),
     UDHYAM(16, "UDHYAM verification", "verifyUdhyam", "/get-details");

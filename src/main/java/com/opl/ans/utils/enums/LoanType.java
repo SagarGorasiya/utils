@@ -5,7 +5,7 @@ public enum LoanType {
     HOME_LOAN(3, "Home Loan", "Home Loan", "Home Loan", "गृह ऋण"),
     EDUCATION_LOAN(8, "Education Loan", "Education Loan", "Education Loan", "शिक्षा ऋण"),
     WORKING_CAPITAL(1, "Working Capital", "Working Capital", "", ""),
-    TERM_LOAN(2, "Term Loan", "Term Loan", "", ""), 
+    TERM_LOAN(2, "Term Loan", "Term Loan", "", ""),
     BUSINESS_ACTIVITY(4, "Business Activity", "Business Activity", "Business Activity Loan", "व्यावसायिक गतिविधि ऋण"),
     AGRICULTURE_INFRASTRUCTURE(6, "Agriculture Infrastructure", "Agriculture Infrastructure", "Agri Infrastructure Loan", "कृषि अवसंरचना ऋण"),
     LIVELIHOODS_LOAN(5, "Livelihoods Loans", "Livelihoods Loans", "Livelihood Loan", "आजीविका ऋण"),
