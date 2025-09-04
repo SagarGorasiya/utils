@@ -14,7 +14,8 @@ public enum LoanType {
     AGRI_LOAN_E_NWR(11, "e-NWR Loan", "e-NWR Loan", "e-NWR Loan", "e-NWR Loan"),
     IB_MSME_DIGI_LOAN(12, "IB MSME Loan", "IB MSME Loan", "IB MSME Digital Loan", "IB MSME Digital Loan"),
     PERSONAL_LOAN(13, "Personal Loan", "Personal Loan", "Personal Loan", "Personal Loan"),
-    SKILL_LOAN(18, "Skill Loan", "Skill Loan", "Skill Loan", "कौशल ऋण");
+    SKILL_LOAN(18, "Skill Loan", "Skill Loan", "Skill Loan", "कौशल ऋण"),
+    EXPORTER_CREDIT_LOAN(20, "Exporter's Credit Loan", "Exporter's Credit Loan", "Exporter's Credit Loan", "निर्यातक ऋण");
 
     private final Integer id;
     private final String value;
