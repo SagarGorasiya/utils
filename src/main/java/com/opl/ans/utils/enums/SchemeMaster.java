@@ -41,7 +41,9 @@ public enum SchemeMaster {
 	NRLM_SHG_ENTERPRISE_LOAN(25L, 5L, "	NRLM SHG Enterprise Loan", "SHGL", 12, "SHGL"),
     GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17, "GL"),
     CREDIT_GUARANTEE_FUND_SCHEME_FOR_SKILL_DEVELOPMENT(27L, 18L, "Credit Guarantee Fund Scheme for Skill Development", "CGFSSD", 18, "CGFSSD"),
-    EXPORTER_CREDIT_GUARANTEE(30L, 20L, "Exporter Credit Guarantee", "ECG", 20, "ECG");
+    EXPORTER_CREDIT_GUARANTEE(30L, 20L, "Exporter Credit Guarantee", "ECG", 20, "ECG"),
+    EXPORTER_CREDIT_GUARANTEE(29L, 4L, "Start Up India Scheme", "SIS", 1, "SIS");
+
 
     private final Long id;
     private final Long loanMasterId;
