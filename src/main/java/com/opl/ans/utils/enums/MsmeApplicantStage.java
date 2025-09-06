@@ -28,12 +28,12 @@ public enum MsmeApplicantStage {
 	PREVIEW_OFFER(19,"Preview Offer", 16),
 	KEY_FACT_STATEMENT(20, "Key Fact Statement", 17),
 
+    GUARANTOR_DETAILS(21,"Guarantor Details", 23),
+    START_UP_LOAN_DETAILS(22, "Key Fact Statement", 24),
+
 	COMPLETED(13, "Completed", 19),
 	CANCELLED(49, "Cancelled", 20),
-	APPLICATION_EXPIRE(50, "Application Expire", 21),
-	GET_DIGITAL_APPROVAL(25, "Get Digital Approval",22),
-	PROVISIONAL_KFS(26, "Provisional KFS",23),
-	DIGITAL_APPROVAL(27, "Digital Approval",24);
+	APPLICATION_EXPIRE(50, "Application Expire", 21);
 
 	private final Integer id;
 	private final String value;
