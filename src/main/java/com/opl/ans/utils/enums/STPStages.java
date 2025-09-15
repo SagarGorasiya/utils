@@ -39,6 +39,7 @@ public enum STPStages {
 	FETCH_CUSTOMER_DETAILS(35, "Fetch Customer Details","FETCH_CUSTOMER_DETAILS","Fetch Customer Details"),
 	NESL_INITIATED(36, "Nesl Initiated","NESL_INITIATED","Nesl Initiated"),
 	NESL_RE_INITIATED(37, "Nesl Re Initiated","NESL_RE_INITIATED","Nesl Re Initiated"),
+    CBS_MOBILE_OTP_VERIFICATION(38, "cbs Mobile Otp Verification","CBS_MOBILE_OTP_VERIFICATION","cbs Mobile Otp Verification"),
 	//BCG
 	DE_DUP_INITIATE(11, "Dedup Initiate","",""),
 	OPT_VERIFIED(12, "Otp Verified","",""),
