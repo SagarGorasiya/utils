@@ -26,7 +26,9 @@ public enum LhdShglApplicantStage {
     COMPLETED(11, "Completed","getDigitalApprovalLetter",""),
     CANCELLED(49, "Cancelled","",""),
     APPLICATION_EXPIRE(50, "Application Expire","",""),
-    UDHYAM(16, "UDHYAM verification", "verifyUdhyam", "/get-details");
+    UDHYAM(16, "UDHYAM verification", "verifyUdhyam", "/get-details"),
+	GET_ALL_VALIDATIONS(16, "Get All Validations", "getAllValidations", "/getAllValidations/{businessType}");
+
 
 	private Integer id;
 	private String value;
