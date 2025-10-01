@@ -29,7 +29,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");
 		// addde for ib vapt patches
 		FILTER_MAP.put("Referrer-Policy", "no-referrer");
-		FILTER_MAP.put("Permissions-Policy", "geolocation 'none'; camera 'none'; speaker 'none'; always;");
+		FILTER_MAP.put("Permissions-Policy", "geolocation=(), camera=(), speaker=()");
 		FILTER_MAP.put("X-Permitted-Cross-Domain-Policies", "master-only");
 		FILTER_MAP.put("Pragma", "no-cache");
 	}
