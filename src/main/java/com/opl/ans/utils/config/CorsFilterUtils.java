@@ -27,7 +27,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Content-Security-Policy",
 				"frame-ancestors 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://livechat-staging.autonom8.com https://connect.facebook.net https://tgscript.s3.amazonaws.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';"); // provide by VAPT team 
 		FILTER_MAP.put("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
-		FILTER_MAP.put("X-Content-Type-Options", "no sniff");
+	//	FILTER_MAP.put("X-Content-Type-Options", "nosniff"); // Remoded due to duplicate with ngnix file
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");
 		// addde for ib vapt patches
 		FILTER_MAP.put("Referrer-Policy", "no-referrer");
