@@ -22,8 +22,10 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
 		FILTER_MAP.put("x-xss-protection", "1;mode=block");
 		// Changes for PSB VAPT Changes
+//		FILTER_MAP.put("Content-Security-Policy",
+//				"frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://livechat-staging.autonom8.com https://connect.facebook.net https://tgscript.s3.amazonaws.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval';");
 		FILTER_MAP.put("Content-Security-Policy",
-				"frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://livechat-staging.autonom8.com https://connect.facebook.net https://tgscript.s3.amazonaws.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval';");
+				"frame-ancestors 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://livechat-staging.autonom8.com https://connect.facebook.net https://tgscript.s3.amazonaws.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';"); // provide by VAPT team 
 		FILTER_MAP.put("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
 		FILTER_MAP.put("X-Content-Type-Options", "no sniff");
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");
