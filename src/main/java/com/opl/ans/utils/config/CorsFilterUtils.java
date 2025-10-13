@@ -20,7 +20,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Access-Control-Allow-Headers",
 				"Content-Type, Access-Control-Allow-Headers, X-Requested-With,auth_token,tk_ac,tk_rc,ur_cu,tk_lg,ck_obj,req_auth,is_decrypt,rrn,Campaign-Source");
 		FILTER_MAP.put("X-Frame-Options", "SAMEORIGIN");
-		FILTER_MAP.put("x-xss-protection", "1;mode=block");
+		//FILTER_MAP.put("x-xss-protection", "1;mode=block"); // due to depreicated
 		// Changes for PSB VAPT Changes
 //		FILTER_MAP.put("Content-Security-Policy",
 //				"frame-ancestors 'none'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://livechat-staging.autonom8.com https://connect.facebook.net https://tgscript.s3.amazonaws.com https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval';");
@@ -31,7 +31,7 @@ public class CorsFilterUtils {
 		FILTER_MAP.put("Cache-control", "no-store, no-cache");
 		// addde for ib vapt patches
 		FILTER_MAP.put("Referrer-Policy", "no-referrer");
-		FILTER_MAP.put("Permissions-Policy", "geolocation=(), camera=(), microphone=()");
+		FILTER_MAP.put("Permissions-Policy", "geolocation=(), camera=(), microphone=(),fullscreen=()");
 		FILTER_MAP.put("X-Permitted-Cross-Domain-Policies", "master-only");
 		FILTER_MAP.put("Pragma", "no-cache");
 	}
