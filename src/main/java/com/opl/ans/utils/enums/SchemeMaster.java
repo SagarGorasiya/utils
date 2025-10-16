@@ -26,7 +26,7 @@ public enum SchemeMaster {
     PRADHAN_MANTRI_MUDRA_YOJNA(9L, 4L, OPLUtils.getSchemeData("PMMY", false, "Pradhan Mantri MUDRA Yojna"), OPLUtils.getSchemeData("PMMY", true, "PMMY"), 1, "PMMY"),
     PM_SVANIDHI(10L, 4L, "Pradhan Mantri Street Vendor Aatmanirbhar Nidhi Scheme", "PMSVANidhi", 1, "PMSVANidhi"),
     DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_URBAN_LIVELIHOODS_MISSION(11L, 5L, "Deendayal Antyodaya Yojana - National Urban Livelihoods Mission", "NULM", 12, "NULM"),
-    NATIONAL_ACTION_FOR_MECHANIZED_SANITATION_ECOSYSTEM(12L, 4L, "National Action for Mechanized Sanitation Ecosystem", "NAMASTE", 1, "NAMASTE"),
+    SELF_EMPLOYMENT_SCHEME_FOR_REHABILITATION_OF_MANUAL_SCAVENGERS(12L, 4L, "Self Employment Scheme for Rehabilitation of Manual Scavengers", "SRMS", 1, "SRMS"),
     STANDUP_INDIA(13L, 4L, "Stand Up India Scheme", "SUIS", 1, "SUIS"),
     DEENDAYAL_ANTYODAYA_YOJANA_NATIONAL_RURAL_LIVELIHOODS_MISSION(14L, 5L, "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission", "NRLM", 12, "NRLM"),
     AGRICULTURE_INFRASTRUCTURE_FUND(15L, 6L, "Agriculture Infrastructure Fund", "AIF", 11, "AIF"),
