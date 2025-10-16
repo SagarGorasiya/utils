@@ -42,7 +42,7 @@ public enum SchemeMaster {
     GOLD_LOAN(26L, 16L, "Gold Loan", "GL", 17, "GL"),
     CREDIT_GUARANTEE_FUND_SCHEME_FOR_SKILL_DEVELOPMENT(27L, 18L, "Credit Guarantee Fund Scheme for Skill Development", "CGFSSD", 18, "CGFSSD"),
     EXPORTER_CREDIT_GUARANTEE(28L, 19L, "Exporter Credit Guarantee", "ECG", 1, "ECG"),
-    START_UP_INDIA_SCHEME(29L, 4L, "Start Up India Scheme", "SIS", 1, "SIS");
+    LOANS_FOR_STARTUPS_UNDER_CGSS(29L, 4L, "Loans for Startups under CGSS", "SCGSS", 1, "SCGSS");
 
     private final Long id;
     private final Long loanMasterId;
